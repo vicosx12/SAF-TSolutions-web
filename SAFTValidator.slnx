@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SAFTValidator.Domain/SAFTValidator.Domain.csproj" />
+    <Project Path="src/SAFTValidator.Application/SAFTValidator.Application.csproj" />
+    <Project Path="src/SAFTValidator.Infrastructure/SAFTValidator.Infrastructure.csproj" />
+    <Project Path="src/SAFTValidator.Api/SAFTValidator.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SAFTValidator.UnitTests/SAFTValidator.UnitTests.csproj" />
+    <Project Path="tests/SAFTValidator.FirebirdIntegrationTests/SAFTValidator.FirebirdIntegrationTests.csproj" />
+    <Project Path="tests/SAFTValidator.E2ETests/SAFTValidator.E2ETests.csproj" />
+  </Folder>
+</Solution>

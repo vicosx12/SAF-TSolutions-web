@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "SAFTValidator.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:4492;http://localhost:4493"
+    }
+  }
+}

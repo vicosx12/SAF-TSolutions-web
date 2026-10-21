@@ -1,0 +1,30 @@
+{
+  "version": "testable-1.0",
+  "sdk": "10.0.401",
+  "solution": "SAFTValidator.slnx",
+  "files": 22,
+  "sha256": {
+    "Directory.Build.props": "b831c4097d75b43f6724ab0e2f27d7ea49e12eadcce8acc3fe06bf7412c71935",
+    "README.md": "6e937d6ac686a1899301cb5799ecdd4b8ed55e3e48949319c2c83db043ecc916",
+    "SAFTValidator.slnx": "8d732904c246c5f65c2843be4c23e19a4360a615df49f52cf7788182701d1d49",
+    "global.json": "48acb7cd5f7214daff51ef294e910de3585a2c1c40c3744c6571c08f87db73a7",
+    "database/001_initial.sql": "5ba27b2bd674e8242e4cc8db4deaa0c30b4dcdff52926bc0912f111094aef4ff",
+    "docs/P1_CHECKLIST.md": "336e038ebc634d84e5a58ac4fe2e8d485e922cee2e37fca49f700c04efc40a6e",
+    ".github/workflows/ci.yml": "252f3907aced71b401d141dbe6e19e9b5c24b6530dc25499db507e3f2709443f",
+    "src/SAFTValidator.Api/Program.cs": "4c1ce8ae3fda32be3923da7412fbc90f0300278156be5db069f3a3ca32dea8a2",
+    "src/SAFTValidator.Api/SAFTValidator.Api.csproj": "8fd1bcc8178731ccf41e46d2280602dc679c4765e34b27535c7149cda73cecae",
+    "src/SAFTValidator.Application/SAFTValidator.Application.csproj": "e3a0fa034a372f71edab66a969506ff6cd4bbee9f66341b7f590c528bab6f20b",
+    "src/SAFTValidator.Application/Services.cs": "4887e8ded2907c70d6c435c230eb0bbef1750353d686c61cc5de6a6aae0d4606",
+    "src/SAFTValidator.Domain/Models.cs": "207f05b5f04806db31bcf8aa518e6ee736968f0eaf8f9b870f89b2a6975cf977",
+    "src/SAFTValidator.Domain/SAFTValidator.Domain.csproj": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3",
+    "src/SAFTValidator.Infrastructure/SAFTValidator.Infrastructure.csproj": "c78eff1e106e40143fc7cc4df9675227492834ac9bdef2973dcd76ce330db05f",
+    "src/SAFTValidator.Infrastructure/ValidatorDbContext.cs": "1ccb4153d4549cee38f3807a06b3bdb92c997f1ebca03af2bb27d46c77fea165",
+    "src/SAFTValidator.Api/wwwroot/index.html": "04d7b7e288b228f508c0120fabe5c508890798ce40af814c0821e419b44dde85",
+    "tests/SAFTValidator.E2ETests/SAFTValidator.E2ETests.csproj": "ab1fb76b88fe4a82624f77af5cc1044ee12149633d23ef3d7d45c04e4bd33c05",
+    "tests/SAFTValidator.E2ETests/SmokeTests.cs": "f949ece4974deba6547ad59fd3ffe77ad3b88e8a84bf8e11102e519604c518cd",
+    "tests/SAFTValidator.FirebirdIntegrationTests/FirebirdTests.cs": "ac34aafb98c9fae86af4e5db3bbe97c1599dd3d6852dc4f9c5aeb6aa22c3ce69",
+    "tests/SAFTValidator.FirebirdIntegrationTests/SAFTValidator.FirebirdIntegrationTests.csproj": "fee06d66d9c142b7aa204086c96b297b07273ae5b7e972830c01059e82b9ac12",
+    "tests/SAFTValidator.UnitTests/SAFTValidator.UnitTests.csproj": "bf942aed18fae8168783d55a80c33f3e92ede881c5c89297762248e05fa3bed7",
+    "tests/SAFTValidator.UnitTests/Tests.cs": "b1507ac3624b4dfedc2434bd4d5ff1ab6cfade3c8cecb76403fdc4c4054b53ba"
+  }
+}
