@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAF-T | Date importate</title><link rel="stylesheet" href="imported-data.css"></head>
+<body><header><strong>SAF-T Validator</strong><span>Date importate · vizualizare read-only</span></header>
+<main><form id="runForm"><label>RunId <input id="run" required size="40" aria-label="RunId"></label><button>Deschide importul</button><span id="status" role="status"></span></form>
+<nav id="tabs" aria-label="Tabele importate"></nav>
+<form id="filter"><label>Cauta in campurile text <input id="search" maxlength="200"></label><button>Cauta</button><button type="button" id="reset">Reseteaza filtrele</button><label>Randuri <select id="take"><option>25</option><option selected>50</option><option>100</option><option>250</option><option>500</option></select></label><button type="button" id="refresh">Reincarca</button><button type="button" id="csv">CSV pagina curenta</button></form>
+<p id="scope"></p><p id="error" role="alert"></p><div id="columns"></div><div class="grid"><table id="grid"><thead></thead><tbody></tbody></table></div>
+<footer><button id="prev">Anterior</button><span id="page"></span><button id="next">Urmator</button></footer>
+<section><h2>Detalii rand selectat</h2><p>Click pe rand. Pentru tranzactii, facturi si plati poti deschide liniile parintelui exact.</p><div id="details"></div></section>
+<p class="note">Acest ecran inspecteaza tabelele raw. Nu reprezinta inca toate ecranele, regulile sau rapoartele desktop.</p></main><script src="imported-data.js"></script></body></html>

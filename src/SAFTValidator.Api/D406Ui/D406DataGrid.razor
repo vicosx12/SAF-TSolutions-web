@@ -1,0 +1,24 @@
+@typeparam TRow where TRow : D406Row
+<MudDataGrid T="TRow" Items="Rows" Dense="true" Hover="true" Bordered="true" Striped="true"
+             RowsPerPage="@Math.Max(1,Rows.Count())" FixedHeader="true" Height="440px" SortMode="SortMode.None" Filterable="false"
+             RowClick="RowClicked" RowClassFunc="RowClass">
+    <Columns>
+        @foreach (var col in Columns)
+        {
+            <TemplateColumn T="TRow" Title="@col.Title" Sortable="false">
+                <CellTemplate Context="cell">
+                    @(col.RawField is null ? "NEMAPAT" : CellText.Format(cell.Item.Cells.GetValueOrDefault(col.RawField)))
+                </CellTemplate>
+            </TemplateColumn>
+        }
+    </Columns>
+    <NoRecordsContent><MudText>Nu exista randuri pentru filtrul curent.</MudText></NoRecordsContent>
+</MudDataGrid>
+@code {
+    [Parameter] public IEnumerable<TRow> Rows {get;set;} = [];
+    [Parameter] public IReadOnlyList<DisplayColumn> Columns {get;set;} = [];
+    [Parameter] public string? Selected {get;set;}
+    [Parameter] public EventCallback<TRow> OnSelect {get;set;}
+    private Task RowClicked(DataGridRowClickEventArgs<TRow> e) => OnSelect.InvokeAsync(e.Item);
+    private string RowClass(TRow row,int index) => row.Identity==Selected?"d406-selected":"";
+}

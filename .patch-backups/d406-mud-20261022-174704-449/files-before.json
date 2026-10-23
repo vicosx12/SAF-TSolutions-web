@@ -1,0 +1,19 @@
+﻿{
+    "src\\SAFTValidator.Api\\D406Ui\\D406Routes.razor":  false,
+    "src\\SAFTValidator.Api\\wwwroot\\d406-legacy-redirect.js":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\D406Catalog.cs":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\Contracts.cs":  false,
+    "src\\SAFTValidator.Api\\wwwroot\\imported-data.html":  true,
+    "src\\SAFTValidator.Api\\D406Ui\\D406App.razor":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\desktop-columns.json":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\D406ReadService.cs":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\ImportedD406.razor":  false,
+    "src\\SAFTValidator.Api\\wwwroot\\d406-ui.css":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\D406DataGrid.razor":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\_Imports.razor":  false,
+    "src\\SAFTValidator.Api\\D406Ui\\D406UiHosting.cs":  false,
+    "src\\SAFTValidator.Api\\SAFTValidator.Api.csproj":  true,
+    "src\\SAFTValidator.Api\\D406Ui\\DesktopColumns.g.cs":  false,
+    "src\\SAFTValidator.Api\\Program.cs":  true,
+    "src\\SAFTValidator.Api\\D406Ui\\TypedRows.g.cs":  false
+}

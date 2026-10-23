@@ -1,0 +1,181 @@
+@page "/d406/{RunId:guid}"
+@implements IDisposable
+@inject D406ReadService Reader
+@inject NavigationManager Navigation
+@inject Microsoft.Extensions.Logging.ILogger<ImportedD406> Logger
+
+<PageTitle>D406 | Date importate</PageTitle>
+<div class="d406-shell">
+    <header><h1>SAF-T · D406</h1><span>Read-only · P0–P3 · paritate in curs</span></header>
+    <MudPaper Class="pa-3 my-3">
+        <MudText Typo="Typo.subtitle1">RunId: @RunId</MudText>
+        @if (_context is not null)
+        {
+            <MudText>@_context.FileName | CUI: @_context.RegistrationNo | Perioada: @_context.Period / @_context.Year</MudText>
+            <MudText>Status: @_context.Status · Etapa: @_context.Stage</MudText>
+        }
+        <MudTextField T="string" Label="Deschide alt RunId" @bind-Value="_runInput" />
+        <MudButton OnClick="OpenRun" Disabled="_busy">Deschide</MudButton>
+    </MudPaper>
+    <nav class="d406-nav" aria-label="Date D406">
+        @foreach (var group in D406Catalog.All.GroupBy(x=>x.Group))
+        {
+            <div class="d406-group"><strong>@group.Key</strong>
+            @foreach(var item in group)
+            {
+                <MudButton Variant="@(Spec.Key==item.Key?Variant.Filled:Variant.Text)" Color="Color.Primary"
+                           OnClick="@(()=>SwitchTab(item.Key))">@item.Label</MudButton>
+            }
+            </div>
+        }
+    </nav>
+    <MudAlert Severity="Severity.Info" Dense="true" Class="my-3">
+        Date raw fara deduplicare. Coloanele calculate desktop nemapate sunt enumerate mai jos, nu simulate.
+    </MudAlert>
+    <div class="d406-toolbar">
+        <MudTextField T="string" Label="Cautare in campurile text" @bind-Value="_searchInput" />
+        <MudButton OnClick="Search" Disabled="_busy">Cauta</MudButton>
+        <MudButton OnClick="Reset" Disabled="_busy">Reseteaza</MudButton>
+        <MudButton OnClick="Reload" Disabled="_busy">Reincarca</MudButton>
+        <MudButton OnClick="ToggleView">@(View=="desktop"?"Afiseaza coloane raw":"Previzualizare coloane desktop")</MudButton>
+        <label>Randuri <select value="@SafeTake" @onchange="ChangeTake"><option>25</option><option>50</option><option>100</option><option>250</option><option>500</option></select></label>
+        <label>Sortare <select value="@Sort" @onchange="ChangeSort"><option value="">Ordine sursa</option>
+            @foreach(var c in _page.Columns){<option value="@c">@c</option>}
+        </select></label>
+        <MudButton OnClick="ToggleDirection" Disabled="_busy">@(Desc?"Descrescator":"Crescator")</MudButton>
+    </div>
+    @if (Parent.HasValue)
+    {
+        <MudAlert Severity="Severity.Normal">Parinte exact: @Spec.ParentField = @Parent. Filtrul este limitat la RunId curent.</MudAlert>
+    }
+    @if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+    @if (_error is not null){<MudAlert Severity="Severity.Error">@_error</MudAlert>}
+    @if (_page.Columns.Count>0)
+    {
+        <details class="d406-columns"><summary>Coloane vizibile</summary>
+        @foreach(var c in _page.Columns)
+        {
+            <label><input type="checkbox" checked="@(!_hidden.Contains(c))" @onchange="e=>ToggleColumn(c,e)" />@c</label>
+        }
+        </details>
+    }
+    <D406DataGrid @key="Spec.Key" TRow="D406Row" Rows="_page.Rows" Columns="VisibleColumns" Selected="@Selected" OnSelect="SelectRow" />
+    <div class="d406-toolbar">
+        <MudButton OnClick="Previous" Disabled="@(_busy || SafeSkip==0)">Anterior</MudButton>
+        <span>@RangeText</span>
+        <MudButton OnClick="Next" Disabled="@(_busy || SafeSkip+SafeTake>=_page.Total)">Urmator</MudButton>
+    </div>
+    @if (_selected is not null)
+    {
+        <MudPaper Class="pa-3 my-3">
+            <MudText Typo="Typo.h6">Rand selectat · ordinal @_selected.SourceOrdinal</MudText>
+            @if (D406Catalog.Child(Spec.Key) is not null && _selected.SourceOrdinal.HasValue)
+            {
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenChildren">Deschide liniile acestei aparitii</MudButton>
+            }
+            <dl class="d406-details">
+            @foreach(var c in _selected.Cells){<dt>@c.Key</dt><dd>@CellText.Format(c.Value)</dd>}
+            </dl>
+        </MudPaper>
+    }
+    @if (DesktopProjection.Length>0)
+    {
+        <details class="d406-parity"><summary>Contract desktop: @DesktopGridName · @DesktopProjection.Length coloane</summary>
+            <p>Maparile directe sunt candidate de revizuit. Formatarea VFP si calculele nu sunt certificate.</p>
+            <table><thead><tr><th>Ordine</th><th>Caption desktop</th><th>ControlSource</th><th>Camp raw / diferenta</th></tr></thead><tbody>
+            @foreach(var c in DesktopProjection)
+            {<tr><td>@c.Order</td><td>@c.Caption</td><td>@c.Source</td><td>@(c.RawField??"NEMAPAT: calcul/camp desktop neimplementat")</td></tr>}
+            </tbody></table>
+        </details>
+    }
+</div>
+@code {
+    [Parameter] public Guid RunId {get;set;}
+    [SupplyParameterFromQuery(Name="tab")] public string? Tab {get;set;}
+    [SupplyParameterFromQuery(Name="skip")] public int Skip {get;set;}
+    [SupplyParameterFromQuery(Name="take")] public int Take {get;set;}=50;
+    [SupplyParameterFromQuery(Name="search")] public string? SearchText {get;set;}
+    [SupplyParameterFromQuery(Name="sort")] public string? Sort {get;set;}
+    [SupplyParameterFromQuery(Name="desc")] public bool Desc {get;set;}
+    [SupplyParameterFromQuery(Name="parent")] public long? Parent {get;set;}
+    [SupplyParameterFromQuery(Name="selected")] public string? Selected {get;set;}
+    [SupplyParameterFromQuery(Name="view")] public string? View {get;set;}
+    [SupplyParameterFromQuery(Name="origin")] public string? Origin {get;set;}
+    [SupplyParameterFromQuery(Name="hidden")] public string? Hidden {get;set;}
+    private D406Page _page=new([],[],0);
+    private RunContext? _context;
+    private D406Row? _selected;
+    private string _runInput="",_searchInput="";
+    private string? _error;
+    private bool _busy;
+    private long _version;
+    private CancellationTokenSource? _cts;
+    private HashSet<string> _hidden=[];
+    private GridSpec Spec=>D406Catalog.All.FirstOrDefault(x=>x.Key==Tab)??D406Catalog.Get("accounts");
+    private int SafeSkip=>Math.Clamp(Skip,0,100000000);
+    private int SafeTake=>new[]{25,50,100,250,500}.Contains(Take)?Take:50;
+    private IReadOnlyList<DisplayColumn> VisibleColumns => View=="desktop" && DesktopProjection.Length>0
+        ? DesktopProjection.Where(c=>c.RawField is null||!_hidden.Contains(c.RawField)).Select(c=>new DisplayColumn(c.DesktopName,c.Caption,c.RawField)).ToArray()
+        : _page.Columns.Where(c=>!_hidden.Contains(c)).Select(c=>new DisplayColumn(c,c,c)).ToArray();
+    private string? DesktopGridName => Spec.Key=="invoice-lines" && Origin=="sales" ? "GridSalesInvoicesLine" : Spec.DesktopGrid;
+    private DesktopColumn[] DesktopProjection=>DesktopGridName is not null&&DesktopColumns.All.TryGetValue(DesktopGridName,out var a)?a:[];
+    private string RangeText=>_page.Total==0?"0 randuri":$"{SafeSkip+1}–{SafeSkip+_page.Rows.Count} din {_page.Total}";
+    protected override async Task OnParametersSetAsync()=>await Load();
+    private async Task Load()
+    {
+        var version=++_version;
+        _cts?.Cancel();_cts?.Dispose();_cts=new();var token=_cts.Token;
+        _busy=true;_error=null;_selected=null;_page=new([],[],0);
+        _runInput=RunId.ToString();_searchInput=SearchText??"";
+        _hidden=(Hidden??"").Split(',',StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+        try
+        {
+            var context=await Reader.ContextAsync(RunId,token);
+            var page=await Reader.ReadAsync(new(RunId,Spec.Key,SafeSkip,SafeTake,SearchText??"",Sort??"",Desc,Parent),token);
+            if(version!=_version)return;
+            _context=context;_page=page;
+            _selected=page.Rows.FirstOrDefault(r=>r.Identity==Selected);
+        }
+        catch(OperationCanceledException){}
+        catch(Exception ex)
+        {
+            if(version==_version){_context=null;_error="Citirea a esuat. Verifica RunId, filtrele si logul API.";Logger.LogError(ex,"D406 UI read failed for {RunId}",RunId);}
+        }
+        finally{if(version==_version)_busy=false;}
+    }
+    private void Go(string? tab=null,int? skip=null,int? take=null,string? search=null,string? sort=null,bool? desc=null,
+                    long? parent=null,bool clearParent=false,string? selected=null,bool clearSelected=false,string? hidden=null,bool reset=false)
+    {
+        var targetTab=tab??Spec.Key;
+        var values=new Dictionary<string,object?>{
+            ["tab"]=targetTab,["skip"]=reset?0:skip??SafeSkip,["take"]=take??SafeTake,
+            ["search"]=reset?"":search??SearchText??"",["sort"]=reset?"":sort??Sort??"",["desc"]=reset?false:desc??Desc,
+            ["parent"]=reset||clearParent?null:parent??Parent,
+            ["selected"]=reset||clearSelected?null:selected??Selected,
+            ["hidden"]=hidden??Hidden??"",["view"]=View??"raw",["origin"]=reset?null:Origin
+        };
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(values));
+    }
+    private void SwitchTab(string tab)=>Go(tab:tab,reset:true,hidden:"");
+    private void ToggleView()=>Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("view",View=="desktop"?"raw":"desktop"));
+    private void Search()=>Go(skip:0,search:_searchInput,clearSelected:true);
+    private void Reset()=>Go(reset:true);
+    private Task Reload()=>Load();
+    private void Previous()=>Go(skip:Math.Max(0,SafeSkip-SafeTake),clearSelected:true);
+    private void Next()=>Go(skip:SafeSkip+SafeTake,clearSelected:true);
+    private void ChangeTake(ChangeEventArgs e){if(int.TryParse(e.Value?.ToString(),out var n))Go(skip:0,take:n,clearSelected:true);}
+    private void ChangeSort(ChangeEventArgs e)=>Go(skip:0,sort:e.Value?.ToString()??"",clearSelected:true);
+    private void ToggleDirection()=>Go(skip:0,desc:!Desc,clearSelected:true);
+    private void ToggleColumn(string column,ChangeEventArgs e)
+    {if(e.Value is true)_hidden.Remove(column);else _hidden.Add(column);Go(hidden:string.Join(',',_hidden.OrderBy(x=>x)));}
+    private void SelectRow(D406Row row)=>Go(selected:row.Identity);
+    private void OpenChildren()
+    {
+        if(_selected?.SourceOrdinal is not long ordinal || D406Catalog.Child(Spec.Key) is not string child)return;
+        var values=new Dictionary<string,object?>{["tab"]=child,["skip"]=0,["take"]=SafeTake,["search"]="",["sort"]="",["desc"]=false,["parent"]=ordinal,["selected"]=null,["hidden"]="",["view"]=View??"raw",["origin"]=Spec.Key};
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(values));
+    }
+    private void OpenRun()
+    {if(Guid.TryParse(_runInput,out var id))Navigation.NavigateTo($"/d406/{id}?tab=accounts&take=50");else _error="RunId invalid.";}
+    public void Dispose(){++_version;_cts?.Cancel();_cts?.Dispose();}
+}

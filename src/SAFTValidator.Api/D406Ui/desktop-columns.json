@@ -1,0 +1,3300 @@
+{
+  "GridCustomers": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "Customers.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CustomerID",
+      "Caption": "* CustomerID",
+      "Source": "Customers.CustomerID",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "* Name",
+      "Source": "Customers.Denumire",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SID",
+      "Caption": "* SID",
+      "Source": "Customers.SID",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SIC",
+      "Caption": "* SIC",
+      "Source": "Customers.SIC",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCD",
+      "Caption": "RCD",
+      "Source": "Customers.RCD",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCC",
+      "Caption": "RCC",
+      "Source": "Customers.RCC",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFD",
+      "Caption": "* SFD",
+      "Source": "Customers.SFD",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFC",
+      "Caption": "* SFC",
+      "Source": "Customers.SFC",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCD",
+      "Caption": "DCD",
+      "Source": "Customers.DCD",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCC",
+      "Caption": "DCC",
+      "Source": "Customers.DCC",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCD",
+      "Caption": "NCD",
+      "Source": "Customers.NCD",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCC",
+      "Caption": "NCC",
+      "Source": "Customers.NCC",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCD",
+      "Caption": "PCD",
+      "Source": "Customers.PCD",
+      "RawField": null,
+      "Order": 14,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCC",
+      "Caption": "PCC",
+      "Source": "Customers.PCC",
+      "RawField": null,
+      "Order": 15,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCD",
+      "Caption": "FCD",
+      "Source": "Customers.FCD",
+      "RawField": null,
+      "Order": 16,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCC",
+      "Caption": "FCC",
+      "Source": "Customers.FCC",
+      "RawField": null,
+      "Order": 17,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "Customers.Explicatie",
+      "RawField": null,
+      "Order": 18,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardAccountID",
+      "Source": "Customers.StandardID",
+      "RawField": null,
+      "Order": 19,
+      "Format": ""
+    },
+    {
+      "DesktopName": "RegistrationNumber",
+      "Caption": "* Registration No.",
+      "Source": "Customers.RegistrationNumber",
+      "RawField": "REGISTRATION_NO",
+      "Order": 20,
+      "Format": ""
+    },
+    {
+      "DesktopName": "City",
+      "Caption": "* City",
+      "Source": "Customers.City",
+      "RawField": null,
+      "Order": 21,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Region",
+      "Caption": "Region",
+      "Source": "Customers.Region",
+      "RawField": null,
+      "Order": 22,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Country",
+      "Caption": "* Country",
+      "Source": "Customers.Country",
+      "RawField": null,
+      "Order": 23,
+      "Format": ""
+    },
+    {
+      "DesktopName": "IBANNumber",
+      "Caption": "IBANNumber",
+      "Source": "Customers.IBANNumber",
+      "RawField": null,
+      "Order": 24,
+      "Format": ""
+    },
+    {
+      "DesktopName": "BankAccountNumber",
+      "Caption": "BankAccountNumber",
+      "Source": "Customers.BankAccountNumber",
+      "RawField": null,
+      "Order": 25,
+      "Format": ""
+    },
+    {
+      "DesktopName": "BankAccountName",
+      "Caption": "BankAccountName",
+      "Source": "Customers.BankAccountName",
+      "RawField": null,
+      "Order": 26,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "Customers.NID",
+      "RawField": null,
+      "Order": 27,
+      "Format": ""
+    }
+  ],
+  "GridCustomersTotals": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "CustomersTotals.AccountID",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "* Description",
+      "Source": "CustomersTotals.Denumire",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SID",
+      "Caption": "* SID",
+      "Source": "CustomersTotals.SID",
+      "RawField": null,
+      "Order": 3,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SIC",
+      "Caption": "* SIC",
+      "Source": "CustomersTotals.SIC",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCD",
+      "Caption": "RCD",
+      "Source": "CustomersTotals.RCD",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCC",
+      "Caption": "RCC",
+      "Source": "CustomersTotals.RCC",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFD",
+      "Caption": "* SFD",
+      "Source": "CustomersTotals.SFD",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFC",
+      "Caption": "* SFC",
+      "Source": "CustomersTotals.SFC",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCD",
+      "Caption": "DCD",
+      "Source": "CustomersTotals.DCD",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCC",
+      "Caption": "DCC",
+      "Source": "CustomersTotals.DCC",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCD",
+      "Caption": "NCD",
+      "Source": "CustomersTotals.NCD",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCC",
+      "Caption": "NCC",
+      "Source": "CustomersTotals.NCC",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCD",
+      "Caption": "PCD",
+      "Source": "CustomersTotals.PCD",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCC",
+      "Caption": "PCC",
+      "Source": "CustomersTotals.PCC",
+      "RawField": null,
+      "Order": 14,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCD",
+      "Caption": "FCD",
+      "Source": "CustomersTotals.FCD",
+      "RawField": null,
+      "Order": 15,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCC",
+      "Caption": "FCC",
+      "Source": "CustomersTotals.FCC",
+      "RawField": null,
+      "Order": 16,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "* StandardAccountID",
+      "Source": "CustomersTotals.StandardID",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    }
+  ],
+  "GridSuppliers": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "Suppliers.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SupplierID",
+      "Caption": "* SupplierID",
+      "Source": "Suppliers.SupplierID",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "* Name",
+      "Source": "Suppliers.Denumire",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SID",
+      "Caption": "* SID",
+      "Source": "Suppliers.SID",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SIC",
+      "Caption": "* SIC",
+      "Source": "Suppliers.SIC",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCD",
+      "Caption": "RCD",
+      "Source": "Suppliers.RCD",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCC",
+      "Caption": "RCC",
+      "Source": "Suppliers.RCC",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFD",
+      "Caption": "* SFD",
+      "Source": "Suppliers.SFD",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFC",
+      "Caption": "* SFC",
+      "Source": "Suppliers.SFC",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCD",
+      "Caption": "DCD",
+      "Source": "Suppliers.DCD",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCC",
+      "Caption": "DCC",
+      "Source": "Suppliers.DCC",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCD",
+      "Caption": "NCD",
+      "Source": "Suppliers.NCD",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCC",
+      "Caption": "NCC",
+      "Source": "Suppliers.NCC",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCD",
+      "Caption": "PCD",
+      "Source": "Suppliers.PCD",
+      "RawField": null,
+      "Order": 14,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCC",
+      "Caption": "PCC",
+      "Source": "Suppliers.PCC",
+      "RawField": null,
+      "Order": 15,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCD",
+      "Caption": "FCD",
+      "Source": "Suppliers.FCD",
+      "RawField": null,
+      "Order": 16,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCC",
+      "Caption": "FCC",
+      "Source": "Suppliers.FCC",
+      "RawField": null,
+      "Order": 17,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "Suppliers.Explicatie",
+      "RawField": null,
+      "Order": 18,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardAccountID",
+      "Source": "Suppliers.StandardID",
+      "RawField": null,
+      "Order": 19,
+      "Format": ""
+    },
+    {
+      "DesktopName": "RegistrationNumber",
+      "Caption": "* RegistrationNo",
+      "Source": "Suppliers.RegistrationNumber",
+      "RawField": "REGISTRATION_NO",
+      "Order": 20,
+      "Format": ""
+    },
+    {
+      "DesktopName": "City",
+      "Caption": "* City",
+      "Source": "Suppliers.City",
+      "RawField": null,
+      "Order": 21,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Region",
+      "Caption": "Region",
+      "Source": "Suppliers.Region",
+      "RawField": null,
+      "Order": 22,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Country",
+      "Caption": "* Country",
+      "Source": "Suppliers.Country",
+      "RawField": null,
+      "Order": 23,
+      "Format": ""
+    },
+    {
+      "DesktopName": "IBANNumber",
+      "Caption": "IBANNumber",
+      "Source": "Suppliers.IBANNumber",
+      "RawField": null,
+      "Order": 24,
+      "Format": ""
+    },
+    {
+      "DesktopName": "BankAccountNumber",
+      "Caption": "BankAccountNumber",
+      "Source": "Suppliers.BankAccountNumber",
+      "RawField": null,
+      "Order": 25,
+      "Format": ""
+    },
+    {
+      "DesktopName": "BankAccountName",
+      "Caption": "BankAccountName",
+      "Source": "Suppliers.BankAccountName",
+      "RawField": null,
+      "Order": 26,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "Suppliers.NID",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridSuppliersTotals": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "SuppliersTotals.AccountID",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "* Description",
+      "Source": "SuppliersTotals.Denumire",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SID",
+      "Caption": "* SID",
+      "Source": "SuppliersTotals.SID",
+      "RawField": null,
+      "Order": 3,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SIC",
+      "Caption": "* SIC",
+      "Source": "SuppliersTotals.SIC",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCD",
+      "Caption": "RCD",
+      "Source": "SuppliersTotals.RCD",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCC",
+      "Caption": "RCC",
+      "Source": "SuppliersTotals.RCC",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFD",
+      "Caption": "* SFD",
+      "Source": "SuppliersTotals.SFD",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFC",
+      "Caption": "* SFC",
+      "Source": "SuppliersTotals.SFC",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCD",
+      "Caption": "DCD",
+      "Source": "SuppliersTotals.DCD",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCC",
+      "Caption": "DCC",
+      "Source": "SuppliersTotals.DCC",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCD",
+      "Caption": "NCD",
+      "Source": "SuppliersTotals.NCD",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCC",
+      "Caption": "NCC",
+      "Source": "SuppliersTotals.NCC",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCD",
+      "Caption": "PCD",
+      "Source": "SuppliersTotals.PCD",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCC",
+      "Caption": "PCC",
+      "Source": "SuppliersTotals.PCC",
+      "RawField": null,
+      "Order": 14,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCD",
+      "Caption": "FCD",
+      "Source": "SuppliersTotals.FCD",
+      "RawField": null,
+      "Order": 15,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCC",
+      "Caption": "FCC",
+      "Source": "SuppliersTotals.FCC",
+      "RawField": null,
+      "Order": 16,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "* StandardAccountID",
+      "Source": "SuppliersTotals.StandardID",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    }
+  ],
+  "GridGeneralLedgerAccounts": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "GeneralLedgerAccounts.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardID",
+      "Source": "GeneralLedgerAccounts.StandardID",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "GeneralLedgerAccounts.Denumire",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SID",
+      "Caption": "* SID",
+      "Source": "GeneralLedgerAccounts.SID",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SIC",
+      "Caption": "* SIC",
+      "Source": "GeneralLedgerAccounts.SIC",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCD",
+      "Caption": "RCD",
+      "Source": "GeneralLedgerAccounts.RCD",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCC",
+      "Caption": "RCC",
+      "Source": "GeneralLedgerAccounts.RCC",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFD",
+      "Caption": "* SFD",
+      "Source": "GeneralLedgerAccounts.SFD",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFC",
+      "Caption": "* SFC",
+      "Source": "GeneralLedgerAccounts.SFC",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCD",
+      "Caption": "NCD",
+      "Source": "GeneralLedgerAccounts.NCD",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NCC",
+      "Caption": "NCC",
+      "Source": "GeneralLedgerAccounts.NCC",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCD",
+      "Caption": "PCD",
+      "Source": "GeneralLedgerAccounts.PCD",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "PCC",
+      "Caption": "PCC",
+      "Source": "GeneralLedgerAccounts.PCC",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCD",
+      "Caption": "FCD",
+      "Source": "GeneralLedgerAccounts.FCD",
+      "RawField": null,
+      "Order": 14,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "FCC",
+      "Caption": "FCC",
+      "Source": "GeneralLedgerAccounts.FCC",
+      "RawField": null,
+      "Order": 15,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCD",
+      "Caption": "DCD",
+      "Source": "GeneralLedgerAccounts.DCD",
+      "RawField": null,
+      "Order": 16,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DCC",
+      "Caption": "DCC",
+      "Source": "GeneralLedgerAccounts.DCC",
+      "RawField": null,
+      "Order": 17,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "GeneralLedgerAccounts.Explicatie",
+      "RawField": null,
+      "Order": 18,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AccountType",
+      "Caption": "Tip",
+      "Source": "GeneralLedgerAccounts.AccountType",
+      "RawField": "ACCOUNT_TYPE",
+      "Order": 19,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AccountCreationDate",
+      "Caption": "Data creare",
+      "Source": "GeneralLedgerAccounts.AccountCreationDate",
+      "RawField": null,
+      "Order": 20,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "GeneralLedgerAccounts.NID",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "eSintetic",
+      "Caption": "eSintetic",
+      "Source": "GeneralLedgerAccounts.eSintetic",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridTaxTable": [
+    {
+      "DesktopName": "TaxType",
+      "Caption": "TaxType",
+      "Source": "TaxTable.TaxType",
+      "RawField": "TAX_TYPE",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxCode",
+      "Caption": "TaxCode",
+      "Source": "TaxTable.TaxCode",
+      "RawField": "TAX_CODE",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "tTVA",
+      "Caption": "tTVA",
+      "Source": "TaxTable.tTVA",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TVAI",
+      "Caption": "TVA Inc.",
+      "Source": "'IIF(TaxTable.TVAI,\"Da\",\"  \")'",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TVAN",
+      "Caption": "TVA Neex.",
+      "Source": "'IIF(TaxTable.TVAN,\"Da\",\"  \")'",
+      "RawField": null,
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "RCD",
+      "Caption": "RCD",
+      "Source": "TaxTable.RCD",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCC",
+      "Caption": "RCC",
+      "Source": "TaxTable.RCC",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFD",
+      "Caption": "SFD",
+      "Source": "TaxTable.SFD",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFC",
+      "Caption": "SFC",
+      "Source": "TaxTable.SFC",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCDT",
+      "Caption": "RCCT",
+      "Source": "TaxTable.RCDT",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCCT",
+      "Caption": "RCCT",
+      "Source": "TaxTable.RCCT",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TaxPercentage",
+      "Caption": "% Taxa",
+      "Source": "TaxTable.TaxPercentage",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "BaseRate",
+      "Caption": "BaseRate",
+      "Source": "TaxTable.BaseRate",
+      "RawField": null,
+      "Order": 13,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "Description",
+      "Source": "TaxTable.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "TaxTable.NID",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "TaxTable.Explicatie",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridTaxTableTotals": [
+    {
+      "DesktopName": "TaxType",
+      "Caption": "* TaxType",
+      "Source": "TaxTableTotals.TaxType",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "tTVA",
+      "Caption": "tTVA",
+      "Source": "TaxTableTotals.tTVA",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TVAI",
+      "Caption": "TVA Inc.",
+      "Source": "'IIF(TaxTableTotals.TVAI,\"Da\",\"  \")'",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TVAN",
+      "Caption": "TVA Neex.",
+      "Source": "'IIF(TaxTableTotals.TVAN,\"Da\",\"  \")'",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "RCD",
+      "Caption": "RCD",
+      "Source": "TaxTableTotals.RCD",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCC",
+      "Caption": "RCC",
+      "Source": "TaxTableTotals.RCC",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFD",
+      "Caption": "SoldFinalDB",
+      "Source": "TaxTableTotals.SFD",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "SFC",
+      "Caption": "SoldFinalCR",
+      "Source": "TaxTableTotals.SFC",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCDT",
+      "Caption": "RCDT",
+      "Source": "TaxTableTotals.RCDT",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "RCCT",
+      "Caption": "RCCT",
+      "Source": "TaxTableTotals.RCCT",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TaxPercentage",
+      "Caption": "* % TaxPercentage",
+      "Source": "TaxTableTotals.TaxPercentage",
+      "RawField": null,
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "BaseRate",
+      "Caption": "* BaseRate",
+      "Source": "TaxTableTotals.BaseRate",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "TaxTableTotals.Description",
+      "RawField": null,
+      "Order": 13,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "TaxTableTotals.Explicatie",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridUOMTable": [
+    {
+      "DesktopName": "UnitOfMeasure",
+      "Caption": "* UnitOfMeasure",
+      "Source": "UOMTable.UnitOfMeasure",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "UOMTable.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "UM",
+      "Caption": "U.M.",
+      "Source": "UOMTable.UM",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "UOMTable.Explicatie",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "UOMTable.NID",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridAnalysisTypeTable": [
+    {
+      "DesktopName": "AnalysisID",
+      "Caption": "* AnalysisID",
+      "Source": "AnalysisTypeTable.AnalysisID",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AnalysisIDDescription",
+      "Caption": "* AnalysisIDDescription",
+      "Source": "AnalysisTypeTable.AnalysisIDDescription",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AnalysisType",
+      "Caption": "* AnalysisType",
+      "Source": "AnalysisTypeTable.AnalysisType",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AnalysisTypeDescription",
+      "Caption": "* AnalysisTypeDescription",
+      "Source": "AnalysisTypeTable.AnalysisTypeDescription",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "AnalysisTypeTable.NID",
+      "RawField": null,
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CentruCost",
+      "Caption": "Centru cost",
+      "Source": "AnalysisTypeTable.CentruCost",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    }
+  ],
+  "GridMovementTypeTable": [
+    {
+      "DesktopName": "MovementType",
+      "Caption": "* MovementType",
+      "Source": "MovementTypeTable.MovementType",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "MovementTypeTable.Description",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "MovementTypeTable.NID",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridProducts": [
+    {
+      "DesktopName": "GoodsServicesID",
+      "Caption": "GoodsServicesID",
+      "Source": "Products.GoodsServicesID",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductCode",
+      "Caption": "* ProductCode",
+      "Source": "Products.ProductCode",
+      "RawField": "PRODUCT_CODE",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductGroup",
+      "Caption": "ProductGroup",
+      "Source": "Products.ProductGroup",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "Products.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductCommodityCode",
+      "Caption": "* ProductCommodityCode",
+      "Source": "Products.ProductCommodityCode",
+      "RawField": null,
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductNumberCode",
+      "Caption": "ProductNumberCode",
+      "Source": "Products.ProductNumberCode",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "UM",
+      "Caption": "U.M.",
+      "Source": "Products.UM",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "Products.Explicatie",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "UOMBase",
+      "Caption": "* UOMBase",
+      "Source": "Products.UOMBase",
+      "RawField": "UOM_BASE",
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ValuationMethod",
+      "Caption": "ValuationMethod",
+      "Source": "Products.ValuationMethod",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxType",
+      "Caption": "TaxType",
+      "Source": "Products.TaxType",
+      "RawField": null,
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxCode",
+      "Caption": "TaxCode",
+      "Source": "Products.TaxCode",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "Products.NID",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridGeneralLedgerEntries": [
+    {
+      "DesktopName": "SystemEntryDate",
+      "Caption": "* SystemEntryDate",
+      "Source": "GeneralLedgerEntries.SystemEntryDate",
+      "RawField": "SYSTEM_ENTRY_DATE",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "JournalID",
+      "Caption": "* JournalID",
+      "Source": "GeneralLedgerEntries.JournalID",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "GeneralLedgerEntries.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Type",
+      "Caption": "* Type",
+      "Source": "GeneralLedgerEntries.Type",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TransactionID",
+      "Caption": "* TransactionID",
+      "Source": "GeneralLedgerEntries.TransactionID",
+      "RawField": "TRANSACTION_ID",
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "* Name",
+      "Source": "GeneralLedgerEntries.Denumire",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Period",
+      "Caption": "* Period",
+      "Source": "'GeneralLedgerEntries.Period+\" - \" +GeneralLedgerEntries.PeriodYear'",
+      "RawField": "PERIOD_YEAR",
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TransactionDate",
+      "Caption": "* TransactionDate",
+      "Source": "GeneralLedgerEntries.TransactionDate",
+      "RawField": "TRANSACTION_DATE",
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "GeneralLedgerEntries.Explicatie",
+      "RawField": null,
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "GLPostingDate",
+      "Caption": "* GLPostingDate",
+      "Source": "GeneralLedgerEntries.GLPostingDate",
+      "RawField": "GL_POSTING_DATE",
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CustomerID",
+      "Caption": "* CustomerID",
+      "Source": "GeneralLedgerEntries.CustomerID",
+      "RawField": "CUSTOMER_ID",
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SupplierID",
+      "Caption": "* SupplierID",
+      "Source": "GeneralLedgerEntries.SupplierID",
+      "RawField": "SUPPLIER_ID",
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NID",
+      "Caption": "NID",
+      "Source": "GeneralLedgerEntries.NID",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridGeneralLedgerEntriesLines": [
+    {
+      "DesktopName": "RecordID",
+      "Caption": "* RecordID",
+      "Source": "GeneralLedgerEntriesLines.RecordID",
+      "RawField": "RECORD_ID",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TransactionID",
+      "Caption": "* TransactionID",
+      "Source": "GeneralLedgerEntriesLines.TransactionID",
+      "RawField": "TRANSACTION_ID",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "GeneralLedgerEntriesLines.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CustomerID",
+      "Caption": "* CustomerID",
+      "Source": "GeneralLedgerEntriesLines.CustomerID",
+      "RawField": "CUSTOMER_ID",
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SupplierID",
+      "Caption": "* SupplierID",
+      "Source": "GeneralLedgerEntriesLines.SupplierID",
+      "RawField": "SUPPLIER_ID",
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "GeneralLedgerEntriesLines.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "DC",
+      "Caption": "* D / C",
+      "Source": "GeneralLedgerEntriesLines.DC",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Amount",
+      "Caption": "* Amount",
+      "Source": "GeneralLedgerEntriesLines.Amount",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "CurrencyCode",
+      "Caption": "* CurrencyCode",
+      "Source": "GeneralLedgerEntriesLines.CurrencyCode",
+      "RawField": "CURRENCY_CODE",
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CurrencyAmount",
+      "Caption": "* CurrencyAmount",
+      "Source": "GeneralLedgerEntriesLines.CurrencyAmount",
+      "RawField": "CURRENCY_AMOUNT",
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxBase",
+      "Caption": "* TaxBase",
+      "Source": "GeneralLedgerEntriesLines.TaxBase",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TaxAmount",
+      "Caption": "* TaxAmount",
+      "Source": "GeneralLedgerEntriesLines.TaxAmount",
+      "RawField": "TAX_AMOUNT",
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "ExchangeRate",
+      "Caption": "* ExchangeRate",
+      "Source": "GeneralLedgerEntriesLines.ExchangeRate",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardAccountID",
+      "Source": "GeneralLedgerEntriesLines.StandardID",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "GeneralLedgerEntriesLines.Explicatie",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    }
+  ],
+  "GridGeneralLedgerEntriesLinesTax": [
+    {
+      "DesktopName": "RecordID",
+      "Caption": "* RecordID",
+      "Source": "GeneralLedgerEntriesLinesTax.RecordID",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "GeneralLedgerEntriesLinesTax.AccountID",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "GeneralLedgerEntriesLinesTax.Description",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "DC",
+      "Caption": "* D / C",
+      "Source": "GeneralLedgerEntriesLinesTax.DC",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Amount",
+      "Caption": "* Amount",
+      "Source": "GeneralLedgerEntriesLinesTax.Amount",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "CurrencyCode",
+      "Caption": "* CurrencyCode",
+      "Source": "GeneralLedgerEntriesLinesTax.CurrencyCode",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CurrencyAmount",
+      "Caption": "* CurrencyAmount",
+      "Source": "GeneralLedgerEntriesLinesTax.CurrencyAmount",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxType",
+      "Caption": "* TaxType",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxType",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxCode",
+      "Caption": "* TaxCode",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxCode",
+      "RawField": null,
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxPercentage",
+      "Caption": "* TaxPercentage",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxPercentage",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TaxBase",
+      "Caption": "* TaxBase",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxBase",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TaxAmount",
+      "Caption": "* TaxAmount",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxAmount",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "ExchangeRate",
+      "Caption": "ExchangeRate",
+      "Source": "GeneralLedgerEntriesLinesTax.ExchangeRate",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "GeneralLedgerEntriesLinesTax.Explicatie",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxBase2",
+      "Caption": "TaxBase2",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxBase2",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxAmount2",
+      "Caption": "TaxAmount2",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxAmount2",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxBaseD",
+      "Caption": "TaxBase (D)",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxBaseD",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxAmountD",
+      "Caption": "TaxAmount (D)",
+      "Source": "GeneralLedgerEntriesLinesTax.TaxAmountD",
+      "RawField": null,
+      "Order": 18,
+      "Format": ""
+    }
+  ],
+  "GridPurchaseInvoices": [
+    {
+      "DesktopName": "InvoiceNo",
+      "Caption": "* InvoiceNo",
+      "Source": "PurchaseInvoices.InvoiceNo",
+      "RawField": "INVOICE_NO",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "InvoiceDate",
+      "Caption": "* InvoiceDate",
+      "Source": "PurchaseInvoices.InvoiceDate",
+      "RawField": "INVOICE_DATE",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "InvoiceType",
+      "Caption": "* InvoiceType",
+      "Source": "PurchaseInvoices.InvoiceType",
+      "RawField": "INVOICE_TYPE",
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "PurchaseInvoices.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardID",
+      "Source": "PurchaseInvoices.StandardID",
+      "RawField": null,
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Partener",
+      "Caption": "Partener",
+      "Source": "PurchaseInvoices.Partener",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Country",
+      "Caption": "* Country",
+      "Source": "PurchaseInvoices.Country",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "City",
+      "Caption": "* City",
+      "Source": "PurchaseInvoices.City",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Region",
+      "Caption": "Region",
+      "Source": "PurchaseInvoices.Region",
+      "RawField": null,
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StreetName",
+      "Caption": "StreetName",
+      "Source": "PurchaseInvoices.StreetName",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Number",
+      "Caption": "Number",
+      "Source": "PurchaseInvoices.Number",
+      "RawField": null,
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NetTotal",
+      "Caption": "* NetTotal",
+      "Source": "PurchaseInvoices.NetTotal",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "GrossTotal",
+      "Caption": "* GrossTotal",
+      "Source": "PurchaseInvoices.GrossTotal",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "CustomerID",
+      "Caption": "* Customer ID",
+      "Source": "PurchaseInvoices.CustomerID",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SupplierID",
+      "Caption": "* SupplierID",
+      "Source": "PurchaseInvoices.SupplierID",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "PurchaseInvoices.Explicatie",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SelfBillingIndicator",
+      "Caption": "SelfBillingIndicator",
+      "Source": "PurchaseInvoices.SelfBillingIndicator",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    }
+  ],
+  "GridPurchaseInvoicesLine": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "PurchaseInvoicesLine.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductCode",
+      "Caption": "ProductCode",
+      "Source": "PurchaseInvoicesLine.ProductCode",
+      "RawField": "PRODUCT_CODE",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "Description",
+      "Source": "PurchaseInvoicesLine.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "InvoiceUOM",
+      "Caption": "InvoiceUOM",
+      "Source": "PurchaseInvoicesLine.InvoiceUOM",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Quantity",
+      "Caption": "* Quantity",
+      "Source": "PurchaseInvoicesLine.Quantity",
+      "RawField": "QUANTITY",
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "UnitPrice",
+      "Caption": "* UnitPrice",
+      "Source": "PurchaseInvoicesLine.UnitPrice",
+      "RawField": "UNIT_PRICE",
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Amount",
+      "Caption": "* Amount",
+      "Source": "PurchaseInvoicesLine.Amount",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxCode",
+      "Caption": "* TaxCode",
+      "Source": "PurchaseInvoicesLine.TaxCode",
+      "RawField": "TAX_CODE",
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxType",
+      "Caption": "* TaxType",
+      "Source": "PurchaseInvoicesLine.TaxType",
+      "RawField": "TAX_TYPE",
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxPercentage",
+      "Caption": "TaxPercentage",
+      "Source": "PurchaseInvoicesLine.TaxPercentage",
+      "RawField": "TAX_PERCENTAGE",
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxAmount",
+      "Caption": "* TaxAmount",
+      "Source": "PurchaseInvoicesLine.TaxAmount",
+      "RawField": "TAX_AMOUNT",
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DebitCreditIndicator",
+      "Caption": "* D / C",
+      "Source": "PurchaseInvoicesLine.DebitCreditIndicator",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "GoodsServicesID",
+      "Caption": "GoodsServicesID",
+      "Source": "PurchaseInvoicesLine.GoodsServicesID",
+      "RawField": null,
+      "Order": 13,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductDescription",
+      "Caption": "ProductDescription",
+      "Source": "PurchaseInvoicesLine.ProductDescription",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ExchangeRate",
+      "Caption": "ExchangeRate",
+      "Source": "PurchaseInvoicesLine.ExchangeRate",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardAccountID",
+      "Source": "PurchaseInvoicesLine.StandardID",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "PurchaseInvoicesLine.Explicatie",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridPayments": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "Payments.AccountID",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "PaymentRefNo",
+      "Caption": "* PaymentRefNo",
+      "Source": "Payments.PaymentRefNo",
+      "RawField": "PAYMENT_REF_NO",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TransactionDate",
+      "Caption": "* TransactionDate",
+      "Source": "Payments.TransactionDate",
+      "RawField": "TRANSACTION_DATE",
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "* Description",
+      "Source": "Payments.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "PaymentMethod",
+      "Caption": "* PaymentMethod",
+      "Source": "Payments.PaymentMethod",
+      "RawField": "PAYMENT_METHOD",
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "Name",
+      "Source": "Payments.Denumire",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Analitic",
+      "Caption": "Analitic",
+      "Source": "Payments.Analitic",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "DebitCreditIndicator",
+      "Caption": "* D / C",
+      "Source": "Payments.DebitCreditIndicator",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Amount",
+      "Caption": "* Amount",
+      "Source": "Payments.Amount",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "CustomerID",
+      "Caption": "* CustomerID",
+      "Source": "Payments.CustomerID",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SupplierID",
+      "Caption": "* SupplierID",
+      "Source": "Payments.SupplierID",
+      "RawField": null,
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "Payments.Explicatie",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CurrencyAmount",
+      "Caption": "* CurrencyAmount",
+      "Source": "Payments.CurrencyAmount",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TaxType",
+      "Caption": "* TaxType",
+      "Source": "Payments.TaxType",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxCode",
+      "Caption": "* TaxCode",
+      "Source": "Payments.TaxCode",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxPercentage",
+      "Caption": "TaxPercentage",
+      "Source": "Payments.TaxPercentage",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxPointDate",
+      "Caption": "TaxPointDate",
+      "Source": "Payments.TaxPointDate",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxAmount",
+      "Caption": "* TaxAmount",
+      "Source": "Payments.TaxAmount",
+      "RawField": null,
+      "Order": 18,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TaxBase",
+      "Caption": "* TaxBase",
+      "Source": "Payments.TaxBase",
+      "RawField": null,
+      "Order": 19,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "CurrencyCode",
+      "Caption": "* CurrencyCode",
+      "Source": "Payments.CurrencyCode",
+      "RawField": null,
+      "Order": 20,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ExchangeRate",
+      "Caption": "ExchangeRate",
+      "Source": "Payments.ExchangeRate",
+      "RawField": null,
+      "Order": 21,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "GrossTotal",
+      "Caption": "* GrossTotal",
+      "Source": "Payments.GrossTotal",
+      "RawField": null,
+      "Order": 22,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "NetTotal",
+      "Caption": "* NetTotal",
+      "Source": "Payments.NetTotal",
+      "RawField": null,
+      "Order": 23,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "ID",
+      "Caption": "ID",
+      "Source": "Payments.ID",
+      "RawField": null,
+      "Order": 24,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ParentID",
+      "Caption": "ParentID",
+      "Source": "Payments.ParentID",
+      "RawField": null,
+      "Order": 25,
+      "Format": ""
+    }
+  ],
+  "GridSalesInvoices": [
+    {
+      "DesktopName": "InvoiceNo",
+      "Caption": "* InvoiceNo",
+      "Source": "SalesInvoices.InvoiceNo",
+      "RawField": "INVOICE_NO",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "InvoiceDate",
+      "Caption": "* InvoiceDate",
+      "Source": "SalesInvoices.InvoiceDate",
+      "RawField": "INVOICE_DATE",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "InvoiceType",
+      "Caption": "* InvoiceType",
+      "Source": "SalesInvoices.InvoiceType",
+      "RawField": "INVOICE_TYPE",
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "SalesInvoices.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardID",
+      "Source": "SalesInvoices.StandardID",
+      "RawField": null,
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Partener",
+      "Caption": "Partener",
+      "Source": "SalesInvoices.Partener",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Country",
+      "Caption": "* Country",
+      "Source": "SalesInvoices.Country",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "City",
+      "Caption": "* City",
+      "Source": "SalesInvoices.City",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Region",
+      "Caption": "Region",
+      "Source": "SalesInvoices.Region",
+      "RawField": null,
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StreetName",
+      "Caption": "StreetName",
+      "Source": "SalesInvoices.StreetName",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Number",
+      "Caption": "Number",
+      "Source": "SalesInvoices.Number",
+      "RawField": null,
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NetTotal",
+      "Caption": "* NetTotal",
+      "Source": "SalesInvoices.NetTotal",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "GrossTotal",
+      "Caption": "* GrossTotal",
+      "Source": "SalesInvoices.GrossTotal",
+      "RawField": null,
+      "Order": 13,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "CustomerID",
+      "Caption": "* Customer ID",
+      "Source": "SalesInvoices.CustomerID",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SupplierID",
+      "Caption": "* SupplierID",
+      "Source": "SalesInvoices.SupplierID",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "SalesInvoices.Explicatie",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SelfBillingIndicator",
+      "Caption": "SelfBillingIndicator",
+      "Source": "SalesInvoices.SelfBillingIndicator",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    }
+  ],
+  "GridSalesInvoicesLine": [
+    {
+      "DesktopName": "AccountID",
+      "Caption": "* AccountID",
+      "Source": "SalesInvoicesLine.AccountID",
+      "RawField": "ACCOUNT_ID",
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductCode",
+      "Caption": "ProductCode",
+      "Source": "SalesInvoicesLine.ProductCode",
+      "RawField": "PRODUCT_CODE",
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Description",
+      "Caption": "Description",
+      "Source": "SalesInvoicesLine.Description",
+      "RawField": "DESCRIPTION",
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "InvoiceUOM",
+      "Caption": "* InvoiceUOM",
+      "Source": "SalesInvoicesLine.InvoiceUOM",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Quantity",
+      "Caption": "* Quantity",
+      "Source": "SalesInvoicesLine.Quantity",
+      "RawField": "QUANTITY",
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "UnitPrice",
+      "Caption": "* UnitPrice",
+      "Source": "SalesInvoicesLine.UnitPrice",
+      "RawField": "UNIT_PRICE",
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Amount",
+      "Caption": "* Amount",
+      "Source": "SalesInvoicesLine.Amount",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxCode",
+      "Caption": "* TaxCode",
+      "Source": "SalesInvoicesLine.TaxCode",
+      "RawField": "TAX_CODE",
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxType",
+      "Caption": "* TaxType",
+      "Source": "SalesInvoicesLine.TaxType",
+      "RawField": "TAX_TYPE",
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxPercentage",
+      "Caption": "TaxPercentage",
+      "Source": "SalesInvoicesLine.TaxPercentage",
+      "RawField": "TAX_PERCENTAGE",
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TaxAmount",
+      "Caption": "* TaxAmount",
+      "Source": "SalesInvoicesLine.TaxAmount",
+      "RawField": "TAX_AMOUNT",
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DebitCreditIndicator",
+      "Caption": "* D / C",
+      "Source": "SalesInvoicesLine.DebitCreditIndicator",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "GoodsServicesID",
+      "Caption": "GoodsServicesID",
+      "Source": "SalesInvoicesLine.GoodsServicesID",
+      "RawField": null,
+      "Order": 13,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ProductDescription",
+      "Caption": "ProductDescription",
+      "Source": "SalesInvoicesLine.ProductDescription",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "ExchangeRate",
+      "Caption": "ExchangeRate",
+      "Source": "SalesInvoicesLine.ExchangeRate",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "StandardID",
+      "Caption": "StandardAccountID",
+      "Source": "SalesInvoicesLine.StandardID",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "SalesInvoicesLine.Explicatie",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridD390": [
+    {
+      "DesktopName": "Tip",
+      "Caption": "Tip",
+      "Source": "D390.Tip",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Cod",
+      "Caption": "Cod",
+      "Source": "D390.Cod",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "Denumire",
+      "Source": "D390.Denumire",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Baza",
+      "Caption": "Baza",
+      "Source": "D390.Baza",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Baza2",
+      "Caption": "Baza2",
+      "Source": "D390.Baza2",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "BazaD",
+      "Caption": "BazaD",
+      "Source": "D390.BazaD",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Tara",
+      "Caption": "Tara",
+      "Source": "D390.Tara",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Analitic",
+      "Caption": "Analitic",
+      "Source": "D390.Analitic",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "D390.Explicatie",
+      "RawField": null,
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CUI",
+      "Caption": "CUI",
+      "Source": "D390.CUI",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Luna",
+      "Caption": "Luna",
+      "Source": "D390.Luna",
+      "RawField": null,
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "An",
+      "Caption": "An",
+      "Source": "D390.An",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SAFT",
+      "Caption": "SAFT",
+      "Source": "'IIF(D390.SAFT,\"Da\",\"  \")'",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridD300": [
+    {
+      "DesktopName": "TTVA",
+      "Caption": "TTVA",
+      "Source": "D300.TTVA",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "TTVAP",
+      "Caption": "TTVAP",
+      "Source": "D300.TTVAP",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "Denumire",
+      "Source": "D300.Denumire",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Baza",
+      "Caption": "Baza",
+      "Source": "D300.Baza",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TVA",
+      "Caption": "TVA",
+      "Source": "D300.TVA",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Baza2",
+      "Caption": "Baza2",
+      "Source": "D300.Baza2",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TVA2",
+      "Caption": "TVA2",
+      "Source": "D300.TVA2",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "BazaD",
+      "Caption": "BazaD",
+      "Source": "D300.BazaD",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TVAD",
+      "Caption": "TVAD",
+      "Source": "D300.TVAD",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "eFormula",
+      "Caption": "eFormula",
+      "Source": "'IIF(D300.eFormula,\"Da\", \"  \")'",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "D300.Explicatie",
+      "RawField": null,
+      "Order": 11,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CUI",
+      "Caption": "CUI",
+      "Source": "D300.CUI",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Luna",
+      "Caption": "Luna",
+      "Source": "D300.Luna",
+      "RawField": null,
+      "Order": 13,
+      "Format": ""
+    },
+    {
+      "DesktopName": "An",
+      "Caption": "An",
+      "Source": "D300.An",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Tip_Decont",
+      "Caption": "Tip decont",
+      "Source": "D300.Tip_Decont",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Pro_Rata",
+      "Caption": "Pro rata",
+      "Source": "D300.Pro_Rata",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SAFT",
+      "Caption": "SAFT",
+      "Source": "'IIF(D300.Saft,\"Da\", \"  \")'",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    }
+  ],
+  "GridD394": [
+    {
+      "DesktopName": "Tip",
+      "Caption": "Tip",
+      "Source": "D394.Tip",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Tip_Partener",
+      "Caption": "Tip_Partener",
+      "Source": "D394.Tip_Partener",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Cota",
+      "Caption": "Cota",
+      "Source": "D394.Cota",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Cod",
+      "Caption": "Cod",
+      "Source": "D394.Cod",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "Denumire",
+      "Source": "D394.Denumire",
+      "RawField": null,
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "NrFact",
+      "Caption": "NrFact",
+      "Source": "D394.NrFact",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Baza",
+      "Caption": "Baza",
+      "Source": "D394.Baza",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TVA",
+      "Caption": "TVA",
+      "Source": "D394.TVA",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Baza2",
+      "Caption": "Baza2",
+      "Source": "D394.Baza2",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TVA2",
+      "Caption": "TVA2",
+      "Source": "D394.TVA2",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "BazaD",
+      "Caption": "BazaD",
+      "Source": "D394.BazaD",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "TVAD",
+      "Caption": "TVAD",
+      "Source": "D394.TVAD",
+      "RawField": null,
+      "Order": 12,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Tara",
+      "Caption": "Tara",
+      "Source": "D394.Tara",
+      "RawField": null,
+      "Order": 13,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Judet",
+      "Caption": "Judet",
+      "Source": "D394.Judet",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Tip_Document",
+      "Caption": "Tip_Document",
+      "Source": "D394.Tip_Document",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CUIT",
+      "Caption": "CUIT",
+      "Source": "D394.CUIT",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Analitic",
+      "Caption": "Analitic",
+      "Source": "D394.Analitic",
+      "RawField": null,
+      "Order": 17,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "D394.Explicatie",
+      "RawField": null,
+      "Order": 18,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CUI",
+      "Caption": "CUI",
+      "Source": "D394.CUI",
+      "RawField": null,
+      "Order": 19,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Luna",
+      "Caption": "Luna",
+      "Source": "D394.Luna",
+      "RawField": null,
+      "Order": 20,
+      "Format": ""
+    },
+    {
+      "DesktopName": "An",
+      "Caption": "An",
+      "Source": "D394.An",
+      "RawField": null,
+      "Order": 21,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SAFT",
+      "Caption": "SAFT",
+      "Source": "'IIF(D394.Saft,\"Da\", \"  \")'",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridD100": [
+    {
+      "DesktopName": "Tip",
+      "Caption": "Cod_oblig",
+      "Source": "D100.cod_oblig",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Cod",
+      "Caption": "Cod_bugetar",
+      "Source": "D100.cod_bugetar",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "Denumire",
+      "Source": "D100.Denumire",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Baza",
+      "Caption": "Suma",
+      "Source": "D100.Baza",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Baza2",
+      "Caption": "Suma2",
+      "Source": "D100.Baza2",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "BazaD",
+      "Caption": "SumaD",
+      "Source": "D100.BazaD",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "D100.Explicatie",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CUI",
+      "Caption": "CUI",
+      "Source": "D100.Cui",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Luna",
+      "Caption": "Luna",
+      "Source": "D100.Luna",
+      "RawField": null,
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "An",
+      "Caption": "An",
+      "Source": "D100.An",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SAFT",
+      "Caption": "SAFT",
+      "Source": "'IIF(D100.SAFT,\"Da\",\"  \")'",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ],
+  "GridD112": [
+    {
+      "DesktopName": "TaxType",
+      "Caption": "TaxType",
+      "Source": "D112.TaxType",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "Denumire",
+      "Source": "D112.Denumire",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Datorata",
+      "Caption": "Datorata",
+      "Source": "D112.Datorata",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Deduc",
+      "Caption": "Deductibila",
+      "Source": "D112.Deductibila",
+      "RawField": null,
+      "Order": 4,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Scutita",
+      "Caption": "Scutita",
+      "Source": "D112.Scutita",
+      "RawField": null,
+      "Order": 5,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Deplata",
+      "Caption": "De plata",
+      "Source": "D112.DePlata",
+      "RawField": null,
+      "Order": 6,
+      "Format": ""
+    },
+    {
+      "DesktopName": "DePlataG",
+      "Caption": "De plata (G)",
+      "Source": "D112.DePlataG",
+      "RawField": null,
+      "Order": 7,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DePlataGD",
+      "Caption": "De plata (GD)",
+      "Source": "D112.DePlataGD",
+      "RawField": null,
+      "Order": 8,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DePlataP",
+      "Caption": "De plata (P)",
+      "Source": "D112.DePlataP",
+      "RawField": null,
+      "Order": 9,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DePlataPD",
+      "Caption": "De plata (PD)",
+      "Source": "D112.DePlataPD",
+      "RawField": null,
+      "Order": 10,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "DatorataG",
+      "Caption": "Datorata (G)",
+      "Source": "D112.DatorataG",
+      "RawField": null,
+      "Order": 11,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "D112.Explicatie",
+      "RawField": null,
+      "Order": 12,
+      "Format": ""
+    },
+    {
+      "DesktopName": "CUI",
+      "Caption": "CUI",
+      "Source": "D112.CUI",
+      "RawField": null,
+      "Order": 13,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Luna",
+      "Caption": "Luna",
+      "Source": "D112.Luna",
+      "RawField": null,
+      "Order": 14,
+      "Format": ""
+    },
+    {
+      "DesktopName": "An",
+      "Caption": "An",
+      "Source": "D112.An",
+      "RawField": null,
+      "Order": 15,
+      "Format": ""
+    },
+    {
+      "DesktopName": "SAFT",
+      "Caption": "SAFT",
+      "Source": "'IIF(D112.Saft,\"Da\", \"  \")'",
+      "RawField": null,
+      "Order": 16,
+      "Format": ""
+    }
+  ],
+  "GridFisaANAF": [
+    {
+      "DesktopName": "Cont",
+      "Caption": "Cont",
+      "Source": "fisaanaf.cont",
+      "RawField": null,
+      "Order": 1,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Cod",
+      "Caption": "Cod impozit",
+      "Source": "FisaANAF.cod_impoz",
+      "RawField": null,
+      "Order": 2,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Denumire",
+      "Caption": "Denumire impozit",
+      "Source": "FisaANAF.den_impoz",
+      "RawField": null,
+      "Order": 3,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Document",
+      "Caption": "Document",
+      "Source": "FisaANAF.doc",
+      "RawField": null,
+      "Order": 4,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Scadenta",
+      "Caption": "Scadenta",
+      "Source": "FisaANAF.scad",
+      "RawField": null,
+      "Order": 5,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "termen",
+      "Caption": "Termen plata",
+      "Source": "FisaANAF.term_pl",
+      "RawField": null,
+      "Order": 6,
+      "Format": "Z"
+    },
+    {
+      "DesktopName": "Atr_CR",
+      "Caption": "Atribut CR",
+      "Source": "FisaANAF.atr_cr",
+      "RawField": null,
+      "Order": 7,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Plata",
+      "Caption": "Suma Plata",
+      "Source": "FisaANAF.suma_plata",
+      "RawField": null,
+      "Order": 8,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Neachitata",
+      "Caption": "Suma neachitata",
+      "Source": "FisaANAF.suma_neach",
+      "RawField": null,
+      "Order": 9,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Dobanda",
+      "Caption": "Dobanda",
+      "Source": "FisaANAF.dobanda_neinst",
+      "RawField": null,
+      "Order": 10,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Atr_PL",
+      "Caption": "Atribut PL",
+      "Source": "FisaANAF.atr_pl",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Incasari",
+      "Caption": "Incasari",
+      "Source": "FisaANAF.incasari",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Rambursari",
+      "Caption": "Rambursari",
+      "Source": "FisaANAF.ramb",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Diferenta",
+      "Caption": "Diferenta",
+      "Source": "FisaANAF.dif",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Modul",
+      "Caption": "Modul",
+      "Source": "FisaANAF.modul",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Incasari_SAFT",
+      "Caption": "Incasari SAF-T",
+      "Source": "FisaANAF.SAFT_Incasari",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Constituire_SAFT",
+      "Caption": "ConstituirieSAF-T",
+      "Source": "FisaANAF.SAFT_Plata",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Dif_Incasari",
+      "Caption": "Incasari diferenta",
+      "Source": "FisaANAF.SAFT_Incasari_Dif",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Dif_Constituire",
+      "Caption": "Constituire diferenta",
+      "Source": "FisaANAF.SAFT_Plata_Dif",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Explicatie",
+      "Caption": "Explicatie",
+      "Source": "FisaANAF.Explicatie",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    },
+    {
+      "DesktopName": "Saft",
+      "Caption": "SAFT",
+      "Source": "FisaANAF.SAFT",
+      "RawField": null,
+      "Order": 999,
+      "Format": ""
+    }
+  ]
+}
