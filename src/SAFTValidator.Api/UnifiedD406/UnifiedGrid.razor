@@ -1,0 +1,33 @@
+@namespace SAFTValidator.Api.UnifiedD406
+@if (Page is not null)
+{
+    <MudPaper Class="pa-3 my-3" Outlined="true">
+        <MudText Typo="Typo.h6">@Title</MudText>
+        <MudText Typo="Typo.caption">@Page.TotalFilteredRows randuri filtrate. Subtotaluri pe intregul rezultat, nu doar pagina.</MudText>
+        <div style="overflow-x:auto">
+        <MudTable T="UnifiedRow" Items="Page.Rows" RowsPerPage="Page.Take" Dense="true" Hover="true" Bordered="true" Breakpoint="Breakpoint.None" OnRowClick="Click" RowClassFunc="RowClass">
+            <HeaderContent>@foreach(var c in Page.Columns) { <MudTh>@c</MudTh> }</HeaderContent>
+            <RowTemplate>@foreach(var c in Page.Columns) { <MudTd DataLabel="@c" Style="white-space:nowrap">@Text(context.GetValueOrDefault(c))</MudTd> }</RowTemplate>
+            <FooterContent>@foreach(var c in Page.Columns) { <MudTd Style="font-weight:bold;background:#fff2cc">@(Page.Totals.TryGetValue(c,out var total)?total:c==Page.Columns[0]?"Subtotal":"")</MudTd> }</FooterContent>
+            <NoRecordsContent><MudText>Niciun rand.</MudText></NoRecordsContent>
+        </MudTable>
+        </div>
+        <MudButton Disabled="@(Busy || Page.Skip==0)" OnClick="()=>OffsetChanged.InvokeAsync(Math.Max(0,Page.Skip-Page.Take))">Anterior</MudButton>
+        <MudText Inline="true">Pagina @(Page.Skip/Page.Take+1)</MudText>
+        <MudButton Disabled="@(Busy || Page.Skip+Page.Take>=Page.TotalFilteredRows)" OnClick="()=>OffsetChanged.InvokeAsync(Page.Skip+Page.Take)">Urmator</MudButton>
+    </MudPaper>
+}
+@code {
+    [Parameter] public UnifiedPage? Page {get;set;}
+    [Parameter] public string Title {get;set;}="";
+    [Parameter] public bool Busy {get;set;}
+    [Parameter] public string? SelectedOrdinal {get;set;}
+    [Parameter] public EventCallback<string> Selected {get;set;}
+    [Parameter] public EventCallback<int> OffsetChanged {get;set;}
+    private Task Click(TableRowClickEventArgs<UnifiedRow> e) =>
+        e.Item is not null && Page?.DetailModule is not null && e.Item.TryGetValue("SOURCE_ORDINAL",out var id)
+            ? Selected.InvokeAsync(Convert.ToString(id,CultureInfo.InvariantCulture)??"") : Task.CompletedTask;
+    private string RowClass(UnifiedRow r,int index) =>
+        SelectedOrdinal is not null && Text(r.GetValueOrDefault("SOURCE_ORDINAL"))==SelectedOrdinal ? "mud-theme-primary" : "";
+    private static string Text(object? value)=>value is null?"":value is DateTime dt?dt.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture):Convert.ToString(value,CultureInfo.InvariantCulture)??"";
+}

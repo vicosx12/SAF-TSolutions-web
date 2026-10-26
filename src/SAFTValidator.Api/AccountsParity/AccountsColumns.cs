@@ -1,0 +1,26 @@
+namespace SAFTValidator.Api.AccountsParity;
+public sealed record AccountsColumn(string Field,string Caption,int Width,bool Numeric);
+public static class AccountsColumns { public static readonly AccountsColumn[] All = [
+new("AccountID","* AccountID",70,false),
+new("StandardID","StandardID",101,false),
+new("Description","* Description",200,false),
+new("SID","* SID",90,true),
+new("SIC","* SIC",90,true),
+new("RCD","RCD",90,true),
+new("RCC","RCC",90,true),
+new("SFD","* SFD",90,true),
+new("SFC","* SFC",90,true),
+new("NCD","NCD",90,true),
+new("NCC","NCC",90,true),
+new("PCD","PCD",90,true),
+new("PCC","PCC",90,true),
+new("FCD","FCD",90,true),
+new("FCC","FCC",90,true),
+new("DCD","DCD",90,true),
+new("DCC","DCC",90,true),
+new("Explicatie","Explicatie",222,false),
+new("AccountType","Tip",68,false),
+new("AccountCreationDate","Data creare",72,false),
+new("NID","NID",90,false),
+new("eSintetic","eSintetic",90,false),
+]; }

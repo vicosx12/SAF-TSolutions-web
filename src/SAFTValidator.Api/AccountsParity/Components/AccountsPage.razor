@@ -1,0 +1,131 @@
+@namespace SAFTValidator.Api.AccountsParity.Components
+@page "/d406/{RunId:guid}/conturi"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@implements IDisposable
+@inject AccountsService Service
+@inject NavigationManager Nav
+
+
+
+
+<link href="accounts-parity.css" rel="stylesheet" />
+<PageTitle>Conturi D406</PageTitle>
+<MudContainer MaxWidth="MaxWidth.False" Class="pa-4 accounts-screen">
+    <MudText Typo="Typo.h5">Conturi</MudText>
+    <MudAlert Severity="Severity.Warning" Class="my-2">Candidat de integrare, nu acceptanta 1:1. NCD/NCC si explicatiile complete raman blocate.</MudAlert>
+    <div class="accounts-controls">
+        <MudSelect T="int" Label="Clase" @bind-Value="_classes">
+            <MudSelectItem T="int" Value="0">Toate</MudSelectItem>
+            <MudSelectItem T="int" Value="7">Clasele 1-7</MudSelectItem>
+            <MudSelectItem T="int" Value="8">Clasele 8-9</MudSelectItem>
+        </MudSelect>
+        <MudTextField T="string" Label="Cautare cont / StandardID / descriere" @bind-Value="_search" />
+        <MudCheckBox T="bool" @bind-Value="_balances" Label="Numai solduri" />
+        <MudCheckBox T="bool" @bind-Value="_differences" Label="Numai diferente" />
+        <MudCheckBox T="bool" @bind-Value="_incorrect" Label="Numai incorect (partial)" />
+        <MudCheckBox T="bool" @bind-Value="_synthetic" Label="Total sintetice" />
+        <MudCheckBox T="bool" Value="false" Disabled="true" Label="Numai plusuri: neportat" />
+        <MudButton OnClick="Apply" Disabled="_loading" Variant="Variant.Filled" Color="Color.Primary">Aplica</MudButton>
+        <MudButton OnClick="Reset" Disabled="_loading">Reset</MudButton>
+    </div>
+    @if (_error is not null) { <MudAlert Severity="Severity.Error">@_error</MudAlert> }
+    @if (_loading) { <MudProgressLinear Indeterminate="true" /> }
+    @if (_result is not null)
+    {
+        <MudText Typo="Typo.body2">Raw: @_result.RawCount | Randuri filtrate: @_result.Rows.Count | Erori cunoscute: @_result.KnownErrorRows (numar incomplet)</MudText>
+        <div class="accounts-grid">
+        <MudTable T="AccountView" Items="PageRows" RowsPerPage="SafeSize" Dense="true" Hover="true" Bordered="true" Breakpoint="Breakpoint.None"
+                  RowClassFunc="RowClass" OnRowClick="SelectRow">
+            <HeaderContent>
+                @foreach(var c in AccountsColumns.All) {
+                    <MudTh Style="@($"min-width:{c.Width}px")"><button type="button" class="accounts-sort" @onclick="()=>Sort(c.Field)">@c.Caption</button></MudTh>
+                }
+            </HeaderContent>
+            <RowTemplate>
+                @foreach(var c in AccountsColumns.All) {
+                    <MudTd DataLabel="@c.Caption" Class="@CellClass(context,c)" Style="@($"min-width:{c.Width}px")">@Display(context.Cell(c.Field),c.Numeric)</MudTd>
+                }
+            </RowTemplate>
+            <FooterContent>
+                @foreach(var c in AccountsColumns.All) {
+                    <MudTd Class="accounts-footer">@(c.Numeric ? Display(_result.Footer[c.Field],true) : c.Field=="AccountID" ? "Total filtrat" : "")</MudTd>
+                }
+            </FooterContent>
+            <NoRecordsContent><MudText>Niciun cont pentru filtrele curente.</MudText></NoRecordsContent>
+        </MudTable>
+        </div>
+        <div class="accounts-controls">
+            <MudButton Disabled="@(SafePage==0 || _loading)" OnClick="()=>ChangePage(SafePage-1)">Anterior</MudButton>
+            <MudText>Pagina @(SafePage+1) / @PageCount</MudText>
+            <MudButton Disabled="@(SafePage+1>=PageCount || _loading)" OnClick="()=>ChangePage(SafePage+1)">Urmator</MudButton>
+            <MudSelect T="int" Label="Randuri/pagina" Value="SafeSize" ValueChanged="ChangeSize">
+                <MudSelectItem T="int" Value="25">25</MudSelectItem><MudSelectItem T="int" Value="50">50</MudSelectItem><MudSelectItem T="int" Value="100">100</MudSelectItem>
+            </MudSelect>
+        </div>
+        <MudText Typo="Typo.subtitle2">Sumar desktop separat de filtrul grilei</MudText>
+        <div class="accounts-summary">
+            @foreach(var f in AccountsCalculator.Fields) { <span>@f: @Display(_result.Summary[f],true)</span> }
+        </div>
+        @if (Selected is not null) {
+            <MudPaper Class="pa-3 my-2"><MudText>Cont selectat: @Selected.AccountID | @Selected.StandardID | @Selected.Origin</MudText>
+            <MudText>eAnalitic: @Selected.eAnalitic | SCUA: @Selected.SCUA | @Selected.Explicatie</MudText>
+            <MudText>NID (profil DOM): @Selected.NID | Explicatie completa: @Selected.ExplanationComplete</MudText>
+            @foreach(var step in Selected.ExplanationTrace) { <MudText Typo="Typo.caption">@step</MudText> }</MudPaper>
+        }
+        <MudExpansionPanels><MudExpansionPanel Text="Diferente ramase pentru acceptanta">
+            @foreach(var gap in _result.Gaps) { <MudText>@gap</MudText> }
+        </MudExpansionPanel></MudExpansionPanels>
+    }
+</MudContainer>
+@code {
+    [Parameter] public Guid RunId {get;set;}
+    [SupplyParameterFromQuery(Name="clase")] public int Classes {get;set;}
+    [SupplyParameterFromQuery(Name="solduri")] public bool Balances {get;set;}
+    [SupplyParameterFromQuery(Name="diferente")] public bool Differences {get;set;}
+    [SupplyParameterFromQuery(Name="incorect")] public bool Incorrect {get;set;}
+    [SupplyParameterFromQuery(Name="sintetice")] public bool Synthetic {get;set;}
+    [SupplyParameterFromQuery(Name="q")] public string? Search {get;set;}
+    [SupplyParameterFromQuery(Name="page")] public int Page {get;set;}
+    [SupplyParameterFromQuery(Name="size")] public int Size {get;set;}=50;
+    [SupplyParameterFromQuery(Name="sort")] public string? SortField {get;set;}
+    [SupplyParameterFromQuery(Name="desc")] public bool Desc {get;set;}
+    [SupplyParameterFromQuery(Name="selected")] public string? SelectedKey {get;set;}
+    private AccountsResult? _result;private string? _error;private bool _loading;
+    private int _classes;private string _search="";private bool _balances,_differences,_incorrect,_synthetic;
+    private CancellationTokenSource? _cts;private bool _disposed;
+    private int SafeSize=>Size is 25 or 50 or 100 ? Size : 50;
+    private int PageCount=>Math.Max(1,((_result?.Rows.Count??0)+SafeSize-1)/SafeSize);
+    private int SafePage=>Math.Clamp(Page,0,PageCount-1);
+    private AccountView? Selected=>_result?.Rows.FirstOrDefault(r=>r.Key==SelectedKey);
+    private IEnumerable<AccountView> PageRows {
+        get {
+            IEnumerable<AccountView> rows=_result?.Rows??Array.Empty<AccountView>();
+            if(AccountsColumns.All.Any(c=>c.Field==SortField)) {
+                Func<AccountView,object?> key=r=>r.Cell(SortField!);
+                rows=Desc ? rows.OrderByDescending(key,Comparer<object?>.Create(Compare)) : rows.OrderBy(key,Comparer<object?>.Create(Compare));
+            }
+            return rows.Skip(SafePage*SafeSize).Take(SafeSize);
+        }
+    }
+    private static int Compare(object? a,object? b)=>a is null ? (b is null?0:-1) : b is null?1 : a is string sa && b is string sb ? StringComparer.Ordinal.Compare(sa,sb) : ((IComparable)a).CompareTo(b);
+    protected override async Task OnParametersSetAsync() {
+        _cts?.Cancel();_cts?.Dispose();var current=_cts=new();_loading=true;_error=null;_result=null;
+        _classes=Classes;_search=Search??"";_balances=Balances;_differences=Differences;_incorrect=Incorrect;_synthetic=Synthetic;
+        try {var result=await Service.ReadAsync(RunId,new(Classes,Balances,false,Differences,Incorrect,Synthetic,Search??""),current.Token);
+            if(!_disposed && ReferenceEquals(current,_cts))_result=result;}
+        catch(OperationCanceledException) { }
+        catch(Exception e) {if(!_disposed && ReferenceEquals(current,_cts))_error=e is IOException ? "XML original inaccesibil. Verifica D406_ACCOUNTS_XML_ROOT." : e.Message;}
+        finally {if(!_disposed && ReferenceEquals(current,_cts))_loading=false;}
+    }
+    private void Navigate(Dictionary<string,object?> p)=>Nav.NavigateTo(Nav.GetUriWithQueryParameters(p));
+    private void Apply()=>Navigate(new(){["clase"]=_classes,["solduri"]=_balances,["diferente"]=_differences,["incorect"]=_incorrect,["sintetice"]=_synthetic,["q"]=_search,["page"]=0,["selected"]=null});
+    private void Reset()=>Nav.NavigateTo($"/d406/{RunId:D}/conturi");
+    private void ChangePage(int p)=>Navigate(new(){["page"]=p});
+    private void ChangeSize(int s)=>Navigate(new(){["size"]=s,["page"]=0});
+    private void Sort(string f)=>Navigate(new(){["sort"]=f,["desc"]=SortField==f && !Desc,["page"]=0});
+    private void SelectRow(TableRowClickEventArgs<AccountView> e) {if(e.Item is not null)Navigate(new(){["selected"]=e.Item.Key});}
+    private string RowClass(AccountView r,int index)=>(r.eSintetic?"accounts-synthetic ":"")+(r.Explicatie.Length>0?"accounts-incorrect ":"")+(r.Key==SelectedKey?"accounts-selected":"");
+    private static string CellClass(AccountView r,AccountsColumn c)=>(c.Numeric?"accounts-number ":"")+(c.Field is "DCD" or "DCC" && r.Amounts[c.Field]!=0m?"accounts-difference":"");
+    private static string Display(object? v,bool numeric)=>v is null ? "?" : numeric && v is decimal n ? (n==0m?"":n.ToString("N2",CultureInfo.GetCultureInfo("ro-RO"))) : v is bool b ? (b?"Da":"Nu") : Convert.ToString(v,CultureInfo.GetCultureInfo("ro-RO"))??"";
+    public void Dispose(){_disposed=true;_cts?.Cancel();_cts?.Dispose();}
+}

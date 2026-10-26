@@ -1,0 +1,88 @@
+@namespace SAFTValidator.Api.UnifiedD406
+@page "/d406/{RunId:guid}/workspace"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@implements IDisposable
+@inject IConfiguration Config
+@inject NavigationManager Nav
+<PageTitle>SAF-T Validator - workspace D406</PageTitle>
+<MudContainer MaxWidth="MaxWidth.False" Class="pa-3">
+    <MudPaper Class="pa-3 mb-2" Outlined="true">
+        <MudText Typo="Typo.h5">SAF-T Validator - D406</MudText>
+        <MudText>Rulare: @RunId</MudText>
+        <MudAlert Severity="Severity.Warning" Dense="true">Workspace unificat candidat. Paritatea desktop nu este certificata. Conturi pastreaza limitele NCD/NCC si explicatiilor; celelalte taburi afiseaza date raw.</MudAlert>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
+            @foreach(var tab in UnifiedTabs.All) {
+                <MudButton Variant="@(Active==tab.Id?Variant.Filled:Variant.Outlined)" Color="Color.Primary" OnClick="()=>SwitchTab(tab.Id)">@tab.Label</MudButton>
+            }
+        </div>
+    </MudPaper>
+    @if (Active=="accounts") {
+        <AccountsPanel RunId="@RunId" @key="RunId" Classes="@AccountQueryClasses" Balances="@AccountQueryBalances" Differences="@AccountQueryDifferences" Incorrect="@AccountQueryIncorrect" Synthetic="@AccountQuerySynthetic" Search="@AccountQuerySearch" Page="@AccountQueryPage" Size="@AccountQuerySize" SortField="@AccountQuerySort" Desc="@AccountQueryDesc" SelectedKey="@AccountQuerySelected" />
+    } else {
+        <div style="display:flex;gap:8px;align-items:center">
+            <MudTextField T="string" Label="Filtru antete" @bind-Value="_search" />
+            <MudButton OnClick="Apply" Disabled="_busy">Aplica</MudButton>
+        </div>
+        @if(_busy) { <MudProgressLinear Indeterminate="true" /> }
+        @if(_error is not null) { <MudAlert Severity="Severity.Error">@_error</MudAlert> }
+        <UnifiedGrid Page="_headers" Title="Antete / inregistrari" Busy="_busy" SelectedOrdinal="@Parent" Selected="SelectParent" OffsetChanged="HeaderPage" />
+        @if(_headers?.DetailModule is not null) {
+            @if(Parent is null) { <MudText>Selecteaza un antet pentru detalii.</MudText> }
+            else {
+                <MudText>Antet sursa: @Parent</MudText>
+                <UnifiedGrid Page="_details" Title="Detalii pentru antetul selectat" Busy="_busy" OffsetChanged="DetailPage" />
+            }
+        }
+        @if(Active=="ledger") { <MudAlert Severity="Severity.Info">Al treilea grid desktop, Taxe pe linia contabila, nu este inca portat. Coloanele de taxa din linia raw nu il inlocuiesc.</MudAlert> }
+    }
+    <MudText Typo="Typo.caption">Antet XML, Analize, Stocuri, Active, D112/D300/D390/D394 si Rapoarte: neintegrate in acest workspace.</MudText>
+</MudContainer>
+@code {
+    [SupplyParameterFromQuery(Name="clase")] public int AccountQueryClasses { get; set; }
+    [SupplyParameterFromQuery(Name="solduri")] public bool AccountQueryBalances { get; set; }
+    [SupplyParameterFromQuery(Name="diferente")] public bool AccountQueryDifferences { get; set; }
+    [SupplyParameterFromQuery(Name="incorect")] public bool AccountQueryIncorrect { get; set; }
+    [SupplyParameterFromQuery(Name="sintetice")] public bool AccountQuerySynthetic { get; set; }
+    [SupplyParameterFromQuery(Name="q")] public string? AccountQuerySearch { get; set; }
+    [SupplyParameterFromQuery(Name="page")] public int AccountQueryPage { get; set; }
+    [SupplyParameterFromQuery(Name="size")] public int AccountQuerySize { get; set; } = 50;
+    [SupplyParameterFromQuery(Name="sort")] public string? AccountQuerySort { get; set; }
+    [SupplyParameterFromQuery(Name="desc")] public bool AccountQueryDesc { get; set; }
+    [SupplyParameterFromQuery(Name="selected")] public string? AccountQuerySelected { get; set; }
+
+    [Parameter] public Guid RunId {get;set;}
+    [SupplyParameterFromQuery(Name="tab")] public string? Tab {get;set;}
+    [SupplyParameterFromQuery(Name="search")] public string? Search {get;set;}
+    [SupplyParameterFromQuery(Name="skip")] public int Skip {get;set;}
+    [SupplyParameterFromQuery(Name="detailSkip")] public int DetailSkip {get;set;}
+    [SupplyParameterFromQuery(Name="parentOrdinal")] public string? Parent {get;set;}
+    private string Active=>UnifiedTabs.Normalize(Tab);
+    private string _search="";private bool _busy,_disposed;private string? _error;
+    private UnifiedPage? _headers,_details;private CancellationTokenSource? _cts;
+    protected override async Task OnParametersSetAsync() {
+        _cts?.Cancel();_cts?.Dispose();var request=_cts=new();_headers=null;_details=null;_error=null;_busy=false;_search=Search??"";
+        if(Active=="accounts")return;
+        _busy=true;
+        try {
+            var headers=await UnifiedReader.ReadAsync(RunId,Active,Skip,50,Search,null,Config,request.Token);
+            UnifiedPage? details=null;
+            if(headers.DetailModule is not null && Parent is not null) {
+                // Validate the selected parent against the same run and module, even after Refresh.
+                if(!await UnifiedReader.ParentExistsAsync(RunId,Active,Parent,Config,request.Token))
+                    throw new InvalidOperationException("Antetul selectat nu apartine acestui import/modul.");
+                details=await UnifiedReader.ReadAsync(RunId,headers.DetailModule,DetailSkip,50,null,Parent,Config,request.Token);
+            }
+            if(!_disposed && ReferenceEquals(request,_cts)) {_headers=headers;_details=details;}
+        } catch(OperationCanceledException) { }
+        catch(Exception e) {if(!_disposed && ReferenceEquals(request,_cts))_error=e.Message;}
+        finally {if(!_disposed && ReferenceEquals(request,_cts))_busy=false;}
+    }
+    private void Navigate(Dictionary<string,object?> query)=>Nav.NavigateTo(Nav.GetUriWithQueryParameters(query));
+    private void SwitchTab(string tab)=>Navigate(new(){["tab"]=tab,["search"]=null,["skip"]=0,["detailSkip"]=0,["parentOrdinal"]=null,
+        ["q"]=null,["page"]=0,["selected"]=null});
+    private void Apply()=>Navigate(new(){["search"]=_search,["skip"]=0,["detailSkip"]=0,["parentOrdinal"]=null});
+    private void SelectParent(string ordinal)=>Navigate(new(){["parentOrdinal"]=ordinal,["detailSkip"]=0});
+    private void HeaderPage(int skip)=>Navigate(new(){["skip"]=skip,["detailSkip"]=0,["parentOrdinal"]=null});
+    private void DetailPage(int skip)=>Navigate(new(){["detailSkip"]=skip});
+    public void Dispose(){_disposed=true;_cts?.Cancel();_cts?.Dispose();}
+}
