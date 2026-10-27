@@ -1,4 +1,4 @@
-﻿using FirebirdSql.Data.FirebirdClient;
+using FirebirdSql.Data.FirebirdClient;
 using SAFTValidator.Application.D406;
 using SAFTValidator.Infrastructure.D406;
 using System;
@@ -33,7 +33,6 @@ public static class D406Endpoints
                 ?? config.GetConnectionString("Default")
                 ?? throw new InvalidOperationException("Firebird connection is not configured.");
 
-            progress.Start(runId);
             await using var source = file.OpenReadStream();
             await using var temp = new MemoryStream();
             await source.CopyToAsync(temp, ct);
@@ -54,6 +53,7 @@ public static class D406Endpoints
 
                 Console.Error.WriteLine(
                     $"D406 {runId}: metadata created.");
+                progress.Start(runId);
 
                 await UpdateImportLifecycleAsync(
                     cs,

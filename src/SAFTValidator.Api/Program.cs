@@ -7,7 +7,7 @@ b.Services.AddD406MudUi();
 var cs = Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")
     ?? b.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("Firebird connection is not configured. Set FB_TEST_CONNECTION or ConnectionStrings:Default.");
-b.Services.AddDbContext<ValidatorDbContext>(o=>o.UseFirebird(cs));b.Services.AddSingleton<DashboardService>();b.Services.AddSingleton<ID406ProgressStore, InMemoryD406ProgressStore>();
+b.Services.AddDbContext<ValidatorDbContext>(o=>o.UseFirebird(cs));b.Services.AddSingleton<DashboardService>();b.Services.AddSingleton<ID406ProgressStore>(_=>new SAFTValidator.Infrastructure.D406.FirebirdD406ProgressStore(cs));
 
 SAFTValidator.Api.AccountsParity.AccountsIntegration.AddAccountsParity(b.Services, false);
 var app=b.Build();app.UseDefaultFiles();app.UseStaticFiles();
