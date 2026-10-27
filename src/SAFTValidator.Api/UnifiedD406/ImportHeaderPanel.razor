@@ -1,32 +1,50 @@
 @namespace SAFTValidator.Api.UnifiedD406
 @using FirebirdSql.Data.FirebirdClient
 @using System.Globalization
+@implements IDisposable
 @inject IConfiguration Config
 @if(_loading){<MudProgressLinear Indeterminate="true" />}
 else if(_error is not null){<MudAlert Severity="Severity.Error">@_error</MudAlert>}
 else if(_row is not null){
+@if(_headerMissing){<MudAlert Severity="Severity.Warning" Dense="true">Metadatele importului exista, dar D406_HEADER lipseste pentru aceasta rulare.</MudAlert>}
 <MudPaper Class="pa-4 my-3" Outlined="true">
- <MudText Typo="Typo.h6">Antet import XML</MudText>
+ <MudText Typo="Typo.h6">Antet XML D406</MudText>
  <dl class="d406-details">
   @foreach(var item in Fields){<dt>@item.Label</dt><dd>@Text(item.Value)</dd>}
  </dl>
 </MudPaper>}
 @code{
  [Parameter] public Guid RunId{get;set;}
- private Dictionary<string,object?>? _row;private bool _loading;private string? _error;
+ private Dictionary<string,object?>? _row;private bool _loading,_headerMissing,_disposed;private string? _error;private CancellationTokenSource? _cts;
  private IEnumerable<(string Label,object? Value)> Fields=>new[]{
   ("Fisier",Get("FILE_NAME")),("Dimensiune",Get("FILE_SIZE")),("SHA-256",Get("FILE_SHA256")),
-  ("Namespace",Get("NAMESPACE_URI")),("Schema location",Get("SCHEMA_LOCATION")),("Status",Get("STATUS")),
-  ("Etapa",Get("STAGE")),("Inceput",Get("STARTED_AT")),("Final",Get("COMPLETED_AT")),
+  ("Namespace",Get("NAMESPACE_URI")),("Schema location",Get("SCHEMA_LOCATION")),
+  ("Versiune AuditFile",Get("AUDIT_VERSION")),("Tara",Get("COUNTRY")),("Regiune",Get("REGION")),
+  ("Data creare",Get("CREATED_DATE")),("Software",Get("SOFTWARE_ID")),("Versiune software",Get("SOFTWARE_VERSION")),
+  ("CUI / Registration No.",Get("REGISTRATION_NO")),("Moneda",Get("CURRENCY_CODE")),
+  ("Perioada inceput",Period("PERIOD_START","PERIOD_START_YEAR")),("Perioada sfarsit",Period("PERIOD_END","PERIOD_END_YEAR")),
+  ("Segment",Segment()),("Baza contabilitate fiscala",Get("TAX_ACCOUNTING_BASIS")),
+  ("Status",Get("STATUS")),("Etapa",Get("STAGE")),("Inceput",Get("STARTED_AT")),("Final",Get("COMPLETED_AT")),
   ("Inregistrari procesate",Get("PROCESSED_RECORDS")),("Eroare",Get("ERROR_TEXT"))};
- protected override async Task OnParametersSetAsync(){_loading=true;_error=null;_row=null;try{
-  var cs=Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")??Config.GetConnectionString("Default")??throw new InvalidOperationException("Firebird connection missing");
-  await using var c=new FbConnection(cs);await c.OpenAsync();
-  await using var cmd=new FbCommand("SELECT FILE_NAME,FILE_SIZE,FILE_SHA256,NAMESPACE_URI,SCHEMA_LOCATION,STATUS,STAGE,STARTED_AT,COMPLETED_AT,PROCESSED_RECORDS,ERROR_TEXT FROM D406_IMPORT WHERE RUN_ID=@run",c);
-  cmd.Parameters.Add("@run",FbDbType.Char,36).Value=RunId.ToString("D");await using var r=await cmd.ExecuteReaderAsync();
-  if(!await r.ReadAsync())throw new InvalidOperationException("Importul nu exista.");
-  _row=Enumerable.Range(0,r.FieldCount).ToDictionary(r.GetName,i=>r.IsDBNull(i)?null:r.GetValue(i),StringComparer.OrdinalIgnoreCase);
- }catch(Exception e){_error=e.Message;}finally{_loading=false;}}
+ protected override async Task OnParametersSetAsync(){
+  _cts?.Cancel();_cts?.Dispose();var current=_cts=new();_loading=true;_error=null;_row=null;_headerMissing=false;
+  try{
+   var cs=Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")??Config.GetConnectionString("Default")??throw new InvalidOperationException("Firebird connection missing");
+   await using var c=new FbConnection(cs);await c.OpenAsync(current.Token);
+   const string sql=@"SELECT i.FILE_NAME,i.FILE_SIZE,i.FILE_SHA256,i.NAMESPACE_URI,i.SCHEMA_LOCATION,i.STATUS,i.STAGE,i.STARTED_AT,i.COMPLETED_AT,i.PROCESSED_RECORDS,i.ERROR_TEXT,
+ h.AUDIT_VERSION,h.COUNTRY,h.REGION,h.CREATED_DATE,h.SOFTWARE_ID,h.SOFTWARE_VERSION,h.REGISTRATION_NO,h.CURRENCY_CODE,h.PERIOD_START,h.PERIOD_START_YEAR,h.PERIOD_END,h.PERIOD_END_YEAR,h.SEGMENT_INDEX,h.TOTAL_SEGMENTS,h.TAX_ACCOUNTING_BASIS,h.RUN_ID AS HEADER_RUN_ID
+ FROM D406_IMPORT i LEFT JOIN D406_HEADER h ON h.RUN_ID=i.RUN_ID WHERE i.RUN_ID=@run";
+   await using var cmd=new FbCommand(sql,c);cmd.Parameters.Add("@run",FbDbType.Char,36).Value=RunId.ToString("D");
+   await using var r=await cmd.ExecuteReaderAsync(current.Token);if(!await r.ReadAsync(current.Token))throw new InvalidOperationException("Importul nu exista.");
+   var row=Enumerable.Range(0,r.FieldCount).ToDictionary(r.GetName,i=>r.IsDBNull(i)?null:r.GetValue(i),StringComparer.OrdinalIgnoreCase);
+   if(!_disposed&&ReferenceEquals(current,_cts)){_row=row;_headerMissing=row["HEADER_RUN_ID"] is null;}
+  }catch(OperationCanceledException){}
+  catch(Exception e){if(!_disposed&&ReferenceEquals(current,_cts))_error=e.Message;}
+  finally{if(!_disposed&&ReferenceEquals(current,_cts))_loading=false;}
+ }
  private object? Get(string key)=>_row!.GetValueOrDefault(key);
- private static string Text(object? v)=>v switch{null=>"-",DateTime d=>d.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture),_=>Convert.ToString(v,CultureInfo.InvariantCulture)??"-"};
+ private string Period(string month,string year)=>Get(month) is null&&Get(year) is null?"-":$"{Text(Get(month))}/{Text(Get(year))}";
+ private string Segment()=>Get("SEGMENT_INDEX") is null&&Get("TOTAL_SEGMENTS") is null?"-":$"{Text(Get("SEGMENT_INDEX"))} din {Text(Get("TOTAL_SEGMENTS"))}";
+ private static string Text(object? v)=>v switch{null=>"-",DateTime d when d.TimeOfDay==TimeSpan.Zero=>d.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture),DateTime d=>d.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture),_=>Convert.ToString(v,CultureInfo.InvariantCulture)??"-"};
+ public void Dispose(){_disposed=true;_cts?.Cancel();_cts?.Dispose();}
 }
