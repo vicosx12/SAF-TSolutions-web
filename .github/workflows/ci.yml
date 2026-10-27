@@ -1,4 +1,4 @@
-name: SAFT Validator CI
+﻿name: SAFT Validator CI
 on: [push, pull_request, workflow_dispatch]
 jobs:
   build-test:
@@ -12,13 +12,14 @@ jobs:
           FIREBIRD_DATABASE_DEFAULT_CHARSET: UTF8
         ports: ["3050:3050"]
     env:
-      FB_TEST_CONNECTION: database=localhost:/var/lib/firebird/data/saft_test.fdb;user=sysdba;password=masterkey;charset=UTF8
+      FB_TEST_CONNECTION: DataSource=127.0.0.1;Port=3050;Database=saft_test.fdb;User=SYSDBA;Password=masterkey;Charset=UTF8;Pooling=false;ServerType=0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v5
-        with: { dotnet-version: 10.0.401 }
+        with: { dotnet-version: 10.0.403 }
       - run: dotnet restore SAFTValidator.slnx
       - run: dotnet build SAFTValidator.slnx -c Release --no-restore
       - run: dotnet test tests/SAFTValidator.UnitTests/SAFTValidator.UnitTests.csproj -c Release --no-build --logger trx
       - run: dotnet test tests/SAFTValidator.FirebirdIntegrationTests/SAFTValidator.FirebirdIntegrationTests.csproj -c Release --no-build --logger trx
       - run: dotnet test tests/SAFTValidator.E2ETests/SAFTValidator.E2ETests.csproj -c Release --no-build --logger trx
+
