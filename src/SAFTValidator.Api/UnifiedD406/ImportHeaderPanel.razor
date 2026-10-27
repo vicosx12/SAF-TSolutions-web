@@ -1,0 +1,32 @@
+@namespace SAFTValidator.Api.UnifiedD406
+@using FirebirdSql.Data.FirebirdClient
+@using System.Globalization
+@inject IConfiguration Config
+@if(_loading){<MudProgressLinear Indeterminate="true" />}
+else if(_error is not null){<MudAlert Severity="Severity.Error">@_error</MudAlert>}
+else if(_row is not null){
+<MudPaper Class="pa-4 my-3" Outlined="true">
+ <MudText Typo="Typo.h6">Antet import XML</MudText>
+ <dl class="d406-details">
+  @foreach(var item in Fields){<dt>@item.Label</dt><dd>@Text(item.Value)</dd>}
+ </dl>
+</MudPaper>}
+@code{
+ [Parameter] public Guid RunId{get;set;}
+ private Dictionary<string,object?>? _row;private bool _loading;private string? _error;
+ private IEnumerable<(string Label,object? Value)> Fields=>new[]{
+  ("Fisier",Get("FILE_NAME")),("Dimensiune",Get("FILE_SIZE")),("SHA-256",Get("FILE_SHA256")),
+  ("Namespace",Get("NAMESPACE_URI")),("Schema location",Get("SCHEMA_LOCATION")),("Status",Get("STATUS")),
+  ("Etapa",Get("STAGE")),("Inceput",Get("STARTED_AT")),("Final",Get("COMPLETED_AT")),
+  ("Inregistrari procesate",Get("PROCESSED_RECORDS")),("Eroare",Get("ERROR_TEXT"))};
+ protected override async Task OnParametersSetAsync(){_loading=true;_error=null;_row=null;try{
+  var cs=Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")??Config.GetConnectionString("Default")??throw new InvalidOperationException("Firebird connection missing");
+  await using var c=new FbConnection(cs);await c.OpenAsync();
+  await using var cmd=new FbCommand("SELECT FILE_NAME,FILE_SIZE,FILE_SHA256,NAMESPACE_URI,SCHEMA_LOCATION,STATUS,STAGE,STARTED_AT,COMPLETED_AT,PROCESSED_RECORDS,ERROR_TEXT FROM D406_IMPORT WHERE RUN_ID=@run",c);
+  cmd.Parameters.Add("@run",FbDbType.Char,36).Value=RunId.ToString("D");await using var r=await cmd.ExecuteReaderAsync();
+  if(!await r.ReadAsync())throw new InvalidOperationException("Importul nu exista.");
+  _row=Enumerable.Range(0,r.FieldCount).ToDictionary(r.GetName,i=>r.IsDBNull(i)?null:r.GetValue(i),StringComparer.OrdinalIgnoreCase);
+ }catch(Exception e){_error=e.Message;}finally{_loading=false;}}
+ private object? Get(string key)=>_row!.GetValueOrDefault(key);
+ private static string Text(object? v)=>v switch{null=>"-",DateTime d=>d.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture),_=>Convert.ToString(v,CultureInfo.InvariantCulture)??"-"};
+}

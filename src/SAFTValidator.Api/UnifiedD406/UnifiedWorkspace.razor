@@ -16,7 +16,9 @@
             }
         </div>
     </MudPaper>
-    @if (Active=="accounts") {
+    @if (Active=="header") {
+        <ImportHeaderPanel RunId="@RunId" @key="RunId" />
+    } else if (Active=="accounts") {
         <AccountsPanel RunId="@RunId" @key="RunId" Classes="@AccountQueryClasses" Balances="@AccountQueryBalances" Differences="@AccountQueryDifferences" Incorrect="@AccountQueryIncorrect" Synthetic="@AccountQuerySynthetic" Search="@AccountQuerySearch" Page="@AccountQueryPage" Size="@AccountQuerySize" SortField="@AccountQuerySort" Desc="@AccountQueryDesc" SelectedKey="@AccountQuerySelected" />
     } else {
         <div style="display:flex;gap:8px;align-items:center">
@@ -35,7 +37,7 @@
         }
         @if(Active=="ledger") { <MudAlert Severity="Severity.Info">Al treilea grid desktop, Taxe pe linia contabila, nu este inca portat. Coloanele de taxa din linia raw nu il inlocuiesc.</MudAlert> }
     }
-    <MudText Typo="Typo.caption">Antet XML, Analize, Stocuri, Active, D112/D300/D390/D394 si Rapoarte: neintegrate in acest workspace.</MudText>
+    <MudText Typo="Typo.caption">Analize, Stocuri, Active, D112/D300/D390/D394 si Rapoarte: neintegrate in acest workspace.</MudText>
 </MudContainer>
 @code {
     [SupplyParameterFromQuery(Name="clase")] public int AccountQueryClasses { get; set; }

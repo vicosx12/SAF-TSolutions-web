@@ -6,6 +6,7 @@ public sealed record UnifiedTab(string Id,string Label);
 public static class UnifiedTabs
 {
     public static readonly UnifiedTab[] All = [
+        new("header","Antet XML"),
         new("accounts","Conturi"),new("customers","Clienti"),new("suppliers","Furnizori"),
         new("taxes","Taxe"),new("uoms","Unitati de masura"),new("products","Produse"),
         new("ledger","Registru contabil"),new("sales","Facturi vanzari"),
