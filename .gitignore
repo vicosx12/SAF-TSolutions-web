@@ -33,3 +33,5 @@ D406_*.xml
 Thumbs.db
 .DS_Store
 *.bak
+.patch-backups/
+bck/
