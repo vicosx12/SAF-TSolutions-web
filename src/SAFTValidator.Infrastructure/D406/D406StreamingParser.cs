@@ -6,7 +6,7 @@ public sealed class D406StreamingParser(ID406ImportSink sink)
  public async Task<D406ImportCounts> ParseAsync(Guid runId,Stream input,CancellationToken ct)
  {
   var settings=new XmlReaderSettings{Async=true,DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,IgnoreComments=true,IgnoreWhitespace=true,MaxCharactersInDocument=2_000_000_000};
-  using var r=XmlReader.Create(input,settings);var c=new MutableCounts();long accountOrdinal=0,partyOrdinal=0,taxOrdinal=0,uomOrdinal=0,productOrdinal=0,transactionOrdinal=0,glLineOrdinal=0,invoiceOrdinal=0,invoiceLineOrdinal=0,paymentOrdinal=0,paymentLineOrdinal=0;string? section=null,invoiceSide=null;
+  using var r=XmlReader.Create(input,settings);var c=new MutableCounts();long accountOrdinal=0,partyOrdinal=0,taxOrdinal=0,uomOrdinal=0,analysisOrdinal=0,productOrdinal=0,transactionOrdinal=0,glLineOrdinal=0,invoiceOrdinal=0,invoiceLineOrdinal=0,paymentOrdinal=0,paymentLineOrdinal=0;string? section=null,invoiceSide=null;
   try{
    while(await r.ReadAsync()){
     ct.ThrowIfCancellationRequested();if(r.NodeType!=XmlNodeType.Element)continue;var n=r.LocalName;
@@ -19,6 +19,7 @@ public sealed class D406StreamingParser(ID406ImportSink sink)
     if(n is "Customer" or "Supplier"){var x=await ReadElementAsync(r,ct);await sink.WritePartyAsync(runId,Party(++partyOrdinal,x,n),ct);if(n=="Customer")c.Customers++;else c.Suppliers++;continue;}
     if(n=="TaxTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteTaxCodeAsync(runId,Tax(++taxOrdinal,x),ct);c.TaxCodes++;continue;}
     if(n=="UOMTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteUomAsync(runId,new(++uomOrdinal,T(x,"UnitOfMeasure"),T(x,"Description")),ct);c.Uoms++;continue;}
+    if(n=="AnalysisTypeTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteAnalysisTypeAsync(runId,new(++analysisOrdinal,T(x,"AnalysisID"),T(x,"AnalysisIDDescription"),T(x,"AnalysisType"),T(x,"AnalysisTypeDescription"),T(x,"NID"),T(x,"CentruCost")),ct);c.AnalysisTypes++;continue;}
     if(n=="Product"){var x=await ReadElementAsync(r,ct);await sink.WriteProductAsync(runId,Product(++productOrdinal,x),ct);c.Products++;continue;}
     if(n=="Transaction"&&section=="GeneralLedgerEntries"){var x=await ReadElementAsync(r,ct);var tx=Transaction(++transactionOrdinal,x);await sink.WriteTransactionAsync(runId,tx,ct);c.Transactions++;foreach(var le in E(x,"TransactionLine")){await sink.WriteTransactionLineAsync(runId,TransactionLine(++glLineOrdinal,tx.SourceOrdinal,tx.TransactionId,le),ct);c.TransactionLines++;}continue;}
     if(n=="Invoice"&&invoiceSide is not null){var x=await ReadElementAsync(r,ct);var inv=Invoice(++invoiceOrdinal,x,invoiceSide);await sink.WriteInvoiceAsync(runId,inv,ct);if(invoiceSide=="Sales")c.SalesInvoices++;else c.PurchaseInvoices++;foreach(var le in E(x,"InvoiceLine")){await sink.WriteInvoiceLineAsync(runId,InvoiceLine(++invoiceLineOrdinal,inv.SourceOrdinal,inv.Side,inv.InvoiceNo,le),ct);c.InvoiceLines++;}continue;}
@@ -69,7 +70,7 @@ catch (Exception ex)
  static D406InvoiceLine InvoiceLine(long ordinal,long invoiceOrdinal,string side,string no,XElement x){var tax=TaxInfo(x);return new(ordinal,invoiceOrdinal,side,no,I(x,"LineNumber"),T(x,"AccountID"),T(x,"ProductCode"),D(x,"Quantity"),D(x,"UnitPrice"),Dt(x,"TaxPointDate"),T(x,"Description"),D(x,"InvoiceLineAmount"),T(x,"DebitCreditIndicator"),tax.Item1,tax.Item2,D(X(x,"TaxInformation")??x,"TaxPercentage"),tax.Item3,D(X(x,"TaxInformation")??x,"TaxAmount"));}
  static D406Payment Payment(long ordinal,XElement x)=>new(ordinal,T(x,"PaymentRefNo"),Dt(x,"TransactionDate"),T(x,"PaymentMethod"),T(x,"Description"));
  static D406PaymentLine PaymentLine(long ordinal,long paymentOrdinal,string no,int i,XElement x){var tax=TaxInfo(x);return new(ordinal,paymentOrdinal,no,i,T(x,"AccountID"),T(x,"CustomerID"),T(x,"SupplierID"),T(x,"DebitCreditIndicator"),D(x,"PaymentLineAmount"),tax.Item1,tax.Item2,D(X(x,"TaxInformation")??x,"TaxAmount"));}
- sealed class MutableCounts{public int Accounts,Customers,Suppliers,TaxCodes,Uoms,Products,Transactions,TransactionLines,SalesInvoices,PurchaseInvoices,InvoiceLines,Payments,PaymentLines;public D406ImportCounts Freeze()=>new(Accounts,Customers,Suppliers,TaxCodes,Uoms,Products,Transactions,TransactionLines,SalesInvoices,PurchaseInvoices,InvoiceLines,Payments,PaymentLines);}
+ sealed class MutableCounts{public int Accounts,Customers,Suppliers,TaxCodes,Uoms,AnalysisTypes,Products,Transactions,TransactionLines,SalesInvoices,PurchaseInvoices,InvoiceLines,Payments,PaymentLines;public D406ImportCounts Freeze()=>new(Accounts,Customers,Suppliers,TaxCodes,Uoms,Products,Transactions,TransactionLines,SalesInvoices,PurchaseInvoices,InvoiceLines,Payments,PaymentLines,AnalysisTypes);}
 }
 
 
