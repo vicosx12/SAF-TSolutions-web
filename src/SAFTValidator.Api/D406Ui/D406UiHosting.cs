@@ -15,8 +15,8 @@ public static class D406UiHosting
     }
     public static WebApplication MapD406MudUi(this WebApplication app)
     {
-        // Opt-in local testing only. This is not a production authorization policy.
-        if(Environment.GetEnvironmentVariable("SAFT_D406_UI_ENABLED")!="true")return app;
+        // Imported accounting data stays local-only; this is not production authorization.
+        if (!app.Environment.IsDevelopment() && Environment.GetEnvironmentVariable("SAFT_D406_UI_ENABLED") != "true") return app;
         app.Use(async(context,next)=>{
             var path=context.Request.Path;
             if(path.StartsWithSegments("/d406")||path.StartsWithSegments("/_blazor")||path.StartsWithSegments("/api/d406-ui"))

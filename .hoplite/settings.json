@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "run": "ASPNETCORE_ENVIRONMENT=Development dotnet run --project src/SAFTValidator.Api --no-launch-profile --urls http://0.0.0.0:3000"
+  },
+  "ports": { "preview": 3000 }
+}

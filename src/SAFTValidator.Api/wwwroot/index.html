@@ -1,1 +1,119 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>SAFT Validator Web</title><style>body{font-family:Segoe UI;margin:2rem}button{padding:.6rem}pre{background:#eee;padding:1rem}</style></head><body><h1>SAFT Validator Web</h1><p>Build consolidat pentru testare .NET 10 + Firebird.</p><button onclick="seed()">Creează date demo</button><pre id="o">GET /health</pre><script>async function seed(){let r=await fetch('/api/dev/seed',{method:'POST'});document.querySelector('#o').textContent=await r.text()}</script></body></html>
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import SAF-T D406</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;line-height:1.5;margin:2rem auto;padding:0 1rem;max-width:48rem;color:#182230}
+    h1{margin-bottom:.25rem}section{border:1px solid #ccd4df;border-radius:.5rem;padding:1.25rem;margin:1.5rem 0}
+    label{display:block;font-weight:600;margin-bottom:.5rem}input,button{font:inherit}input{display:block;margin:.5rem 0 1rem;max-width:100%}
+    button{padding:.6rem 1rem;cursor:pointer}button:disabled{cursor:wait} [role=status]{min-height:1.5em;margin:.75rem 0}
+    [role=alert]{color:#a11;margin:.75rem 0}pre{background:#f2f4f7;padding:1rem;white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <h1>Import SAF-T D406</h1>
+  <p>Selectați fișierul XML D406 pentru import. După procesarea reușită veți ajunge la paginile cu datele SAF-T.</p>
+
+  <section aria-labelledby="import-title">
+    <h2 id="import-title">Import fișier XML</h2>
+    <form id="import-form">
+      <label for="d406-file">Fișier XML D406</label>
+      <input id="d406-file" name="file" type="file" accept=".xml,application/xml,text/xml" required aria-describedby="file-help">
+      <p id="file-help">Format XML, maximum 500 MB.</p>
+      <button id="import-button" type="submit">Importă fișierul</button>
+    </form>
+    <p id="import-status" role="status" aria-live="polite"></p>
+    <p id="import-error" role="alert" hidden></p>
+  </section>
+
+  <section aria-labelledby="demo-title">
+    <h2 id="demo-title">Date demo</h2>
+    <p>Opțiune pentru mediul de testare.</p>
+    <button id="demo-button" type="button">Creează date demo</button>
+    <pre id="demo-output" aria-live="polite">GET /health</pre>
+  </section>
+
+  <script>
+    const form = document.querySelector('#import-form');
+    const fileInput = document.querySelector('#d406-file');
+    const importButton = document.querySelector('#import-button');
+    const status = document.querySelector('#import-status');
+    const error = document.querySelector('#import-error');
+    const maxFileSize = 500_000_000;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+      error.textContent = '';
+      status.textContent = '';
+      const file = fileInput.files[0];
+      if (!file) {
+        error.textContent = 'Selectați un fișier XML pentru import.';
+        error.hidden = false;
+        fileInput.focus();
+        return;
+      }
+      if (!file.name.toLowerCase().endsWith('.xml')) {
+        error.textContent = 'Fișierul trebuie să aibă extensia .xml.';
+        error.hidden = false;
+        fileInput.focus();
+        return;
+      }
+      if (file.size === 0 || file.size > maxFileSize) {
+        error.textContent = file.size === 0 ? 'Fișierul selectat este gol.' : 'Fișierul depășește limita de 500 MB.';
+        error.hidden = false;
+        fileInput.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      importButton.disabled = true;
+      fileInput.disabled = true;
+      status.textContent = 'Importul este în curs. Vă rugăm să așteptați…';
+      try {
+        const response = await fetch('/api/import/d406', { method: 'POST', body: data });
+        let result = {};
+        try { result = await response.json(); } catch { /* Răspunsul poate să nu fie JSON. */ }
+        if (!response.ok) {
+          throw new Error(response.status === 400
+            ? 'Fișierul nu a putut fi acceptat. Verificați formatul și dimensiunea.'
+            : 'Importul nu a reușit. Verificați fișierul și încercați din nou.');
+        }
+        if (!result.runId || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(result.runId)) {
+          throw new Error('Importul a răspuns cu un rezultat neașteptat. Încercați din nou.');
+        }
+        status.textContent = 'Import reușit. Se deschid paginile SAF-T…';
+        window.location.assign('/d406/' + encodeURIComponent(result.runId));
+      } catch (e) {
+        status.textContent = '';
+        error.textContent = e instanceof TypeError
+          ? 'Nu s-a putut contacta serviciul de import. Verificați conexiunea și încercați din nou.'
+          : e.message;
+        error.hidden = false;
+      } finally {
+        importButton.disabled = false;
+        fileInput.disabled = false;
+      }
+    });
+
+    document.querySelector('#demo-button').addEventListener('click', async () => {
+      const output = document.querySelector('#demo-output');
+      const button = document.querySelector('#demo-button');
+      button.disabled = true;
+      output.textContent = 'Se creează datele demo…';
+      try {
+        const response = await fetch('/api/dev/seed', { method: 'POST' });
+        output.textContent = response.ok
+          ? await response.text()
+          : 'Crearea datelor demo nu a reușit. Încercați din nou.';
+      } catch {
+        output.textContent = 'Nu s-a putut contacta serviciul demo.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

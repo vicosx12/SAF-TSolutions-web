@@ -35,6 +35,13 @@ public sealed class SmokeTests :
 
         response.EnsureSuccessStatusCode();
     }
+
+    [Fact]
+    public async Task D406_ui_rejects_requests_without_loopback_address()
+    {
+        using var response = await client.GetAsync($"/d406/{Guid.NewGuid()}", TestContext.Current.CancellationToken);
+        Assert.Equal(System.Net.HttpStatusCode.Forbidden, response.StatusCode);
+    }
     [Fact]
     public async Task D406_import_rejects_non_multipart_content()
     {
