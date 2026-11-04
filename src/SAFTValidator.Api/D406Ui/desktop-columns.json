@@ -1548,7 +1548,7 @@
       "DesktopName": "TaxBase",
       "Caption": "* TaxBase",
       "Source": "GeneralLedgerEntriesLines.TaxBase",
-      "RawField": null,
+      "RawField": "TAX_BASE",
       "Order": 11,
       "Format": "Z"
     },

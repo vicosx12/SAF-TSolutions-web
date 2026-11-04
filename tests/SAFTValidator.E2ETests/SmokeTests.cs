@@ -12,6 +12,17 @@ public sealed class SmokeTests :
     }
 
     [Fact]
+    public void Gl_tax_base_is_available_in_desktop_projection()
+    {
+        var column = Assert.Single(SAFTValidator.Api.D406Ui.DesktopColumns.All["GridGeneralLedgerEntriesLines"], x => x.DesktopName == "TaxBase");
+        Assert.Equal("TAX_BASE", column.RawField);
+        var cells = new Dictionary<string, object?> { ["TAX_BASE"] = 123.45m };
+        var row = Assert.IsType<SAFTValidator.Api.D406Ui.GlLineRow>(SAFTValidator.Api.D406Ui.D406RowFactory.Create("D406_GL_LINE", Guid.NewGuid(), cells));
+        Assert.Equal(123.45m, row.TAX_BASE);
+        Assert.Equal("123.45", SAFTValidator.Api.D406Ui.CellText.Format(row.Cells[column.RawField!]));
+    }
+
+    [Fact]
     public async Task Health_is_ok()
     {
         var ct =
@@ -23,5 +34,46 @@ public sealed class SmokeTests :
                 ct);
 
         response.EnsureSuccessStatusCode();
+    }
+    [Fact]
+    public async Task D406_import_rejects_non_multipart_content()
+    {
+        using var content = new StringContent("<AuditFile />");
+        using var response = await client.PostAsync("/api/import/d406", content, TestContext.Current.CancellationToken);
+        Assert.Equal(System.Net.HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task D406_import_rejects_missing_or_empty_file()
+    {
+        using var missing = new MultipartFormDataContent();
+        missing.Add(new StringContent("value"), "other");
+        using var missingResponse = await client.PostAsync("/api/import/d406", missing, TestContext.Current.CancellationToken);
+        Assert.Equal(System.Net.HttpStatusCode.BadRequest, missingResponse.StatusCode);
+
+        using var empty = new MultipartFormDataContent();
+        empty.Add(new ByteArrayContent([]), "file", "empty.xml");
+        using var emptyResponse = await client.PostAsync("/api/import/d406", empty, TestContext.Current.CancellationToken);
+        Assert.Equal(System.Net.HttpStatusCode.BadRequest, emptyResponse.StatusCode);
+    }
+
+    [Fact]
+    public async Task Seed_endpoint_is_unavailable_in_production()
+    {
+        using var production = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder => builder.UseSetting("environment", "Production"));
+        using var productionClient = production.CreateClient();
+        using var response = await productionClient.PostAsync("/api/dev/seed", null, TestContext.Current.CancellationToken);
+        Assert.Equal(System.Net.HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Seed_endpoint_is_mapped_in_development()
+    {
+        using var development = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder => builder.UseSetting("environment", "Development"));
+        using var developmentClient = development.CreateClient();
+        using var response = await developmentClient.GetAsync("/api/dev/seed", TestContext.Current.CancellationToken);
+        Assert.Equal(System.Net.HttpStatusCode.MethodNotAllowed, response.StatusCode);
     }
 }

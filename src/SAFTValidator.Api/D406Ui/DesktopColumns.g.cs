@@ -217,7 +217,7 @@ public static class DesktopColumns {
   new("Amount","* Amount","GeneralLedgerEntriesLines.Amount",null,8,"Z"),
   new("CurrencyCode","* CurrencyCode","GeneralLedgerEntriesLines.CurrencyCode","CURRENCY_CODE",9,""),
   new("CurrencyAmount","* CurrencyAmount","GeneralLedgerEntriesLines.CurrencyAmount","CURRENCY_AMOUNT",10,""),
-  new("TaxBase","* TaxBase","GeneralLedgerEntriesLines.TaxBase",null,11,"Z"),
+  new("TaxBase","* TaxBase","GeneralLedgerEntriesLines.TaxBase","TAX_BASE",11,"Z"),
   new("TaxAmount","* TaxAmount","GeneralLedgerEntriesLines.TaxAmount","TAX_AMOUNT",12,"Z"),
   new("ExchangeRate","* ExchangeRate","GeneralLedgerEntriesLines.ExchangeRate",null,13,"Z"),
   new("StandardID","StandardAccountID","GeneralLedgerEntriesLines.StandardID",null,14,""),

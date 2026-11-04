@@ -10,6 +10,7 @@ public interface ID406ImportSink
  ValueTask WriteProductAsync(Guid runId,D406Product row,CancellationToken ct);
  ValueTask WriteTransactionAsync(Guid runId,D406Transaction row,CancellationToken ct);
  ValueTask WriteTransactionLineAsync(Guid runId,D406TransactionLine row,CancellationToken ct);
+ ValueTask WriteTransactionTaxInformationAsync(Guid runId,D406TransactionTaxInformation row,CancellationToken ct);
  ValueTask WriteInvoiceAsync(Guid runId,D406Invoice row,CancellationToken ct);
  ValueTask WriteInvoiceLineAsync(Guid runId,D406InvoiceLine row,CancellationToken ct);
  ValueTask WritePaymentAsync(Guid runId,D406Payment row,CancellationToken ct);

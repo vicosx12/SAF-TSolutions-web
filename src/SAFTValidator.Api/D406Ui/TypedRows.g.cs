@@ -110,6 +110,7 @@ public sealed record GlLineRow : D406Row {
  public decimal? CURRENCY_AMOUNT {get;init;}
  public string? TAX_TYPE {get;init;}
  public string? TAX_CODE {get;init;}
+ public decimal? TAX_BASE {get;init;}
  public decimal? TAX_AMOUNT {get;init;}
  public long? SOURCE_ORDINAL {get;init;}
  public long? TRANSACTION_SOURCE_ORDINAL {get;init;}

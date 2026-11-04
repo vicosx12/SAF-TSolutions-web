@@ -34,13 +34,10 @@ public static class D406Endpoints
                 ?? throw new InvalidOperationException("Firebird connection is not configured.");
 
             progress.Start(runId);
-            await using var source = file.OpenReadStream();
-            await using var temp = new MemoryStream();
-            await source.CopyToAsync(temp, ct);
-            temp.Position = 0;
-            var sha = Convert.ToHexString(await SHA256.HashDataAsync(temp, ct))
-                .ToLowerInvariant();
-            temp.Position = 0;
+            string sha;
+            await using (var hashStream = file.OpenReadStream())
+                sha = Convert.ToHexString(await SHA256.HashDataAsync(hashStream, ct))
+                    .ToLowerInvariant();
 
             try
             {
@@ -77,10 +74,11 @@ public static class D406Endpoints
                 Console.Error.WriteLine(
                     $"D406 {runId}: parser starting.");
 
+                await using var importStream = file.OpenReadStream();
                 var counts =
                     await parser.ParseAsync(
                         runId,
-                        temp,
+                        importStream,
                         ct);
 
                 var processed =

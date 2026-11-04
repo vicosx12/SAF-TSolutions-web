@@ -2,8 +2,10 @@ using SAFTValidator.Domain;
 namespace SAFTValidator.Application;
 public sealed class DashboardService
 {
- public ValidationCard Card(Guid runId,IEnumerable<D394Row> source){var a=source.ToArray();return new("D394",a.Length,a.Count(x=>Math.Abs(x.BaseDifference)>1||Math.Abs(x.VatDifference)>1),a.Sum(x=>x.BaseDifference),a.Sum(x=>x.VatDifference),$"/runs/{runId:D}/d394");}
- public DrillPage<D394Row> Drill(IEnumerable<D394Row> source,bool onlyIncorrect,int skip,int take){var a=source.Where(x=>!onlyIncorrect||Math.Abs(x.BaseDifference)>1||Math.Abs(x.VatDifference)>1).OrderBy(x=>x.FunctionalKey,StringComparer.Ordinal).ToArray();return new(a.Skip(skip).Take(take).ToArray(),a.Length,a.Sum(x=>x.BaseDeclared),a.Sum(x=>x.BaseCalculated),a.Sum(x=>x.VatDeclared),a.Sum(x=>x.VatCalculated));}
+ private static bool IncludedInD394Totals(D394Row row) => !(row.Tip == "N" && row.Saft);
+ private static bool HasDifference(D394Row row) => Math.Abs(row.BaseDifference) > 1 || Math.Abs(row.VatDifference) > 1;
+ public ValidationCard Card(Guid runId,IEnumerable<D394Row> source){var a=source.ToArray();var totals=a.Where(IncludedInD394Totals).ToArray();return new("D394",a.Length,totals.Count(HasDifference),totals.Sum(x=>x.BaseDifference),totals.Sum(x=>x.VatDifference),$"/runs/{runId:D}/d394");}
+ public DrillPage<D394Row> Drill(IEnumerable<D394Row> source,bool onlyIncorrect,int skip,int take){var a=source.Where(x=>!onlyIncorrect||(IncludedInD394Totals(x)&&HasDifference(x))).OrderBy(x=>x.FunctionalKey,StringComparer.Ordinal).ToArray();var totals=a.Where(IncludedInD394Totals).ToArray();return new(a.Skip(skip).Take(take).ToArray(),a.Length,totals.Sum(x=>x.BaseDeclared),totals.Sum(x=>x.BaseCalculated),totals.Sum(x=>x.VatDeclared),totals.Sum(x=>x.VatCalculated));}
 }
 public sealed class NavigationStateCodec
 {
