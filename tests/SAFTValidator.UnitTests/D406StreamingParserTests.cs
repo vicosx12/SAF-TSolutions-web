@@ -108,11 +108,33 @@ public class D406StreamingParserTests
         Assert.True(sink.Failed);
     }
 
+    [Theory]
+    [InlineData("SalesInvoices")]
+    [InlineData("PurchaseInvoices")]
+    public async Task Invoice_line_reads_nested_amount_without_concatenating_currency(string section)
+    {
+        var sink = new RecordingSink();
+        var xml = $"<AuditFile xmlns=\"{Ns}\"><Header/><SourceDocuments><{section}><Invoice><InvoiceNo>I1</InvoiceNo><InvoiceLine><LineNumber>1</LineNumber><InvoiceLineAmount><Amount>1817.28</Amount><CurrencyCode>RON</CurrencyCode><CurrencyAmount>1817.28</CurrencyAmount><ExchangeRate>1</ExchangeRate></InvoiceLineAmount></InvoiceLine></Invoice></{section}></SourceDocuments></AuditFile>";
+        await new D406StreamingParser(sink).ParseAsync(Guid.NewGuid(), StreamOf(xml), TestContext.Current.CancellationToken);
+        Assert.Equal(1817.28m, sink.InvoiceLine!.LineAmount);
+    }
+
+    [Fact]
+    public async Task Payment_line_reads_nested_amount()
+    {
+        var sink = new RecordingSink();
+        var xml = $"<AuditFile xmlns=\"{Ns}\"><Header/><SourceDocuments><Payments><Payment><PaymentRefNo>P1</PaymentRefNo><PaymentLine><PaymentLineAmount><Amount>42.50</Amount><CurrencyCode>RON</CurrencyCode><CurrencyAmount>42.50</CurrencyAmount></PaymentLineAmount></PaymentLine></Payment></Payments></SourceDocuments></AuditFile>";
+        await new D406StreamingParser(sink).ParseAsync(Guid.NewGuid(), StreamOf(xml), TestContext.Current.CancellationToken);
+        Assert.Equal(42.50m, sink.PaymentLine!.Amount);
+    }
+
     private static Stream StreamOf(string xml) => new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xml));
 
     private sealed class RecordingSink : ID406ImportSink
     {
         public D406Account? Account { get; private set; }
+        public D406InvoiceLine? InvoiceLine { get; private set; }
+        public D406PaymentLine? PaymentLine { get; private set; }
         public D406TransactionLine? TransactionLine { get; private set; }
         public List<D406TransactionTaxInformation> TaxInformation { get; } = [];
         public bool Completed { get; private set; }
@@ -127,9 +149,9 @@ public class D406StreamingParserTests
         public ValueTask WriteTransactionLineAsync(Guid id, D406TransactionLine row, CancellationToken ct) { TransactionLine = row; return ValueTask.CompletedTask; }
         public ValueTask WriteTransactionTaxInformationAsync(Guid id, D406TransactionTaxInformation row, CancellationToken ct) { TaxInformation.Add(row); return ValueTask.CompletedTask; }
         public ValueTask WriteInvoiceAsync(Guid id, D406Invoice row, CancellationToken ct) => ValueTask.CompletedTask;
-        public ValueTask WriteInvoiceLineAsync(Guid id, D406InvoiceLine row, CancellationToken ct) => ValueTask.CompletedTask;
+        public ValueTask WriteInvoiceLineAsync(Guid id, D406InvoiceLine row, CancellationToken ct) { InvoiceLine = row; return ValueTask.CompletedTask; }
         public ValueTask WritePaymentAsync(Guid id, D406Payment row, CancellationToken ct) => ValueTask.CompletedTask;
-        public ValueTask WritePaymentLineAsync(Guid id, D406PaymentLine row, CancellationToken ct) => ValueTask.CompletedTask;
+        public ValueTask WritePaymentLineAsync(Guid id, D406PaymentLine row, CancellationToken ct) { PaymentLine = row; return ValueTask.CompletedTask; }
         public ValueTask CompleteAsync(Guid id, D406ImportCounts counts, CancellationToken ct) { Completed = true; return ValueTask.CompletedTask; }
         public ValueTask FailAsync(Guid id, string error, CancellationToken ct) { Failed = true; return ValueTask.CompletedTask; }
     }
