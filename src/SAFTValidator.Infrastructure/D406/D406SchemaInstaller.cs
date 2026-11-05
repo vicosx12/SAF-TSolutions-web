@@ -14,4 +14,18 @@ public static class D406SchemaInstaller
   await using var index=new FbCommand("CREATE INDEX IX_D406_MASTER_RECORD_KIND ON D406_MASTER_RECORD (RUN_ID, KIND)",c);
   try{await index.ExecuteNonQueryAsync(ct);}catch(FbException ex) when(ex.Message.Contains("already exists",StringComparison.OrdinalIgnoreCase)){}
  }
+ /// <summary>database/025: JOURNAL_ID on transactions and EXCHANGE_RATE on GL lines, added in place for existing databases.</summary>
+ public static async Task EnsureGleColumnsAsync(FbConnection c,CancellationToken ct)
+ {
+  await EnsureColumnAsync(c,"D406_GL_TRANSACTION","JOURNAL_ID","VARCHAR(128)",ct);
+  await EnsureColumnAsync(c,"D406_GL_LINE","EXCHANGE_RATE","DECIMAL(18,6)",ct);
+ }
+ static async Task EnsureColumnAsync(FbConnection c,string table,string column,string type,CancellationToken ct)
+ {
+  await using var check=new FbCommand("SELECT COUNT(*) FROM RDB$RELATION_FIELDS WHERE RDB$RELATION_NAME=@t AND RDB$FIELD_NAME=@c",c);
+  check.Parameters.AddWithValue("@t",table);check.Parameters.AddWithValue("@c",column);
+  if(Convert.ToInt32(await check.ExecuteScalarAsync(ct))>0)return;
+  try{await using var alter=new FbCommand($"ALTER TABLE {table} ADD {column} {type}",c);await alter.ExecuteNonQueryAsync(ct);}
+  catch(FbException ex) when(ex.Message.Contains("already exists",StringComparison.OrdinalIgnoreCase)||ex.Message.Contains("unsuccessful metadata update",StringComparison.OrdinalIgnoreCase)){}
+ }
 }

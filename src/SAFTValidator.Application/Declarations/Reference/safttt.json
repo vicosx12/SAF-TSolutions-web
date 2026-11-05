@@ -1,1290 +1,1612 @@
 [
 {
 "TaxType": "000",
-"Denumire2": "Cod utilizat doar in cazurile prezentate mai jos:\n\n- Pentru tranzactiile raportate in sectiunea GeneralLedgerEntries care nu sunt relevante\npentru raportarea de taxe si impozite se va raporta TaxType 000 si TaxCode 000000.\n\n- Pentru operati"
+"Denumire2": "Cod utilizat doar in cazurile prezentate mai jos:\n\n- Pentru tranzactiile raportate in sectiunea GeneralLedgerEntries care nu sunt relevante\npentru raportarea de taxe si impozite se va raporta TaxType 000 si TaxCode 000000.\n\n- Pentru operati",
+"Denumire": "Cod utilizat doar in cazurile prezentate mai jos:\n\n- Pentru tranzactiile raportate in sectiunea GeneralLedgerEntries care nu sunt relevante\npentru raportarea de taxe si impozite se va raporta TaxType 000 si TaxCode 00000"
 },
 {
 "TaxType": "100",
-"Denumire2": "Impozit pe profit"
+"Denumire2": "Impozit pe profit",
+"Denumire": "Impozit pe profit"
 },
 {
 "TaxType": "101",
-"Denumire2": "Varsaminte din veniturile nete ale Bancii Nationale a Romaniei"
+"Denumire2": "Varsaminte din veniturile nete ale Bancii Nationale a Romaniei",
+"Denumire": "Varsaminte din veniturile nete ale Bancii Nationale a Romaniei"
 },
 {
 "TaxType": "102",
-"Denumire2": "Plati anticipate in contul impozitului pe profit anual datorat de bancile comerciale,persosne juridice romane si sucursalele din Romania ale bancilor, persoane juridice straine"
+"Denumire2": "Plati anticipate in contul impozitului pe profit anual datorat de bancile comerciale,persosne juridice romane si sucursalele din Romania ale bancilor, persoane juridice straine",
+"Denumire": "Plati anticipate in contul impozitului pe profit anual datorat de bancile comerciale,persosne juridice romane si sucursalele din Romania ale bancilor, persoane juridice straine"
 },
 {
 "TaxType": "103",
-"Denumire2": "Impozit pe profit /plati anticipate in contul impozitului pe profit anual datorat /datorate de persoane juridice române, altele decât cele de la pct.1, precum si de persoanele juridice cu sediul social in România, infiintate potrivit legisl"
+"Denumire2": "Impozit pe profit /plati anticipate in contul impozitului pe profit anual datorat /datorate de persoane juridice române, altele decât cele de la pct.1, precum si de persoanele juridice cu sediul social in România, infiintate potrivit legisl",
+"Denumire": "Impozit pe profit /plati anticipate in contul impozitului pe profit anual datorat /datorate de persoane juridice române, altele decât cele de la pct.1, precum si de persoanele juridice cu sediul social in România, infiin"
 },
 {
 "TaxType": "104",
-"Denumire2": "Impozit pe profit anual"
+"Denumire2": "Impozit pe profit anual",
+"Denumire": "Impozit pe profit anual"
 },
 {
 "TaxType": "105",
-"Denumire2": "Impozit pe profit datorat de persoane juridice straine, altele decât cele de la pct.1 sau plati anticipate in contul impozitului pe profit anual, datorate de catre persoanele juridice straine care desfasoara activitate prin intermediul unui"
+"Denumire2": "Impozit pe profit datorat de persoane juridice straine, altele decât cele de la pct.1 sau plati anticipate in contul impozitului pe profit anual, datorate de catre persoanele juridice straine care desfasoara activitate prin intermediul unui",
+"Denumire": "Impozit pe profit datorat de persoane juridice straine, altele decât cele de la pct.1 sau plati anticipate in contul impozitului pe profit anual, datorate de catre persoanele juridice straine care desfasoara activitate p"
 },
 {
 "TaxType": "106",
-"Denumire2": "Impozit pe profit din asociere datorat de persoane fizice"
+"Denumire2": "Impozit pe profit din asociere datorat de persoane fizice",
+"Denumire": "Impozit pe profit din asociere datorat de persoane fizice"
 },
 {
 "TaxType": "107",
-"Denumire2": "Impozit pe profit scutit"
+"Denumire2": "Impozit pe profit scutit",
+"Denumire": "Impozit pe profit scutit"
 },
 {
 "TaxType": "110",
-"Denumire2": "Fondul Romania"
+"Denumire2": "Fondul Romania",
+"Denumire": "Fondul Romania"
 },
 {
 "TaxType": "111",
-"Denumire2": "Impozit pe profit scutit conform art.38 alin(1) din Codul fiscal"
+"Denumire2": "Impozit pe profit scutit conform art.38 alin(1) din Codul fiscal",
+"Denumire": "Impozit pe profit scutit conform art.38 alin(1) din Codul fiscal"
 },
 {
 "TaxType": "112",
-"Denumire2": "Impozit pe profit scutit conform art.38 alin(3) din Codul fiscal"
+"Denumire2": "Impozit pe profit scutit conform art.38 alin(3) din Codul fiscal",
+"Denumire": "Impozit pe profit scutit conform art.38 alin(3) din Codul fiscal"
 },
 {
 "TaxType": "113",
-"Denumire2": "Impozit pe profit scutit conform art.38 alin(8), (9) sau (11) din Codul fiscal"
+"Denumire2": "Impozit pe profit scutit conform art.38 alin(8), (9) sau (11) din Codul fiscal",
+"Denumire": "Impozit pe profit scutit conform art.38 alin(8), (9) sau (11) din Codul fiscal"
 },
 {
 "TaxType": "114",
-"Denumire2": "Cota suplimentara de 20% din valoarea investitiilor prevazute la art.38 alin(13) din Codul fiscal"
+"Denumire2": "Cota suplimentara de 20% din valoarea investitiilor prevazute la art.38 alin(13) din Codul fiscal",
+"Denumire": "Cota suplimentara de 20% din valoarea investitiilor prevazute la art.38 alin(13) din Codul fiscal"
 },
 {
 "TaxType": "120",
-"Denumire2": "Impozit pe veniturile microintreprinderilor"
+"Denumire2": "Impozit pe veniturile microintreprinderilor",
+"Denumire": "Impozit pe veniturile microintreprinderilor"
 },
 {
 "TaxType": "121",
-"Denumire2": "Impozit pe veniturile microintreprinderi"
+"Denumire2": "Impozit pe veniturile microintreprinderi",
+"Denumire": "Impozit pe veniturile microintreprinderi"
 },
 {
 "TaxType": "122",
-"Denumire2": "Impozit pe veniturile persoanelor fizice dintr-o asociere cu o persoana juridica microintreprindere, care nu genereaza o persoana juridica"
+"Denumire2": "Impozit pe veniturile persoanelor fizice dintr-o asociere cu o persoana juridica microintreprindere, care nu genereaza o persoana juridica",
+"Denumire": "Impozit pe veniturile persoanelor fizice dintr-o asociere cu o persoana juridica microintreprindere, care nu genereaza o persoana juridica"
 },
 {
 "TaxType": "127",
-"Denumire2": "Impozit pe veniturile microintreprinderilor scutit"
+"Denumire2": "Impozit pe veniturile microintreprinderilor scutit",
+"Denumire": "Impozit pe veniturile microintreprinderilor scutit"
 },
 {
 "TaxType": "128",
-"Denumire2": "Impozit asupra veniturilor suplimentare offshore"
+"Denumire2": "Impozit asupra veniturilor suplimentare offshore",
+"Denumire": "Impozit asupra veniturilor suplimentare offshore"
 },
 {
 "TaxType": "130",
-"Denumire2": "Impozit specific"
+"Denumire2": "Impozit specific",
+"Denumire": "Impozit specific"
 },
 {
 "TaxType": "140",
-"Denumire2": "Impozit pe veniturile obtinute din Romania de nerezidenti - persoane juridice, incasate pana la 31.01.2014"
+"Denumire2": "Impozit pe veniturile obtinute din Romania de nerezidenti - persoane juridice, incasate pana la 31.01.2014",
+"Denumire": "Impozit pe veniturile obtinute din Romania de nerezidenti - persoane juridice, incasate pana la 31.01.2014"
 },
 {
 "TaxType": "150",
-"Denumire2": "Impozit pe veniturile din dividende distribuite persoanelor juridice"
+"Denumire2": "Impozit pe veniturile din dividende distribuite persoanelor juridice",
+"Denumire": "Impozit pe veniturile din dividende distribuite persoanelor juridice"
 },
 {
 "TaxType": "155",
-"Denumire2": "Impozitul pe onorariul avocatilor si notarilor publici"
+"Denumire2": "Impozitul pe onorariul avocatilor si notarilor publici",
+"Denumire": "Impozitul pe onorariul avocatilor si notarilor publici"
 },
 {
 "TaxType": "160",
-"Denumire2": "Impozitul pe venitul reprezentantelor din Romania ale societatilor comerciale si organizatiilor economice straine"
+"Denumire2": "Impozitul pe venitul reprezentantelor din Romania ale societatilor comerciale si organizatiilor economice straine",
+"Denumire": "Impozitul pe venitul reprezentantelor din Romania ale societatilor comerciale si organizatiilor economice straine"
 },
 {
 "TaxType": "200",
-"Denumire2": "Accize"
+"Denumire2": "Accize",
+"Denumire": "Accize"
 },
 {
 "TaxType": "210",
-"Denumire2": "Accize incasate din vanzarea de alcool, distilate si bauturi alcoolice, datorate pana la 31.12.2006"
+"Denumire2": "Accize incasate din vanzarea de alcool, distilate si bauturi alcoolice, datorate pana la 31.12.2006",
+"Denumire": "Accize incasate din vanzarea de alcool, distilate si bauturi alcoolice, datorate pana la 31.12.2006"
 },
 {
 "TaxType": "211",
-"Denumire2": "Accize pentru bere"
+"Denumire2": "Accize pentru bere",
+"Denumire": "Accize pentru bere"
 },
 {
 "TaxType": "212",
-"Denumire2": "Accize pentru vinuri spumoase"
+"Denumire2": "Accize pentru vinuri spumoase",
+"Denumire": "Accize pentru vinuri spumoase"
 },
 {
 "TaxType": "213",
-"Denumire2": "Accize pentru bauturi fermentate, spumoase, altele decat bere si vinuri"
+"Denumire2": "Accize pentru bauturi fermentate, spumoase, altele decat bere si vinuri",
+"Denumire": "Accize pentru bauturi fermentate, spumoase, altele decat bere si vinuri"
 },
 {
 "TaxType": "214",
-"Denumire2": "Accize pentru produse intermediare"
+"Denumire2": "Accize pentru produse intermediare",
+"Denumire": "Accize pentru produse intermediare"
 },
 {
 "TaxType": "215",
-"Denumire2": "Accize pentru alcool etilic"
+"Denumire2": "Accize pentru alcool etilic",
+"Denumire": "Accize pentru alcool etilic"
 },
 {
 "TaxType": "216",
-"Denumire2": "Accize pentru vinuri linistite"
+"Denumire2": "Accize pentru vinuri linistite",
+"Denumire": "Accize pentru vinuri linistite"
 },
 {
 "TaxType": "217",
-"Denumire2": "Accize pentru bauturi fermentate linistite, altele decât bere si vinuri"
+"Denumire2": "Accize pentru bauturi fermentate linistite, altele decât bere si vinuri",
+"Denumire": "Accize pentru bauturi fermentate linistite, altele decât bere si vinuri"
 },
 {
 "TaxType": "218",
-"Denumire2": "Accize din vanzarea de bauturi fermentate linistite, altele decât bere si vinuri, datorate pana la data de 31.01.2011"
+"Denumire2": "Accize din vanzarea de bauturi fermentate linistite, altele decât bere si vinuri, datorate pana la data de 31.01.2011",
+"Denumire": "Accize din vanzarea de bauturi fermentate linistite, altele decât bere si vinuri, datorate pana la data de 31.01.2011"
 },
 {
 "TaxType": "220",
-"Denumire2": "Accize din vanzarea produselor din tutun"
+"Denumire2": "Accize din vanzarea produselor din tutun",
+"Denumire": "Accize din vanzarea produselor din tutun"
 },
 {
 "TaxType": "221",
-"Denumire2": "Accize pentru tigarete"
+"Denumire2": "Accize pentru tigarete",
+"Denumire": "Accize pentru tigarete"
 },
 {
 "TaxType": "222",
-"Denumire2": "Accize pentru tigari si tigati foi"
+"Denumire2": "Accize pentru tigari si tigati foi",
+"Denumire": "Accize pentru tigari si tigati foi"
 },
 {
 "TaxType": "223",
-"Denumire2": "Accize pentru tutun de fumat"
+"Denumire2": "Accize pentru tutun de fumat",
+"Denumire": "Accize pentru tutun de fumat"
 },
 {
 "TaxType": "224",
-"Denumire2": "Accize pentru tutun de fumat fin taiat, destinat rularii in tigarete"
+"Denumire2": "Accize pentru tutun de fumat fin taiat, destinat rularii in tigarete",
+"Denumire": "Accize pentru tutun de fumat fin taiat, destinat rularii in tigarete"
 },
 {
 "TaxType": "225",
-"Denumire2": "Accize pentru alte tutunuri de fumat"
+"Denumire2": "Accize pentru alte tutunuri de fumat",
+"Denumire": "Accize pentru alte tutunuri de fumat"
 },
 {
 "TaxType": "226",
-"Denumire2": "Accize pentru produse din tutun incalzit"
+"Denumire2": "Accize pentru produse din tutun incalzit",
+"Denumire": "Accize pentru produse din tutun incalzit"
 },
 {
 "TaxType": "227",
-"Denumire2": "Accize pentru lichidele cu continut de nicotina destinate inhalarii cu ajutorul unui dispozitiv electronic tip tigareta electronica"
+"Denumire2": "Accize pentru lichidele cu continut de nicotina destinate inhalarii cu ajutorul unui dispozitiv electronic tip tigareta electronica",
+"Denumire": "Accize pentru lichidele cu continut de nicotina destinate inhalarii cu ajutorul unui dispozitiv electronic tip tigareta electronica"
 },
 {
 "TaxType": "230",
-"Denumire2": "Accize incasate din vanzarea produselor energetice"
+"Denumire2": "Accize incasate din vanzarea produselor energetice",
+"Denumire": "Accize incasate din vanzarea produselor energetice"
 },
 {
 "TaxType": "231",
-"Denumire2": "Accize pentru benzina cu plumb"
+"Denumire2": "Accize pentru benzina cu plumb",
+"Denumire": "Accize pentru benzina cu plumb"
 },
 {
 "TaxType": "232",
-"Denumire2": "Accize pentru benzina fara plumb si bioetanol denaturat si utilizat drept combustibil pentru motor"
+"Denumire2": "Accize pentru benzina fara plumb si bioetanol denaturat si utilizat drept combustibil pentru motor",
+"Denumire": "Accize pentru benzina fara plumb si bioetanol denaturat si utilizat drept combustibil pentru motor"
 },
 {
 "TaxType": "233",
-"Denumire2": "Accize pentru motorina si biodiesel"
+"Denumire2": "Accize pentru motorina si biodiesel",
+"Denumire": "Accize pentru motorina si biodiesel"
 },
 {
 "TaxType": "234",
-"Denumire2": "Accize pentru pacura"
+"Denumire2": "Accize pentru pacura",
+"Denumire": "Accize pentru pacura"
 },
 {
 "TaxType": "235",
-"Denumire2": "Accize pentru gaz petrolier lichefiat"
+"Denumire2": "Accize pentru gaz petrolier lichefiat",
+"Denumire": "Accize pentru gaz petrolier lichefiat"
 },
 {
 "TaxType": "236",
-"Denumire2": "Accize pentru gaz natural"
+"Denumire2": "Accize pentru gaz natural",
+"Denumire": "Accize pentru gaz natural"
 },
 {
 "TaxType": "237",
-"Denumire2": "Accize pentru carbune si cocs"
+"Denumire2": "Accize pentru carbune si cocs",
+"Denumire": "Accize pentru carbune si cocs"
 },
 {
 "TaxType": "238",
-"Denumire2": "Accize pentru petrol lampant (kerosen)"
+"Denumire2": "Accize pentru petrol lampant (kerosen)",
+"Denumire": "Accize pentru petrol lampant (kerosen)"
 },
 {
 "TaxType": "239",
-"Denumire2": "Accize din vanzarea uleiurilor minerale datorate pana la 31.12.2006"
+"Denumire2": "Accize din vanzarea uleiurilor minerale datorate pana la 31.12.2006",
+"Denumire": "Accize din vanzarea uleiurilor minerale datorate pana la 31.12.2006"
 },
 {
 "TaxType": "240",
-"Denumire2": "Accize pentru cafea"
+"Denumire2": "Accize pentru cafea",
+"Denumire": "Accize pentru cafea"
 },
 {
 "TaxType": "241",
-"Denumire2": "Accize de restituit/de compensat din vanzarea de motorina"
+"Denumire2": "Accize de restituit/de compensat din vanzarea de motorina",
+"Denumire": "Accize de restituit/de compensat din vanzarea de motorina"
 },
 {
 "TaxType": "242",
-"Denumire2": "Accize pentru cafea prajita, inclusiv cafea cu inlocuitori"
+"Denumire2": "Accize pentru cafea prajita, inclusiv cafea cu inlocuitori",
+"Denumire": "Accize pentru cafea prajita, inclusiv cafea cu inlocuitori"
 },
 {
 "TaxType": "243",
-"Denumire2": "Accize pentru cafea solubila, inclusiv amestecuri cu cafea solubila"
+"Denumire2": "Accize pentru cafea solubila, inclusiv amestecuri cu cafea solubila",
+"Denumire": "Accize pentru cafea solubila, inclusiv amestecuri cu cafea solubila"
 },
 {
 "TaxType": "244",
-"Denumire2": "Accize pentru cafea verde"
+"Denumire2": "Accize pentru cafea verde",
+"Denumire": "Accize pentru cafea verde"
 },
 {
 "TaxType": "250",
-"Denumire2": "Accize incasate din vanzarea altor produse datorate pana la data de 30 septembrie 2013"
+"Denumire2": "Accize incasate din vanzarea altor produse datorate pana la data de 30 septembrie 2013",
+"Denumire": "Accize incasate din vanzarea altor produse datorate pana la data de 30 septembrie 2013"
 },
 {
 "TaxType": "251",
-"Denumire2": "Accize pentru berea/baza de bere din amestecul cu bauturi nealcoolice, la care ponderea gradelor Plato provenite din malt, cereale maltificabile si/sau nemaltificabile este mai mica de 30% din numarul total de grade Plato"
+"Denumire2": "Accize pentru berea/baza de bere din amestecul cu bauturi nealcoolice, la care ponderea gradelor Plato provenite din malt, cereale maltificabile si/sau nemaltificabile este mai mica de 30% din numarul total de grade Plato",
+"Denumire": "Accize pentru berea/baza de bere din amestecul cu bauturi nealcoolice, la care ponderea gradelor Plato provenite din malt, cereale maltificabile si/sau nemaltificabile este mai mica de 30% din numarul total de grade Plat"
 },
 {
 "TaxType": "252",
-"Denumire2": "Accize pentru bauturile fermentate, altele decât bere si vinuri, la care ponderea de alcool absolut (100%) provenita din fermentarea exclusiva a fructelor, sucurilor de fructe si sucurilor concentrate de fructe este mai mica de 50%"
+"Denumire2": "Accize pentru bauturile fermentate, altele decât bere si vinuri, la care ponderea de alcool absolut (100%) provenita din fermentarea exclusiva a fructelor, sucurilor de fructe si sucurilor concentrate de fructe este mai mica de 50%",
+"Denumire": "Accize pentru bauturile fermentate, altele decât bere si vinuri, la care ponderea de alcool absolut (100%) provenita din fermentarea exclusiva a fructelor, sucurilor de fructe si sucurilor concentrate de fructe este mai"
 },
 {
 "TaxType": "253",
-"Denumire2": "Accize pentru bijuterii din aur si/sau din platina, cu exceptia verighetelor"
+"Denumire2": "Accize pentru bijuterii din aur si/sau din platina, cu exceptia verighetelor",
+"Denumire": "Accize pentru bijuterii din aur si/sau din platina, cu exceptia verighetelor"
 },
 {
 "TaxType": "254",
-"Denumire2": "Accize pentru confectii din blanuri naturale"
+"Denumire2": "Accize pentru confectii din blanuri naturale",
+"Denumire": "Accize pentru confectii din blanuri naturale"
 },
 {
 "TaxType": "255",
-"Denumire2": "Accize pentru iahturi si alte nave si ambarcatiuni cu sau fara motor pentru agrement, cu exceptia celor destinate utilizarii in sportul de performanta"
+"Denumire2": "Accize pentru iahturi si alte nave si ambarcatiuni cu sau fara motor pentru agrement, cu exceptia celor destinate utilizarii in sportul de performanta",
+"Denumire": "Accize pentru iahturi si alte nave si ambarcatiuni cu sau fara motor pentru agrement, cu exceptia celor destinate utilizarii in sportul de performanta"
 },
 {
 "TaxType": "256",
-"Denumire2": "Accize pentru autoturisme si autoturisme de teren a caror capacitate cilindrica este mai mare sau egala cu 3.000 cm3"
+"Denumire2": "Accize pentru autoturisme si autoturisme de teren a caror capacitate cilindrica este mai mare sau egala cu 3.000 cm3",
+"Denumire": "Accize pentru autoturisme si autoturisme de teren a caror capacitate cilindrica este mai mare sau egala cu 3.000 cm3"
 },
 {
 "TaxType": "257",
-"Denumire2": "Accize pentru arme de vânatoare si arme de uz personal, altele decât cele de uz militar sau de uz sportiv"
+"Denumire2": "Accize pentru arme de vânatoare si arme de uz personal, altele decât cele de uz militar sau de uz sportiv",
+"Denumire": "Accize pentru arme de vânatoare si arme de uz personal, altele decât cele de uz militar sau de uz sportiv"
 },
 {
 "TaxType": "258",
-"Denumire2": "Accize pentru cartuse cu glont si alte tipuri de munitie pentru armele de vânatoare si arme de uz personal, altele decât cele de uz militar sau de uz sportiv"
+"Denumire2": "Accize pentru cartuse cu glont si alte tipuri de munitie pentru armele de vânatoare si arme de uz personal, altele decât cele de uz militar sau de uz sportiv",
+"Denumire": "Accize pentru cartuse cu glont si alte tipuri de munitie pentru armele de vânatoare si arme de uz personal, altele decât cele de uz militar sau de uz sportiv"
 },
 {
 "TaxType": "259",
-"Denumire2": "Accize pentru motoare cu capacitate de peste 100 CP, destinate iahturilor si altor nave si ambarcatiuni pentru agrement"
+"Denumire2": "Accize pentru motoare cu capacitate de peste 100 CP, destinate iahturilor si altor nave si ambarcatiuni pentru agrement",
+"Denumire": "Accize pentru motoare cu capacitate de peste 100 CP, destinate iahturilor si altor nave si ambarcatiuni pentru agrement"
 },
 {
 "TaxType": "260",
-"Denumire2": "Accize incasate din vanzarea autoturismelor din productia interna"
+"Denumire2": "Accize incasate din vanzarea autoturismelor din productia interna",
+"Denumire": "Accize incasate din vanzarea autoturismelor din productia interna"
 },
 {
 "TaxType": "261",
-"Denumire2": "Accize pentru autoturismele care au facut obiectul unor contracte de leasing initiate inainte de 1 ianuarie 2007"
+"Denumire2": "Accize pentru autoturismele care au facut obiectul unor contracte de leasing initiate inainte de 1 ianuarie 2007",
+"Denumire": "Accize pentru autoturismele care au facut obiectul unor contracte de leasing initiate inainte de 1 ianuarie 2007"
 },
 {
 "TaxType": "270",
-"Denumire2": "Accize pentru energie electrica"
+"Denumire2": "Accize pentru energie electrica",
+"Denumire": "Accize pentru energie electrica"
 },
 {
 "TaxType": "275",
-"Denumire2": "Accize pentru alte produse  accizabile (energetice)"
+"Denumire2": "Accize pentru alte produse  accizabile (energetice)",
+"Denumire": "Accize pentru alte produse  accizabile (energetice)"
 },
 {
 "TaxType": "280",
-"Denumire2": "Accize incasate din vanzarea  aparatelor de aer conditionat"
+"Denumire2": "Accize incasate din vanzarea  aparatelor de aer conditionat",
+"Denumire": "Accize incasate din vanzarea  aparatelor de aer conditionat"
 },
 {
 "TaxType": "283",
-"Denumire2": "Accize incasate la eliberarea banderolelor fiscale pentru bauturi alcoolice"
+"Denumire2": "Accize incasate la eliberarea banderolelor fiscale pentru bauturi alcoolice",
+"Denumire": "Accize incasate la eliberarea banderolelor fiscale pentru bauturi alcoolice"
 },
 {
 "TaxType": "290",
-"Denumire2": "Accize de rambursat"
+"Denumire2": "Accize de rambursat",
+"Denumire": "Accize de rambursat"
 },
 {
 "TaxType": "300",
-"Denumire2": "Taxa pe valoarea adaugata"
+"Denumire2": "Taxa pe valoarea adaugata",
+"Denumire": "Taxa pe valoarea adaugata"
 },
 {
 "TaxType": "301",
-"Denumire2": "Taxa pe valoarea adaugata- lunar"
+"Denumire2": "Taxa pe valoarea adaugata- lunar",
+"Denumire": "Taxa pe valoarea adaugata- lunar"
 },
 {
 "TaxType": "302",
-"Denumire2": "Taxa pe valoarea adaugata- trimestrial"
+"Denumire2": "Taxa pe valoarea adaugata- trimestrial",
+"Denumire": "Taxa pe valoarea adaugata- trimestrial"
 },
 {
 "TaxType": "303",
-"Denumire2": "Taxa pe valoarea adaugata- semestrial"
+"Denumire2": "Taxa pe valoarea adaugata- semestrial",
+"Denumire": "Taxa pe valoarea adaugata- semestrial"
 },
 {
 "TaxType": "304",
-"Denumire2": "Taxa pe valoarea adaugata- anuala"
+"Denumire2": "Taxa pe valoarea adaugata- anuala",
+"Denumire": "Taxa pe valoarea adaugata- anuala"
 },
 {
 "TaxType": "305",
-"Denumire2": "Dobanzi si penalitati de intarziere aferente T.V.A."
+"Denumire2": "Dobanzi si penalitati de intarziere aferente T.V.A.",
+"Denumire": "Dobanzi si penalitati de intarziere aferente T.V.A."
 },
 {
 "TaxType": "307",
-"Denumire2": "TVA de plata la bugetul de stat, rezultata ca urmare a ajustarilor"
+"Denumire2": "TVA de plata la bugetul de stat, rezultata ca urmare a ajustarilor",
+"Denumire": "TVA de plata la bugetul de stat, rezultata ca urmare a ajustarilor"
 },
 {
 "TaxType": "344",
-"Denumire2": "Sume defalcate din tva pentru institutiile de invatamant preuniversitar de stat, crese, centre judetene si locale de consultante agricola precum si pentru sustinerea sistemului de protectie a copilului"
+"Denumire2": "Sume defalcate din tva pentru institutiile de invatamant preuniversitar de stat, crese, centre judetene si locale de consultante agricola precum si pentru sustinerea sistemului de protectie a copilului",
+"Denumire": "Sume defalcate din tva pentru institutiile de invatamant preuniversitar de stat, crese, centre judetene si locale de consultante agricola precum si pentru sustinerea sistemului de protectie a copilului"
 },
 {
 "TaxType": "390",
-"Denumire2": "Taxa pe valoarea adaugata rambursare"
+"Denumire2": "Taxa pe valoarea adaugata rambursare",
+"Denumire": "Taxa pe valoarea adaugata rambursare"
 },
 {
 "TaxType": "410",
-"Denumire2": "Contributia de asigurari sociale"
+"Denumire2": "Contributia de asigurari sociale",
+"Denumire": "Contributia de asigurari sociale"
 },
 {
 "TaxType": "411",
-"Denumire2": "Contributia de asigurari sociale datorata de angajator"
+"Denumire2": "Contributia de asigurari sociale datorata de angajator",
+"Denumire": "Contributia de asigurari sociale datorata de angajator"
 },
 {
 "TaxType": "412",
-"Denumire2": "Contributia individuala de asigurari sociale retinuta de la asigurati"
+"Denumire2": "Contributia individuala de asigurari sociale retinuta de la asigurati",
+"Denumire": "Contributia individuala de asigurari sociale retinuta de la asigurati"
 },
 {
 "TaxType": "413",
-"Denumire2": "Contributia de asigurari sociale datorata pentru persoane pentru care plata drepturilor se suporta din bugetul asigurarilor pentru somaj"
+"Denumire2": "Contributia de asigurari sociale datorata pentru persoane pentru care plata drepturilor se suporta din bugetul asigurarilor pentru somaj",
+"Denumire": "Contributia de asigurari sociale datorata pentru persoane pentru care plata drepturilor se suporta din bugetul asigurarilor pentru somaj"
 },
 {
 "TaxType": "414",
-"Denumire2": "Contributia pentru pensia suplimentara retinuta de la persoanele cuprinse in sistemul de asigurari sociale"
+"Denumire2": "Contributia pentru pensia suplimentara retinuta de la persoanele cuprinse in sistemul de asigurari sociale",
+"Denumire": "Contributia pentru pensia suplimentara retinuta de la persoanele cuprinse in sistemul de asigurari sociale"
 },
 {
 "TaxType": "415",
-"Denumire2": "Contributia la fondul de pensii si asigurari sociale ale agricultorilor"
+"Denumire2": "Contributia la fondul de pensii si asigurari sociale ale agricultorilor",
+"Denumire": "Contributia la fondul de pensii si asigurari sociale ale agricultorilor"
 },
 {
 "TaxType": "416",
-"Denumire2": "Contributia de asigurare pentru accidente de munca si boli profesionale datorata de angajator"
+"Denumire2": "Contributia de asigurare pentru accidente de munca si boli profesionale datorata de angajator",
+"Denumire": "Contributia de asigurare pentru accidente de munca si boli profesionale datorata de angajator"
 },
 {
 "TaxType": "417",
-"Denumire2": "Contributia pentru asigurari sociale"
+"Denumire2": "Contributia pentru asigurari sociale",
+"Denumire": "Contributia pentru asigurari sociale"
 },
 {
 "TaxType": "418",
-"Denumire2": "Contributia de asigurare pt.accidente de munca si boli profesionale pt. someri"
+"Denumire2": "Contributia de asigurare pt.accidente de munca si boli profesionale pt. someri",
+"Denumire": "Contributia de asigurare pt.accidente de munca si boli profesionale pt. someri"
 },
 {
 "TaxType": "419",
-"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri de natura profesionala, altele decât cele de natura salariala"
+"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri de natura profesionala, altele decât cele de natura salariala",
+"Denumire": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri de natura profesionala, altele decât cele de natura salariala"
 },
 {
 "TaxType": "420",
-"Denumire2": "Contributia de asigurari pentru somaj"
+"Denumire2": "Contributia de asigurari pentru somaj",
+"Denumire": "Contributia de asigurari pentru somaj"
 },
 {
 "TaxType": "421",
-"Denumire2": "Contributia de asigurari pentru somaj datorata de angajator"
+"Denumire2": "Contributia de asigurari pentru somaj datorata de angajator",
+"Denumire": "Contributia de asigurari pentru somaj datorata de angajator"
 },
 {
 "TaxType": "422",
-"Denumire2": "Contributia individuala de asigurari pentru somaj retinuta de la asigurati"
+"Denumire2": "Contributia individuala de asigurari pentru somaj retinuta de la asigurati",
+"Denumire": "Contributia individuala de asigurari pentru somaj retinuta de la asigurati"
 },
 {
 "TaxType": "423",
-"Denumire2": "Contributia angajatorilor la Fondul de garantare pentru plata creantelor salariale"
+"Denumire2": "Contributia angajatorilor la Fondul de garantare pentru plata creantelor salariale",
+"Denumire": "Contributia angajatorilor la Fondul de garantare pentru plata creantelor salariale"
 },
 {
 "TaxType": "424",
-"Denumire2": "Contributia individuala de asigurari pentru somaj datorata de persoanele care realizeaza venituri de natura profesionala, altele decât cele de natura salariala"
+"Denumire2": "Contributia individuala de asigurari pentru somaj datorata de persoanele care realizeaza venituri de natura profesionala, altele decât cele de natura salariala",
+"Denumire": "Contributia individuala de asigurari pentru somaj datorata de persoanele care realizeaza venituri de natura profesionala, altele decât cele de natura salariala"
 },
 {
 "TaxType": "430",
-"Denumire2": "Contributia pentru asigurari de sanatate"
+"Denumire2": "Contributia pentru asigurari de sanatate",
+"Denumire": "Contributia pentru asigurari de sanatate"
 },
 {
 "TaxType": "431",
-"Denumire2": "Contributia pentru asigurari de sanatate datorata de angajator"
+"Denumire2": "Contributia pentru asigurari de sanatate datorata de angajator",
+"Denumire": "Contributia pentru asigurari de sanatate datorata de angajator"
 },
 {
 "TaxType": "432",
-"Denumire2": "Contributia pentru asigurari de sanatate retinuta de la asigurati"
+"Denumire2": "Contributia pentru asigurari de sanatate retinuta de la asigurati",
+"Denumire": "Contributia pentru asigurari de sanatate retinuta de la asigurati"
 },
 {
 "TaxType": "433",
-"Denumire2": "Contributia pentru asigurari de sanatate datorata pentru persoane pentru care plata drepturilor se suporta din bugetul asigurarilor pentru somaj"
+"Denumire2": "Contributia pentru asigurari de sanatate datorata pentru persoane pentru care plata drepturilor se suporta din bugetul asigurarilor pentru somaj",
+"Denumire": "Contributia pentru asigurari de sanatate datorata pentru persoane pentru care plata drepturilor se suporta din bugetul asigurarilor pentru somaj"
 },
 {
 "TaxType": "434",
-"Denumire2": "Contributia pentru asigurari de sanatate datorata pentru persoanele care satisfac stagiul militar in termen"
+"Denumire2": "Contributia pentru asigurari de sanatate datorata pentru persoanele care satisfac stagiul militar in termen",
+"Denumire": "Contributia pentru asigurari de sanatate datorata pentru persoanele care satisfac stagiul militar in termen"
 },
 {
 "TaxType": "435",
-"Denumire2": "Contributia pentru asigurari de sanatate datorata pentru persoanele care executa pedepse privative de libertate sau aflate in arest preventiv"
+"Denumire2": "Contributia pentru asigurari de sanatate datorata pentru persoanele care executa pedepse privative de libertate sau aflate in arest preventiv",
+"Denumire": "Contributia pentru asigurari de sanatate datorata pentru persoanele care executa pedepse privative de libertate sau aflate in arest preventiv"
 },
 {
 "TaxType": "436",
-"Denumire2": "Contributia pentru asigurari de sanatate calculata pentru concediile medicale care se deduce din contributia de asigurari sociale datorata de angajator"
+"Denumire2": "Contributia pentru asigurari de sanatate calculata pentru concediile medicale care se deduce din contributia de asigurari sociale datorata de angajator",
+"Denumire": "Contributia pentru asigurari de sanatate calculata pentru concediile medicale care se deduce din contributia de asigurari sociale datorata de angajator"
 },
 {
 "TaxType": "437",
-"Denumire2": "Contributia de asigurari de sanatate pentru persoanele aflate in concediu pentru cresterea copilului pana la implinirea varstei de 2 ani si in cazul copilului cu handicap pana la implinirea varstei de 3 ani"
+"Denumire2": "Contributia de asigurari de sanatate pentru persoanele aflate in concediu pentru cresterea copilului pana la implinirea varstei de 2 ani si in cazul copilului cu handicap pana la implinirea varstei de 3 ani",
+"Denumire": "Contributia de asigurari de sanatate pentru persoanele aflate in concediu pentru cresterea copilului pana la implinirea varstei de 2 ani si in cazul copilului cu handicap pana la implinirea varstei de 3 ani"
 },
 {
 "TaxType": "438",
-"Denumire2": "Contributia de asigurari sociale de sanatate, datorata pentru persoanele care se afla in concediu medical, conform Legii nr.95/2006 privind reforma in domeniul sanatatii, cu modificarile si completarile ulterioare si alte deduceri conform l"
+"Denumire2": "Contributia de asigurari sociale de sanatate, datorata pentru persoanele care se afla in concediu medical, conform Legii nr.95/2006 privind reforma in domeniul sanatatii, cu modificarile si completarile ulterioare si alte deduceri conform l",
+"Denumire": "Contributia de asigurari sociale de sanatate, datorata pentru persoanele care se afla in concediu medical, conform Legii nr.95/2006 privind reforma in domeniul sanatatii, cu modificarile si completarile ulterioare si alt"
 },
 {
 "TaxType": "439",
-"Denumire2": "Contributii pentru concedii si indemnizatii de la persoane juridice sau fizice"
+"Denumire2": "Contributii pentru concedii si indemnizatii de la persoane juridice sau fizice",
+"Denumire": "Contributii pentru concedii si indemnizatii de la persoane juridice sau fizice"
 },
 {
 "TaxType": "440",
-"Denumire2": "Contributii pt. concedii si indemnizatii datorate de persoanele aflate in somaj"
+"Denumire2": "Contributii pt. concedii si indemnizatii datorate de persoanele aflate in somaj",
+"Denumire": "Contributii pt. concedii si indemnizatii datorate de persoanele aflate in somaj"
 },
 {
 "TaxType": "441",
-"Denumire2": "Contributia pentru asigurari sociale de sanatate datorate de pensionari pentru partea de venit care depaseste plafonul prevazut de lege"
+"Denumire2": "Contributia pentru asigurari sociale de sanatate datorate de pensionari pentru partea de venit care depaseste plafonul prevazut de lege",
+"Denumire": "Contributia pentru asigurari sociale de sanatate datorate de pensionari pentru partea de venit care depaseste plafonul prevazut de lege"
 },
 {
 "TaxType": "442",
-"Denumire2": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala"
+"Denumire2": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala",
+"Denumire": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala"
 },
 {
 "TaxType": "443",
-"Denumire2": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala suportata din fondul de asigurare pentru accidente de munca si boli profesionale"
+"Denumire2": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala suportata din fondul de asigurare pentru accidente de munca si boli profesionale",
+"Denumire": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala suportata din fondul de asigurare pentru accidente de munca si boli"
 },
 {
 "TaxType": "444",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata pentru persoanele care fac parte dintr-o familie care are dreptul la ajutor social, potrivit Legii nr. 416/2001 privind venitul minim garantat, cu modificarile si completarile ulterioare"
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata pentru persoanele care fac parte dintr-o familie care are dreptul la ajutor social, potrivit Legii nr. 416/2001 privind venitul minim garantat, cu modificarile si completarile ulterioare",
+"Denumire": "Contributia de asigurari sociale de sanatate datorata pentru persoanele care fac parte dintr-o familie care are dreptul la ajutor social, potrivit Legii nr. 416/2001 privind venitul minim garantat, cu modificarile si com"
 },
 {
 "TaxType": "445",
-"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele, cetateni straini, aflate in centrele de cazare in vederea returnarii ori expulzarii, precum si pentru persoanele, cetateni straini, victime ale traficului de persoane, care se "
+"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele, cetateni straini, aflate in centrele de cazare in vederea returnarii ori expulzarii, precum si pentru persoanele, cetateni straini, victime ale traficului de persoane, care se ",
+"Denumire": "Contributia individuala de sanatate datorata pentru persoanele, cetateni straini, aflate in centrele de cazare in vederea returnarii ori expulzarii, precum si pentru persoanele, cetateni straini, victime ale traficului d"
 },
 {
 "TaxType": "446",
-"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele care se afla in executarea masurilor prevazute la art.105, 113, 114 din Codul penal, precum si pentru persoanele care se afla in perioada de amânare sau intrerupere a executarii"
+"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele care se afla in executarea masurilor prevazute la art.105, 113, 114 din Codul penal, precum si pentru persoanele care se afla in perioada de amânare sau intrerupere a executarii",
+"Denumire": "Contributia individuala de sanatate datorata pentru persoanele care se afla in executarea masurilor prevazute la art.105, 113, 114 din Codul penal, precum si pentru persoanele care se afla in perioada de amânare sau intr"
 },
 {
 "TaxType": "447",
-"Denumire2": "Contributia individuala de sanatate datorata pentru personalul monahal al cultelor recunoscute"
+"Denumire2": "Contributia individuala de sanatate datorata pentru personalul monahal al cultelor recunoscute",
+"Denumire": "Contributia individuala de sanatate datorata pentru personalul monahal al cultelor recunoscute"
 },
 {
 "TaxType": "448",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata de angajator pentru persoanele care se afla in concediu medical pentru incapacitate de munca, urmare unui accident de munca sau boala profesionala suportata din FAAMBP, conform Legii nr."
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata de angajator pentru persoanele care se afla in concediu medical pentru incapacitate de munca, urmare unui accident de munca sau boala profesionala suportata din FAAMBP, conform Legii nr.",
+"Denumire": "Contributia de asigurari sociale de sanatate datorata de angajator pentru persoanele care se afla in concediu medical pentru incapacitate de munca, urmare unui accident de munca sau boala profesionala suportata din FAAMB"
 },
 {
 "TaxType": "449",
-"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele, cetateni români, care sunt victime ale traficului de persoane, pentru o perioada de cel mult 12 luni"
+"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele, cetateni români, care sunt victime ale traficului de persoane, pentru o perioada de cel mult 12 luni",
+"Denumire": "Contributia individuala de sanatate datorata pentru persoanele, cetateni români, care sunt victime ale traficului de persoane, pentru o perioada de cel mult 12 luni"
 },
 {
 "TaxType": "450",
-"Denumire2": "Contributie trimestriala datorata pentru medicamentele suportate din Fondul national unic de asigurari sociale de sanatate si din bugetul Ministerului Sanatatii"
+"Denumire2": "Contributie trimestriala datorata pentru medicamentele suportate din Fondul national unic de asigurari sociale de sanatate si din bugetul Ministerului Sanatatii",
+"Denumire": "Contributie trimestriala datorata pentru medicamentele suportate din Fondul national unic de asigurari sociale de sanatate si din bugetul Ministerului Sanatatii"
 },
 {
 "TaxType": "451",
-"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala "
+"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala ",
+"Denumire": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala"
 },
 {
 "TaxType": "452",
-"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent"
+"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent",
+"Denumire": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor"
 },
 {
 "TaxType": "453",
-"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitatea de expertiza contabila si tehnica, judiciara si extrajudiciara"
+"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitatea de expertiza contabila si tehnica, judiciara si extrajudiciara",
+"Denumire": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitatea de expertiza contabila si tehnica, judiciara si extrajudiciara"
 },
 {
 "TaxType": "454",
-"Denumire2": "Contributii de asigurari sociale de stat datorate de persoane care realizeaza venituri din activitati independente, activitati agricole si asocieri fara personalitate juridica"
+"Denumire2": "Contributii de asigurari sociale de stat datorate de persoane care realizeaza venituri din activitati independente, activitati agricole si asocieri fara personalitate juridica",
+"Denumire": "Contributii de asigurari sociale de stat datorate de persoane care realizeaza venituri din activitati independente, activitati agricole si asocieri fara personalitate juridica"
 },
 {
 "TaxType": "455",
-"Denumire2": "Contributie trimestriala datorata pentru  contractele cost-volum/cost-volum-rezultat"
+"Denumire2": "Contributie trimestriala datorata pentru  contractele cost-volum/cost-volum-rezultat",
+"Denumire": "Contributie trimestriala datorata pentru  contractele cost-volum/cost-volum-rezultat"
 },
 {
 "TaxType": "456",
-"Denumire2": "Contributie datorata pentru volume de medicamente consumate care depasesc volumele stabilite prin contracte"
+"Denumire2": "Contributie datorata pentru volume de medicamente consumate care depasesc volumele stabilite prin contracte",
+"Denumire": "Contributie datorata pentru volume de medicamente consumate care depasesc volumele stabilite prin contracte"
 },
 {
 "TaxType": "460",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoane fizice - Regularizari"
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoane fizice - Regularizari",
+"Denumire": "Contributia de asigurari sociale de sanatate datorata de persoane fizice - Regularizari"
 },
 {
 "TaxType": "461",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala"
 },
 {
 "TaxType": "462",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a c"
 },
 {
 "TaxType": "463",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate care realizeaza venituri din activitatea de expertiza contabila si tehnica, judiciara si extrajudiciara"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate care realizeaza venituri din activitatea de expertiza contabila si tehnica, judiciara si extrajudiciara",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate care realizeaza venituri din activitatea de expertiza contabila si tehnica, judiciara si extrajudiciara"
 },
 {
 "TaxType": "464",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venitul obtinut dintr-o asociere cu o  microintreprindere, potrivit titlului IV^1 din Codul Fiscal, care nu genereaza o persoana juridica"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venitul obtinut dintr-o asociere cu o  microintreprindere, potrivit titlului IV^1 din Codul Fiscal, care nu genereaza o persoana juridica",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venitul obtinut dintr-o asociere cu o  microintreprindere, potrivit titlului IV^1 din Codul Fiscal, care nu genereaza o pers"
 },
 {
 "TaxType": "465",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din asocierile fara personalitate juridica prevazute la art. 13 lit. e) din Co"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din asocierile fara personalitate juridica prevazute la art. 13 lit. e) din Co",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din asocierile fara personalitate juridica prevazute la ar"
 },
 {
 "TaxType": "466",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din activitatile agricole prevazute la art. 71 lit. d) din Codul Fiscal"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din activitatile agricole prevazute la art. 71 lit. d) din Codul Fiscal",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din activitatile agricole prevazute la art. 71 lit. d) din"
 },
 {
 "TaxType": "467",
-"Denumire2": "Contributii individuale asigurari sociale (OMEF1646/2007)"
+"Denumire2": "Contributii individuale asigurari sociale (OMEF1646/2007)",
+"Denumire": "Contributii individuale asigurari sociale (OMEF1646/2007)"
 },
 {
 "TaxType": "468",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorate de persoanele care realizeaza venituri din activati independente si persoanele care nu realizeaza venituri"
+"Denumire2": "Contributia de asigurari sociale de sanatate datorate de persoanele care realizeaza venituri din activati independente si persoanele care nu realizeaza venituri",
+"Denumire": "Contributia de asigurari sociale de sanatate datorate de persoanele care realizeaza venituri din activati independente si persoanele care nu realizeaza venituri"
 },
 {
 "TaxType": "469",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din arendarea bunurilor agricole, in regim de retinere la sursa a impozitului pe venit"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din arendarea bunurilor agricole, in regim de retinere la sursa a impozitului pe venit",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din arendarea bunurilor agricole, in regim de retinere la sursa a impozitului pe venit"
 },
 {
 "TaxType": "470",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din cedarea folosintei bunurilor"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din cedarea folosintei bunurilor",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din cedarea folosintei bunurilor"
 },
 {
 "TaxType": "471",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului II din Codul fiscal"
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului II din Codul fiscal",
+"Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului II din Codul fiscal"
 },
 {
 "TaxType": "472",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute din asocierea cu o persoana juridica, contribuabil, potrivit Legii nr. 170/2016 privind impozitul specific, cu modificarile si completaril"
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute din asocierea cu o persoana juridica, contribuabil, potrivit Legii nr. 170/2016 privind impozitul specific, cu modificarile si completaril",
+"Denumire": "Contributia de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute din asocierea cu o persoana juridica, contribuabil, potrivit Legii nr. 170/2016 privind impozitul specific, cu modific"
 },
 {
 "TaxType": "473",
-"Denumire2": "Contributia de asigurari sociale datorata de persoanele fizice care realizeaza venituri in baza contractelor de activitate sportiva"
+"Denumire2": "Contributia de asigurari sociale datorata de persoanele fizice care realizeaza venituri in baza contractelor de activitate sportiva",
+"Denumire": "Contributia de asigurari sociale datorata de persoanele fizice care realizeaza venituri in baza contractelor de activitate sportiva"
 },
 {
 "TaxType": "474",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoanele fizice care realizeaza venituri in baza contractelor de activitate sportiva"
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoanele fizice care realizeaza venituri in baza contractelor de activitate sportiva",
+"Denumire": "Contributia de asigurari sociale de sanatate datorata de persoanele fizice care realizeaza venituri in baza contractelor de activitate sportiva"
 },
 {
 "TaxType": "475",
-"Denumire2": "Contributii de asigurari sociale aferente declaratiei unice"
+"Denumire2": "Contributii de asigurari sociale aferente declaratiei unice",
+"Denumire": "Contributii de asigurari sociale aferente declaratiei unice"
 },
 {
 "TaxType": "476",
-"Denumire2": "Contributii de asigurari sociale de sanatate aferente declaratiei unice"
+"Denumire2": "Contributii de asigurari sociale de sanatate aferente declaratiei unice",
+"Denumire": "Contributii de asigurari sociale de sanatate aferente declaratiei unice"
 },
 {
 "TaxType": "480",
-"Denumire2": "Contributie asiguratorie pentru munca"
+"Denumire2": "Contributie asiguratorie pentru munca",
+"Denumire": "Contributie asiguratorie pentru munca"
 },
 {
 "TaxType": "481",
-"Denumire2": "Contributia de asigurari sociale datorata in cazul conditiilor deosebite de munca"
+"Denumire2": "Contributia de asigurari sociale datorata in cazul conditiilor deosebite de munca",
+"Denumire": "Contributia de asigurari sociale datorata in cazul conditiilor deosebite de munca"
 },
 {
 "TaxType": "482",
-"Denumire2": "Contributia de asigurari sociale datorata in cazul conditiilor speciale de munca"
+"Denumire2": "Contributia de asigurari sociale datorata in cazul conditiilor speciale de munca",
+"Denumire": "Contributia de asigurari sociale datorata in cazul conditiilor speciale de munca"
 },
 {
 "TaxType": "483",
-"Denumire2": "Contributia de asigurari sociale, datorata de catre persoanele fizice care au calitatea de angajati sau pentru care exista obligatia platii contributiei de asigurari sociale, potrivit legii si care isi desfasoara activitatea in domeniul con"
+"Denumire2": "Contributia de asigurari sociale, datorata de catre persoanele fizice care au calitatea de angajati sau pentru care exista obligatia platii contributiei de asigurari sociale, potrivit legii si care isi desfasoara activitatea in domeniul con",
+"Denumire": "Contributia de asigurari sociale, datorata de catre persoanele fizice care au calitatea de angajati sau pentru care exista obligatia platii contributiei de asigurari sociale, potrivit legii si care isi desfasoara activit"
 },
 {
 "TaxType": "484",
-"Denumire2": "Contributia asiguratorie pentru munca, datorata de catre persoanele fizice si juridice care au calitatea de angajatori si care desfasoara activitatea in domeniul constructiilor conform art. 60 pct. 5 din Legea nr.227/2015 privind Codul fisc"
+"Denumire2": "Contributia asiguratorie pentru munca, datorata de catre persoanele fizice si juridice care au calitatea de angajatori si care desfasoara activitatea in domeniul constructiilor conform art. 60 pct. 5 din Legea nr.227/2015 privind Codul fisc",
+"Denumire": "Contributia asiguratorie pentru munca, datorata de catre persoanele fizice si juridice care au calitatea de angajatori si care desfasoara activitatea in domeniul constructiilor conform art. 60 pct. 5 din Legea nr.227/201"
 },
 {
 "TaxType": "485",
-"Denumire2": "Contributii de asigurari sociale datorate de persoane asigurate pe baza de contract de asigurare"
+"Denumire2": "Contributii de asigurari sociale datorate de persoane asigurate pe baza de contract de asigurare",
+"Denumire": "Contributii de asigurari sociale datorate de persoane asigurate pe baza de contract de asigurare"
 },
 {
 "TaxType": "500",
-"Denumire2": "Taxa jocuri de noroc"
+"Denumire2": "Taxa jocuri de noroc",
+"Denumire": "Taxa jocuri de noroc"
 },
 {
 "TaxType": "501",
-"Denumire2": "Taxa pe jocuri de noroc datorata anticipat sau lunar pe perioada de valabilitate a licentei de exploatare a jocurilor de noroc"
+"Denumire2": "Taxa pe jocuri de noroc datorata anticipat sau lunar pe perioada de valabilitate a licentei de exploatare a jocurilor de noroc",
+"Denumire": "Taxa pe jocuri de noroc datorata anticipat sau lunar pe perioada de valabilitate a licentei de exploatare a jocurilor de noroc"
 },
 {
 "TaxType": "502",
-"Denumire2": "Taxa pe jocuri de noroc regularizata periodic in functie de realizari, datorata     pentru perioada de raportare"
+"Denumire2": "Taxa pe jocuri de noroc regularizata periodic in functie de realizari, datorata     pentru perioada de raportare",
+"Denumire": "Taxa pe jocuri de noroc regularizata periodic in functie de realizari, datorata     pentru perioada de raportare"
 },
 {
 "TaxType": "503",
-"Denumire2": "Taxa de timbru social asupra jocurilor de noroc"
+"Denumire2": "Taxa de timbru social asupra jocurilor de noroc",
+"Denumire": "Taxa de timbru social asupra jocurilor de noroc"
 },
 {
 "TaxType": "504",
-"Denumire2": "Taxa anuala de autorizare a jocurilor de noroc, regularizata periodic, in functie de realizari"
+"Denumire2": "Taxa anuala de autorizare a jocurilor de noroc, regularizata periodic, in functie de realizari",
+"Denumire": "Taxa anuala de autorizare a jocurilor de noroc, regularizata periodic, in functie de realizari"
 },
 {
 "TaxType": "510",
-"Denumire2": "Taxe pentru organizarea si exploatarea jocurilor de noroc, datorate pana la 01.01.2014"
+"Denumire2": "Taxe pentru organizarea si exploatarea jocurilor de noroc, datorate pana la 01.01.2014",
+"Denumire": "Taxe pentru organizarea si exploatarea jocurilor de noroc, datorate pana la 01.01.2014"
 },
 {
 "TaxType": "511",
-"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile loto"
+"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile loto",
+"Denumire": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile loto"
 },
 {
 "TaxType": "512",
-"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru pariuri mutuale"
+"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru pariuri mutuale",
+"Denumire": "Taxe aferente licentei de organizare a jocurilor de noroc pentru pariuri mutuale"
 },
 {
 "TaxType": "513",
-"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru pariuri in cota fixa"
+"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru pariuri in cota fixa",
+"Denumire": "Taxe aferente licentei de organizare a jocurilor de noroc pentru pariuri in cota fixa"
 },
 {
 "TaxType": "514",
-"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocuri de noroc caracteristice activitatii cazinourilor"
+"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocuri de noroc caracteristice activitatii cazinourilor",
+"Denumire": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocuri de noroc caracteristice activitatii cazinourilor"
 },
 {
 "TaxType": "515",
-"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocuri tip slot-machine"
+"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocuri tip slot-machine",
+"Denumire": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocuri tip slot-machine"
 },
 {
 "TaxType": "516",
-"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile bingo desfasurate in sali de joc"
+"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile bingo desfasurate in sali de joc",
+"Denumire": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile bingo desfasurate in sali de joc"
 },
 {
 "TaxType": "517",
-"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile bingo organizate prin intermediul sistemelor retelelor TV"
+"Denumire2": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile bingo organizate prin intermediul sistemelor retelelor TV",
+"Denumire": "Taxe aferente licentei de organizare a jocurilor de noroc pentru jocurile bingo organizate prin intermediul sistemelor retelelor TV"
 },
 {
 "TaxType": "518",
-"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile loto"
+"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile loto",
+"Denumire": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile loto"
 },
 {
 "TaxType": "519",
-"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru pariuri mutuale"
+"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru pariuri mutuale",
+"Denumire": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru pariuri mutuale"
 },
 {
 "TaxType": "520",
-"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru pariuri in cota fixa"
+"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru pariuri in cota fixa",
+"Denumire": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru pariuri in cota fixa"
 },
 {
 "TaxType": "521",
-"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocuri de noroc caracteristice activitatii cazinourilor"
+"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocuri de noroc caracteristice activitatii cazinourilor",
+"Denumire": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocuri de noroc caracteristice activitatii cazinourilor"
 },
 {
 "TaxType": "522",
-"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocuri tip slot-machine"
+"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocuri tip slot-machine",
+"Denumire": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocuri tip slot-machine"
 },
 {
 "TaxType": "523",
-"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile bingo desfasurate in sali de joc"
+"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile bingo desfasurate in sali de joc",
+"Denumire": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile bingo desfasurate in sali de joc"
 },
 {
 "TaxType": "524",
-"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile bingo organizate prin intermediul sistemelor retelelor TV"
+"Denumire2": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile bingo organizate prin intermediul sistemelor retelelor TV",
+"Denumire": "Taxe aferente autorizatiei de exploatare a jocurilor de noroc pentru jocurile bingo organizate prin intermediul sistemelor retelelor TV"
 },
 {
 "TaxType": "535",
-"Denumire2": "Taxa de acces pentru jocurile de noroc"
+"Denumire2": "Taxa de acces pentru jocurile de noroc",
+"Denumire": "Taxa de acces pentru jocurile de noroc"
 },
 {
 "TaxType": "536",
-"Denumire2": "Taxa pentru obtinerea licentei de organizare a jocurilor de noroc"
+"Denumire2": "Taxa pentru obtinerea licentei de organizare a jocurilor de noroc",
+"Denumire": "Taxa pentru obtinerea licentei de organizare a jocurilor de noroc"
 },
 {
 "TaxType": "537",
-"Denumire2": "Taxa anuala pentru obtinerea autorizatiei de exploatare a jocurilor de noroc"
+"Denumire2": "Taxa anuala pentru obtinerea autorizatiei de exploatare a jocurilor de noroc",
+"Denumire": "Taxa anuala pentru obtinerea autorizatiei de exploatare a jocurilor de noroc"
 },
 {
 "TaxType": "538",
-"Denumire2": "Taxa speciala pentru videoloterie"
+"Denumire2": "Taxa speciala pentru videoloterie",
+"Denumire": "Taxa speciala pentru videoloterie"
 },
 {
 "TaxType": "539",
-"Denumire2": "Taxa de viciu pentru jocurile de noroc caracteristice slotmachine"
+"Denumire2": "Taxa de viciu pentru jocurile de noroc caracteristice slotmachine",
+"Denumire": "Taxa de viciu pentru jocurile de noroc caracteristice slotmachine"
 },
 {
 "TaxType": "540",
-"Denumire2": "Taxe administrative pentru solicitarea licentei pentru jocurile de noroc la distanta"
+"Denumire2": "Taxe administrative pentru solicitarea licentei pentru jocurile de noroc la distanta",
+"Denumire": "Taxe administrative pentru solicitarea licentei pentru jocurile de noroc la distanta"
 },
 {
 "TaxType": "541",
-"Denumire2": "Taxa lunara calculata la totalul taxelor de participare incasate lunar, datorata de organizatorii de jocuri de noroc online, prevazuta in OUG 77/2009 privind organizarea si exploatarea jocurilor de noroc"
+"Denumire2": "Taxa lunara calculata la totalul taxelor de participare incasate lunar, datorata de organizatorii de jocuri de noroc online, prevazuta in OUG 77/2009 privind organizarea si exploatarea jocurilor de noroc",
+"Denumire": "Taxa lunara calculata la totalul taxelor de participare incasate lunar, datorata de organizatorii de jocuri de noroc online, prevazuta in OUG 77/2009 privind organizarea si exploatarea jocurilor de noroc"
 },
 {
 "TaxType": "600",
-"Denumire2": "Impozit pe venit"
+"Denumire2": "Impozit pe venit",
+"Denumire": "Impozit pe venit"
 },
 {
 "TaxType": "601",
-"Denumire2": "Impozit pe veniturile din activitati independente"
+"Denumire2": "Impozit pe veniturile din activitati independente",
+"Denumire": "Impozit pe veniturile din activitati independente"
 },
 {
 "TaxType": "602",
-"Denumire2": "Impozit pe veniturile din salarii si asimilate salariilor"
+"Denumire2": "Impozit pe veniturile din salarii si asimilate salariilor",
+"Denumire": "Impozit pe veniturile din salarii si asimilate salariilor"
 },
 {
 "TaxType": "603",
-"Denumire2": "Impozit pe veniturile din cedarea folosintei bunurilor"
+"Denumire2": "Impozit pe veniturile din cedarea folosintei bunurilor",
+"Denumire": "Impozit pe veniturile din cedarea folosintei bunurilor"
 },
 {
 "TaxType": "604",
-"Denumire2": "Impozit pe veniturile din dividende distribuite persoanelor fizice"
+"Denumire2": "Impozit pe veniturile din dividende distribuite persoanelor fizice",
+"Denumire": "Impozit pe veniturile din dividende distribuite persoanelor fizice"
 },
 {
 "TaxType": "605",
-"Denumire2": "Impozit pe veniturile din dobanzi"
+"Denumire2": "Impozit pe veniturile din dobanzi",
+"Denumire": "Impozit pe veniturile din dobanzi"
 },
 {
 "TaxType": "606",
-"Denumire2": "Impozite pe veniturile din lichidare/dizolvare fara lichidare a unei persoane juridice"
+"Denumire2": "Impozite pe veniturile din lichidare/dizolvare fara lichidare a unei persoane juridice",
+"Denumire": "Impozite pe veniturile din lichidare/dizolvare fara lichidare a unei persoane juridice"
 },
 {
 "TaxType": "607",
-"Denumire2": "Impozit pe veniturile din pensii"
+"Denumire2": "Impozit pe veniturile din pensii",
+"Denumire": "Impozit pe veniturile din pensii"
 },
 {
 "TaxType": "608",
-"Denumire2": "Impozit pe veniturile din premii"
+"Denumire2": "Impozit pe veniturile din premii",
+"Denumire": "Impozit pe veniturile din premii"
 },
 {
 "TaxType": "609",
-"Denumire2": "Impozit pe castigul din transferul dreptului de proprietate asupra titlurilor de valoare"
+"Denumire2": "Impozit pe castigul din transferul dreptului de proprietate asupra titlurilor de valoare",
+"Denumire": "Impozit pe castigul din transferul dreptului de proprietate asupra titlurilor de valoare"
 },
 {
 "TaxType": "610",
-"Denumire2": "Regularizari"
+"Denumire2": "Regularizari",
+"Denumire": "Regularizari"
 },
 {
 "TaxType": "611",
-"Denumire2": "Impozit pe veniturile din drepturi de proprietate intelectuala"
+"Denumire2": "Impozit pe veniturile din drepturi de proprietate intelectuala",
+"Denumire": "Impozit pe veniturile din drepturi de proprietate intelectuala"
 },
 {
 "TaxType": "612",
-"Denumire2": "Impozit pe veniturile obtinute din Romania de nerezidenti - persoane fizice, incasate pana la 31.01.2014"
+"Denumire2": "Impozit pe veniturile obtinute din Romania de nerezidenti - persoane fizice, incasate pana la 31.01.2014",
+"Denumire": "Impozit pe veniturile obtinute din Romania de nerezidenti - persoane fizice, incasate pana la 31.01.2014"
 },
 {
 "TaxType": "613",
-"Denumire2": "Impozit aferent veniturilor din activitati agricole"
+"Denumire2": "Impozit aferent veniturilor din activitati agricole",
+"Denumire": "Impozit aferent veniturilor din activitati agricole"
 },
 {
 "TaxType": "614",
-"Denumire2": "Impozit pe veniturile obtinute din valorificarea de bunuri in regim de consignatie si din activitatile desfasurate pe baza unui contract de agent, comision sau mandat comercial"
+"Denumire2": "Impozit pe veniturile obtinute din valorificarea de bunuri in regim de consignatie si din activitatile desfasurate pe baza unui contract de agent, comision sau mandat comercial",
+"Denumire": "Impozit pe veniturile obtinute din valorificarea de bunuri in regim de consignatie si din activitatile desfasurate pe baza unui contract de agent, comision sau mandat comercial"
 },
 {
 "TaxType": "615",
-"Denumire2": "Impozit pe veniturile din activitatea de expertiza contabila si tehnica judiciara si extrajudiciara"
+"Denumire2": "Impozit pe veniturile din activitatea de expertiza contabila si tehnica judiciara si extrajudiciara",
+"Denumire": "Impozit pe veniturile din activitatea de expertiza contabila si tehnica judiciara si extrajudiciara"
 },
 {
 "TaxType": "616",
-"Denumire2": "Impozit pe veniturile din activitati desfasurate in baza contractelor/ conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent"
+"Denumire2": "Impozit pe veniturile din activitati desfasurate in baza contractelor/ conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent",
+"Denumire": "Impozit pe veniturile din activitati desfasurate in baza contractelor/ conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent"
 },
 {
 "TaxType": "617",
-"Denumire2": "Impozit pe castingul din operatiuni de vanzare - cumparare de valute la termen, pe baza de contract, precum si din alte operatiuni de acest gen, altele decat cele cu instrumente financiare tranzactionate pe piete autorizate si supravegheate"
+"Denumire2": "Impozit pe castingul din operatiuni de vanzare - cumparare de valute la termen, pe baza de contract, precum si din alte operatiuni de acest gen, altele decat cele cu instrumente financiare tranzactionate pe piete autorizate si supravegheate",
+"Denumire": "Impozit pe castingul din operatiuni de vanzare - cumparare de valute la termen, pe baza de contract, precum si din alte operatiuni de acest gen, altele decat cele cu instrumente financiare tranzactionate pe piete autoriz"
 },
 {
 "TaxType": "618",
-"Denumire2": "Impozit pe veniturile din activitati comerciale - impozit pe veniturile realizate in baza unor conventii/ contracte civile incheiate in conditiile codului civil"
+"Denumire2": "Impozit pe veniturile din activitati comerciale - impozit pe veniturile realizate in baza unor conventii/ contracte civile incheiate in conditiile codului civil",
+"Denumire": "Impozit pe veniturile din activitati comerciale - impozit pe veniturile realizate in baza unor conventii/ contracte civile incheiate in conditiile codului civil"
 },
 {
 "TaxType": "619",
-"Denumire2": "Impozit pe veniturile din arendarea bunurilor agricole"
+"Denumire2": "Impozit pe veniturile din arendarea bunurilor agricole",
+"Denumire": "Impozit pe veniturile din arendarea bunurilor agricole"
 },
 {
 "TaxType": "620",
-"Denumire2": "Impozit pe veniturile din transferal proprietarilor imobiliare din patrimonial personal"
+"Denumire2": "Impozit pe veniturile din transferal proprietarilor imobiliare din patrimonial personal",
+"Denumire": "Impozit pe veniturile din transferal proprietarilor imobiliare din patrimonial personal"
 },
 {
 "TaxType": "621",
-"Denumire2": "Impozit pe veniturile din jocuri de noroc"
+"Denumire2": "Impozit pe veniturile din jocuri de noroc",
+"Denumire": "Impozit pe veniturile din jocuri de noroc"
 },
 {
 "TaxType": "622",
-"Denumire2": "Impozit pe veniturile realizate de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului II din Codul fiscal"
+"Denumire2": "Impozit pe veniturile realizate de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului II din Codul fiscal",
+"Denumire": "Impozit pe veniturile realizate de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului II din Codul fiscal"
 },
 {
 "TaxType": "623",
-"Denumire2": "Impozit pe veniturile realizate de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului III din Codul fiscal"
+"Denumire2": "Impozit pe veniturile realizate de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului III din Codul fiscal",
+"Denumire": "Impozit pe veniturile realizate de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit titlului III din Codul fiscal"
 },
 {
 "TaxType": "624",
-"Denumire2": "Impozit pe veniturile obtinute de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit Legii nr.170/2016"
+"Denumire2": "Impozit pe veniturile obtinute de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit Legii nr.170/2016",
+"Denumire": "Impozit pe veniturile obtinute de persoanele fizice dintr-o asociere cu o persoana juridica contribuabil, potrivit Legii nr.170/2016"
 },
 {
 "TaxType": "625",
-"Denumire2": "Impozit pe veniturile realizate de persoanele fizice din activitati independente realizate in baza contractelor de activitate sportiva"
+"Denumire2": "Impozit pe veniturile realizate de persoanele fizice din activitati independente realizate in baza contractelor de activitate sportiva",
+"Denumire": "Impozit pe veniturile realizate de persoanele fizice din activitati independente realizate in baza contractelor de activitate sportiva"
 },
 {
 "TaxType": "626",
-"Denumire2": "Plati anticipate ale impozitului pentru unele venituri din activitati independente, precum si pentru venituri din alte surse prevazute la art. 114 alin.(2) lit. k ^ 1) din Legea 227/2015, cu modificarile si completarile ulterioare"
+"Denumire2": "Plati anticipate ale impozitului pentru unele venituri din activitati independente, precum si pentru venituri din alte surse prevazute la art. 114 alin.(2) lit. k ^ 1) din Legea 227/2015, cu modificarile si completarile ulterioare",
+"Denumire": "Plati anticipate ale impozitului pentru unele venituri din activitati independente, precum si pentru venituri din alte surse prevazute la art. 114 alin.(2) lit. k ^ 1) din Legea 227/2015, cu modificarile si completarile"
 },
 {
 "TaxType": "631",
-"Denumire2": "Impozit pe veniturile din dividende obtinute din România de persoane nerezidente"
+"Denumire2": "Impozit pe veniturile din dividende obtinute din România de persoane nerezidente",
+"Denumire": "Impozit pe veniturile din dividende obtinute din România de persoane nerezidente"
 },
 {
 "TaxType": "632",
-"Denumire2": "Impozit pe veniturile din dobânzi obtinute din România de persoane nerezidente"
+"Denumire2": "Impozit pe veniturile din dobânzi obtinute din România de persoane nerezidente",
+"Denumire": "Impozit pe veniturile din dobânzi obtinute din România de persoane nerezidente"
 },
 {
 "TaxType": "633",
-"Denumire2": "Impozit pe veniturile din redevente obtinute din România de persoane nerezidente"
+"Denumire2": "Impozit pe veniturile din redevente obtinute din România de persoane nerezidente",
+"Denumire": "Impozit pe veniturile din redevente obtinute din România de persoane nerezidente"
 },
 {
 "TaxType": "634",
-"Denumire2": "Impozit pe veniturile din comisioane obtinute din România de persoane nerezidente"
+"Denumire2": "Impozit pe veniturile din comisioane obtinute din România de persoane nerezidente",
+"Denumire": "Impozit pe veniturile din comisioane obtinute din România de persoane nerezidente"
 },
 {
 "TaxType": "635",
-"Denumire2": "Impozit pe veniturile obtinute din România de persoane nerezidente din activitati sportive si de divertisment"
+"Denumire2": "Impozit pe veniturile obtinute din România de persoane nerezidente din activitati sportive si de divertisment",
+"Denumire": "Impozit pe veniturile obtinute din România de persoane nerezidente din activitati sportive si de divertisment"
 },
 {
 "TaxType": "636",
-"Denumire2": "Impozit pe veniturile din servicii prestate in România si in afara României de persoane nerezident"
+"Denumire2": "Impozit pe veniturile din servicii prestate in România si in afara României de persoane nerezident",
+"Denumire": "Impozit pe veniturile din servicii prestate in România si in afara României de persoane nerezident"
 },
 {
 "TaxType": "637",
-"Denumire2": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in România"
+"Denumire2": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in România",
+"Denumire": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in România"
 },
 {
 "TaxType": "638",
-"Denumire2": "Impozit pe veniturile obtinute la jocuri de noroc practicate in România de persoane fizice nerezidente"
+"Denumire2": "Impozit pe veniturile obtinute la jocuri de noroc practicate in România de persoane fizice nerezidente",
+"Denumire": "Impozit pe veniturile obtinute la jocuri de noroc practicate in România de persoane fizice nerezidente"
 },
 {
 "TaxType": "639",
-"Denumire2": "Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente"
+"Denumire2": "Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente",
+"Denumire": "Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente"
 },
 {
 "TaxType": "640",
-"Denumire2": "Impozit pe veniturile reprezentând remuneratii primite de persoane juridice nerezidente care au calitatea de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice române"
+"Denumire2": "Impozit pe veniturile reprezentând remuneratii primite de persoane juridice nerezidente care au calitatea de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice române",
+"Denumire": "Impozit pe veniturile reprezentând remuneratii primite de persoane juridice nerezidente care au calitatea de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice române"
 },
 {
 "TaxType": "641",
-"Denumire2": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident"
+"Denumire2": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident",
+"Denumire": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident"
 },
 {
 "TaxType": "650",
-"Denumire2": "Sume virate pentru sponsorizarea entitatilor nonprofit"
+"Denumire2": "Sume virate pentru sponsorizarea entitatilor nonprofit",
+"Denumire": "Sume virate pentru sponsorizarea entitatilor nonprofit"
 },
 {
 "TaxType": "675",
-"Denumire2": "Impozit pe venit aferent declaratiei unice"
+"Denumire2": "Impozit pe venit aferent declaratiei unice",
+"Denumire": "Impozit pe venit aferent declaratiei unice"
 },
 {
 "TaxType": "690",
-"Denumire2": "Impozit pe veniturile din alte surse"
+"Denumire2": "Impozit pe veniturile din alte surse",
+"Denumire": "Impozit pe veniturile din alte surse"
 },
 {
 "TaxType": "699",
-"Denumire2": "Impozit pe salarii (restante)"
+"Denumire2": "Impozit pe salarii (restante)",
+"Denumire": "Impozit pe salarii (restante)"
 },
 {
 "TaxType": "701",
-"Denumire2": "Impozit pe constructii"
+"Denumire2": "Impozit pe constructii",
+"Denumire": "Impozit pe constructii"
 },
 {
 "TaxType": "710",
-"Denumire2": "Impozit la titeiul si la gazele naturale din productia interna"
+"Denumire2": "Impozit la titeiul si la gazele naturale din productia interna",
+"Denumire": "Impozit la titeiul si la gazele naturale din productia interna"
 },
 {
 "TaxType": "711",
-"Denumire2": "Impozit asupra veniturilor suplimentare obtinute ca urmare a dereglementarii preturilor din sectorul gazelor naturale"
+"Denumire2": "Impozit asupra veniturilor suplimentare obtinute ca urmare a dereglementarii preturilor din sectorul gazelor naturale",
+"Denumire": "Impozit asupra veniturilor suplimentare obtinute ca urmare a dereglementarii preturilor din sectorul gazelor naturale"
 },
 {
 "TaxType": "712",
-"Denumire2": "Impozit pe veniturile din activitatile de exploatare a resurselor naturale, altele decat gazele naturale"
+"Denumire2": "Impozit pe veniturile din activitatile de exploatare a resurselor naturale, altele decat gazele naturale",
+"Denumire": "Impozit pe veniturile din activitatile de exploatare a resurselor naturale, altele decat gazele naturale"
 },
 {
 "TaxType": "713",
-"Denumire2": "Impozit pe monopolul natural din sectorul energiei electrice si al gazului natural"
+"Denumire2": "Impozit pe monopolul natural din sectorul energiei electrice si al gazului natural",
+"Denumire": "Impozit pe monopolul natural din sectorul energiei electrice si al gazului natural"
 },
 {
 "TaxType": "720",
-"Denumire2": "Taxa asupra activitatilor daunatoare sanatatii"
+"Denumire2": "Taxa asupra activitatilor daunatoare sanatatii",
+"Denumire": "Taxa asupra activitatilor daunatoare sanatatii"
 },
 {
 "TaxType": "721",
-"Denumire2": "Penalitati neachitare la termen"
+"Denumire2": "Penalitati neachitare la termen",
+"Denumire": "Penalitati neachitare la termen"
 },
 {
 "TaxType": "725",
-"Denumire2": "Taxe si tarife pentru eliberarea de licente si autorizatii de functionare"
+"Denumire2": "Taxe si tarife pentru eliberarea de licente si autorizatii de functionare",
+"Denumire": "Taxe si tarife pentru eliberarea de licente si autorizatii de functionare"
 },
 {
 "TaxType": "730",
-"Denumire2": "Cota din veniturile realizate de persoanele juridice romane care presteaza activitatile prevazute la art.2 lit.a) din OG nr.47/1998 privind constituirea si utilizarea Fondului special al aviatiei civile"
+"Denumire2": "Cota din veniturile realizate de persoanele juridice romane care presteaza activitatile prevazute la art.2 lit.a) din OG nr.47/1998 privind constituirea si utilizarea Fondului special al aviatiei civile",
+"Denumire": "Cota din veniturile realizate de persoanele juridice romane care presteaza activitatile prevazute la art.2 lit.a) din OG nr.47/1998 privind constituirea si utilizarea Fondului special al aviatiei civile"
 },
 {
 "TaxType": "735",
-"Denumire2": "Cota aplicata fondului de salarii realizat lunar, inclusiv asupra castigurilor realizate lunar de colaboratori persoane fizice (art.53/OUG nr.102/1999)"
+"Denumire2": "Cota aplicata fondului de salarii realizat lunar, inclusiv asupra castigurilor realizate lunar de colaboratori persoane fizice (art.53/OUG nr.102/1999)",
+"Denumire": "Cota aplicata fondului de salarii realizat lunar, inclusiv asupra castigurilor realizate lunar de colaboratori persoane fizice (art.53/OUG nr.102/1999)"
 },
 {
 "TaxType": "740",
-"Denumire2": "Taxa de timbru social asupra valorii autovehiculelor noi din import, cu capacitate cilindrica de minimum 2000cm3"
+"Denumire2": "Taxa de timbru social asupra valorii autovehiculelor noi din import, cu capacitate cilindrica de minimum 2000cm3",
+"Denumire": "Taxa de timbru social asupra valorii autovehiculelor noi din import, cu capacitate cilindrica de minimum 2000cm3"
 },
 {
 "TaxType": "750",
-"Denumire2": "Taxa pe activitatea de prospectiune, explorare, exploatare a resurselor minerale"
+"Denumire2": "Taxa pe activitatea de prospectiune, explorare, exploatare a resurselor minerale",
+"Denumire": "Taxa pe activitatea de prospectiune, explorare, exploatare a resurselor minerale"
 },
 {
 "TaxType": "751",
-"Denumire2": "Venituri cu destinatie speciala din cota unica asupra carburantilor auto livrati la intern de producatori precum si pentru carburantii auto consumati de acestia si asupra carburantilor auto importati"
+"Denumire2": "Venituri cu destinatie speciala din cota unica asupra carburantilor auto livrati la intern de producatori precum si pentru carburantii auto consumati de acestia si asupra carburantilor auto importati",
+"Denumire": "Venituri cu destinatie speciala din cota unica asupra carburantilor auto livrati la intern de producatori precum si pentru carburantii auto consumati de acestia si asupra carburantilor auto importati"
 },
 {
 "TaxType": "752",
-"Denumire2": "Venituri din recuperarea cheltuielilor judiciare avansate de stat"
+"Denumire2": "Venituri din recuperarea cheltuielilor judiciare avansate de stat",
+"Denumire": "Venituri din recuperarea cheltuielilor judiciare avansate de stat"
 },
 {
 "TaxType": "753",
-"Denumire2": "Venituri din recuperarea cheltuielilor judiciare avansate de stat de la persoanele nerezidente"
+"Denumire2": "Venituri din recuperarea cheltuielilor judiciare avansate de stat de la persoanele nerezidente",
+"Denumire": "Venituri din recuperarea cheltuielilor judiciare avansate de stat de la persoanele nerezidente"
 },
 {
 "TaxType": "754",
-"Denumire2": "Compensatii aferente dreptului de trecere in schimbul limitarilor aduse dreptului de folosinta"
+"Denumire2": "Compensatii aferente dreptului de trecere in schimbul limitarilor aduse dreptului de folosinta",
+"Denumire": "Compensatii aferente dreptului de trecere in schimbul limitarilor aduse dreptului de folosinta"
 },
 {
 "TaxType": "755",
-"Denumire2": "Redevente miniere"
+"Denumire2": "Redevente miniere",
+"Denumire": "Redevente miniere"
 },
 {
 "TaxType": "756",
-"Denumire2": "Redevente petroliere"
+"Denumire2": "Redevente petroliere",
+"Denumire": "Redevente petroliere"
 },
 {
 "TaxType": "757",
-"Denumire2": "Alte venituri din concesiuni si inchirieri de catre Institutii publice"
+"Denumire2": "Alte venituri din concesiuni si inchirieri de catre Institutii publice",
+"Denumire": "Alte venituri din concesiuni si inchirieri de catre Institutii publice"
 },
 {
 "TaxType": "758",
-"Denumire2": "Redevente rezultate din contractele de concesiune, arenda si alte contracte de exploatare eficienta a terenurilor cu destinatie agricola"
+"Denumire2": "Redevente rezultate din contractele de concesiune, arenda si alte contracte de exploatare eficienta a terenurilor cu destinatie agricola",
+"Denumire": "Redevente rezultate din contractele de concesiune, arenda si alte contracte de exploatare eficienta a terenurilor cu destinatie agricola"
 },
 {
 "TaxType": "759",
-"Denumire2": "Despagubiri acordate pentru toate pagubele cauzate prin exercitarea dreptului de trecere"
+"Denumire2": "Despagubiri acordate pentru toate pagubele cauzate prin exercitarea dreptului de trecere",
+"Denumire": "Despagubiri acordate pentru toate pagubele cauzate prin exercitarea dreptului de trecere"
 },
 {
 "TaxType": "760",
-"Denumire2": "Taxa de dezvoltare cuprinsa in tariful energiei electrice si termice"
+"Denumire2": "Taxa de dezvoltare cuprinsa in tariful energiei electrice si termice",
+"Denumire": "Taxa de dezvoltare cuprinsa in tariful energiei electrice si termice"
 },
 {
 "TaxType": "761",
-"Denumire2": "Taxe judiciare de timbru"
+"Denumire2": "Taxe judiciare de timbru",
+"Denumire": "Taxe judiciare de timbru"
 },
 {
 "TaxType": "762",
-"Denumire2": "Venituri din timbru judiciar"
+"Denumire2": "Venituri din timbru judiciar",
+"Denumire": "Venituri din timbru judiciar"
 },
 {
 "TaxType": "763",
-"Denumire2": "Taxa pe activele financiare"
+"Denumire2": "Taxa pe activele financiare",
+"Denumire": "Taxa pe activele financiare"
 },
 {
 "TaxType": "765",
-"Denumire2": "Venituri din aplicarea prescriptiei extinctive"
+"Denumire2": "Venituri din aplicarea prescriptiei extinctive",
+"Denumire": "Venituri din aplicarea prescriptiei extinctive"
 },
 {
 "TaxType": "770",
-"Denumire2": "Taxa din veniturile institutiilor de invatamant superior"
+"Denumire2": "Taxa din veniturile institutiilor de invatamant superior",
+"Denumire": "Taxa din veniturile institutiilor de invatamant superior"
 },
 {
 "TaxType": "771",
-"Denumire2": "Venituri din taxe pentru prestatii vamale"
+"Denumire2": "Venituri din taxe pentru prestatii vamale",
+"Denumire": "Venituri din taxe pentru prestatii vamale"
 },
 {
 "TaxType": "772",
-"Denumire2": "Taxe consulare"
+"Denumire2": "Taxe consulare",
+"Denumire": "Taxe consulare"
 },
 {
 "TaxType": "773",
-"Denumire2": "Venituri din expertiza tehnica, judiciara si extrajudiciara"
+"Denumire2": "Venituri din expertiza tehnica, judiciara si extrajudiciara",
+"Denumire": "Venituri din expertiza tehnica, judiciara si extrajudiciara"
 },
 {
 "TaxType": "774",
-"Denumire2": "Venituri din prestari servicii"
+"Denumire2": "Venituri din prestari servicii",
+"Denumire": "Venituri din prestari servicii"
 },
 {
 "TaxType": "776",
-"Denumire2": "Taxa de poluare pentru autovehicule, de compensat/restituit"
+"Denumire2": "Taxa de poluare pentru autovehicule, de compensat/restituit",
+"Denumire": "Taxa de poluare pentru autovehicule, de compensat/restituit"
 },
 {
 "TaxType": "777",
-"Denumire2": "Taxe si alte venituri din protectia mediului"
+"Denumire2": "Taxe si alte venituri din protectia mediului",
+"Denumire": "Taxe si alte venituri din protectia mediului"
 },
 {
 "TaxType": "778",
-"Denumire2": "Varsaminte din disponibilitatile institutiilor publice si activitatilor autofinantat"
+"Denumire2": "Varsaminte din disponibilitatile institutiilor publice si activitatilor autofinantat",
+"Denumire": "Varsaminte din disponibilitatile institutiilor publice si activitatilor autofinantat"
 },
 {
 "TaxType": "779",
-"Denumire2": "Taxe speciale pentru autoturisme si autovehicule la prima inmatriculare in Romania"
+"Denumire2": "Taxe speciale pentru autoturisme si autovehicule la prima inmatriculare in Romania",
+"Denumire": "Taxe speciale pentru autoturisme si autovehicule la prima inmatriculare in Romania"
 },
 {
 "TaxType": "780",
-"Denumire2": "Varsaminte din profitul net al regiilor autonome"
+"Denumire2": "Varsaminte din profitul net al regiilor autonome",
+"Denumire": "Varsaminte din profitul net al regiilor autonome"
 },
 {
 "TaxType": "781",
-"Denumire2": "Dividende de virat la bugetul de stat de catre autoritatile publice centrale"
+"Denumire2": "Dividende de virat la bugetul de stat de catre autoritatile publice centrale",
+"Denumire": "Dividende de virat la bugetul de stat de catre autoritatile publice centrale"
 },
 {
 "TaxType": "790",
-"Denumire2": "Taxe de autorizare pentru comercializarea alcoolului, bauturilor alcoolice, produselor din tutun si a cafelei"
+"Denumire2": "Taxe de autorizare pentru comercializarea alcoolului, bauturilor alcoolice, produselor din tutun si a cafelei",
+"Denumire": "Taxe de autorizare pentru comercializarea alcoolului, bauturilor alcoolice, produselor din tutun si a cafelei"
 },
 {
 "TaxType": "791",
-"Denumire2": "Timbru de mediu"
+"Denumire2": "Timbru de mediu",
+"Denumire": "Timbru de mediu"
 },
 {
 "TaxType": "810",
-"Denumire2": "Varsaminte de la persoanele juridice, pentru persoanele cu handicap neincadrate"
+"Denumire2": "Varsaminte de la persoanele juridice, pentru persoanele cu handicap neincadrate",
+"Denumire": "Varsaminte de la persoanele juridice, pentru persoanele cu handicap neincadrate"
 },
 {
 "TaxType": "811",
-"Denumire2": "Sume datorate privind protectia speciala si incadrarea in munca a persoanelor cu handicap"
+"Denumire2": "Sume datorate privind protectia speciala si incadrarea in munca a persoanelor cu handicap",
+"Denumire": "Sume datorate privind protectia speciala si incadrarea in munca a persoanelor cu handicap"
 },
 {
 "TaxType": "814",
-"Denumire2": "Cote defalcate din impozitul pe venit"
+"Denumire2": "Cote defalcate din impozitul pe venit",
+"Denumire": "Cote defalcate din impozitul pe venit"
 },
 {
 "TaxType": "820",
-"Denumire2": "Contributia pentru invatamantul de stat"
+"Denumire2": "Contributia pentru invatamantul de stat",
+"Denumire": "Contributia pentru invatamantul de stat"
 },
 {
 "TaxType": "825",
-"Denumire2": "Contributie individuala la bugetul de stat (pensie militari)"
+"Denumire2": "Contributie individuala la bugetul de stat (pensie militari)",
+"Denumire": "Contributie individuala la bugetul de stat (pensie militari)"
 },
 {
 "TaxType": "830",
-"Denumire2": "Contributia agentilor economici din turism"
+"Denumire2": "Contributia agentilor economici din turism",
+"Denumire": "Contributia agentilor economici din turism"
 },
 {
 "TaxType": "840",
-"Denumire2": "Incasari din rambursarea imprumuturilor acordate pentru acoperirea arieratelor catre CONEL si ROMGAZ"
+"Denumire2": "Incasari din rambursarea imprumuturilor acordate pentru acoperirea arieratelor catre CONEL si ROMGAZ",
+"Denumire": "Incasari din rambursarea imprumuturilor acordate pentru acoperirea arieratelor catre CONEL si ROMGAZ"
 },
 {
 "TaxType": "850",
-"Denumire2": "Taxe vamale de la persoane juridic"
+"Denumire2": "Taxe vamale de la persoane juridic",
+"Denumire": "Taxe vamale de la persoane juridic"
 },
 {
 "TaxType": "910",
-"Denumire2": "Venituri din amenzi si alte sanctiuni aplicate de catre alte institutii de specialitate"
+"Denumire2": "Venituri din amenzi si alte sanctiuni aplicate de catre alte institutii de specialitate",
+"Denumire": "Venituri din amenzi si alte sanctiuni aplicate de catre alte institutii de specialitate"
 },
 {
 "TaxType": "911",
-"Denumire2": "Venituri la bugetul asigurarilor sociale de stat, din amenzi si alte sanctiuni aplicate potrivit dispozitiile legale"
+"Denumire2": "Venituri la bugetul asigurarilor sociale de stat, din amenzi si alte sanctiuni aplicate potrivit dispozitiile legale",
+"Denumire": "Venituri la bugetul asigurarilor sociale de stat, din amenzi si alte sanctiuni aplicate potrivit dispozitiile legale"
 },
 {
 "TaxType": "912",
-"Denumire2": "Venituri din amenzi si alte sanctiuni aplicate de Directia Generala Antifrauda Fiscala"
+"Denumire2": "Venituri din amenzi si alte sanctiuni aplicate de Directia Generala Antifrauda Fiscala",
+"Denumire": "Venituri din amenzi si alte sanctiuni aplicate de Directia Generala Antifrauda Fiscala"
 },
 {
 "TaxType": "913",
-"Denumire2": "Venituri din amenzi aplicate persoanelor nerezidente"
+"Denumire2": "Venituri din amenzi aplicate persoanelor nerezidente",
+"Denumire": "Venituri din amenzi aplicate persoanelor nerezidente"
 },
 {
 "TaxType": "915",
-"Denumire2": "Incasari din cota retinuta, conform Codului penal"
+"Denumire2": "Incasari din cota retinuta, conform Codului penal",
+"Denumire": "Incasari din cota retinuta, conform Codului penal"
 },
 {
 "TaxType": "916",
-"Denumire2": "Restituiri de fonduri din finantarea bugetara a anilor precedenti"
+"Denumire2": "Restituiri de fonduri din finantarea bugetara a anilor precedenti",
+"Denumire": "Restituiri de fonduri din finantarea bugetara a anilor precedenti"
 },
 {
 "TaxType": "920",
-"Denumire2": "Penalitati pentru nedepunerea sau depunerea cu intarziere a declaratiei de impozite si taxe"
+"Denumire2": "Penalitati pentru nedepunerea sau depunerea cu intarziere a declaratiei de impozite si taxe",
+"Denumire": "Penalitati pentru nedepunerea sau depunerea cu intarziere a declaratiei de impozite si taxe"
 },
 {
 "TaxType": "921",
-"Denumire2": "Penalitati datorate in cazul esalonarilor la plata"
+"Denumire2": "Penalitati datorate in cazul esalonarilor la plata",
+"Denumire": "Penalitati datorate in cazul esalonarilor la plata"
 },
 {
 "TaxType": "922",
-"Denumire2": "Venituri din despagubiri"
+"Denumire2": "Venituri din despagubiri",
+"Denumire": "Venituri din despagubiri"
 },
 {
 "TaxType": "923",
-"Denumire2": "Incasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii"
+"Denumire2": "Incasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii",
+"Denumire": "Incasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii"
 },
 {
 "TaxType": "924",
-"Denumire2": "Amenzi judiciare"
+"Denumire2": "Amenzi judiciare",
+"Denumire": "Amenzi judiciare"
 },
 {
 "TaxType": "925",
-"Denumire2": "Majorari de intarziere pentru venituri nevarsate la termen"
+"Denumire2": "Majorari de intarziere pentru venituri nevarsate la termen",
+"Denumire": "Majorari de intarziere pentru venituri nevarsate la termen"
 },
 {
 "TaxType": "926",
-"Denumire2": "Alte amenzi, penalitati si confiscari"
+"Denumire2": "Alte amenzi, penalitati si confiscari",
+"Denumire": "Alte amenzi, penalitati si confiscari"
 },
 {
 "TaxType": "927",
-"Denumire2": "Penalitati de nedeclarare"
+"Denumire2": "Penalitati de nedeclarare",
+"Denumire": "Penalitati de nedeclarare"
 },
 {
 "TaxType": "930",
-"Denumire2": "Impozit pe profitul obtinut din activitati comerciale ilicite sau din nerespectarea legii privind protectia consumatorilor"
+"Denumire2": "Impozit pe profitul obtinut din activitati comerciale ilicite sau din nerespectarea legii privind protectia consumatorilor",
+"Denumire": "Impozit pe profitul obtinut din activitati comerciale ilicite sau din nerespectarea legii privind protectia consumatorilor"
 },
 {
 "TaxType": "931",
-"Denumire2": "Alte incasari din impozite directe"
+"Denumire2": "Alte incasari din impozite directe",
+"Denumire": "Alte incasari din impozite directe"
 },
 {
 "TaxType": "932",
-"Denumire2": "Încasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii"
+"Denumire2": "Încasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii",
+"Denumire": "Încasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii"
 },
 {
 "TaxType": "933",
-"Denumire2": "Încasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii de catre Directia Generala Antifrauda Fiscala"
+"Denumire2": "Încasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii de catre Directia Generala Antifrauda Fiscala",
+"Denumire": "Încasari din valorificarea bunurilor confiscate, abandonate si alte sume constatate odata cu confiscarea potrivit legii de catre Directia Generala Antifrauda Fiscala"
 },
 {
 "TaxType": "940",
-"Denumire2": "Contributia trimestriala pentru finantarea unor cheltuieli in domeniul sanatatii"
+"Denumire2": "Contributia trimestriala pentru finantarea unor cheltuieli in domeniul sanatatii",
+"Denumire": "Contributia trimestriala pentru finantarea unor cheltuieli in domeniul sanatatii"
 },
 {
 "TaxType": "941",
-"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru produsele din tutun din productia interna"
+"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru produsele din tutun din productia interna",
+"Denumire": "Contributia pentru finantarea unor cheltuieli de sanatate pentru produsele din tutun din productia interna"
 },
 {
 "TaxType": "942",
-"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru produsele din tutun din achizitii intracomunitare/import"
+"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru produsele din tutun din achizitii intracomunitare/import",
+"Denumire": "Contributia pentru finantarea unor cheltuieli de sanatate pentru produsele din tutun din achizitii intracomunitare/import"
 },
 {
 "TaxType": "943",
-"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru bauturile alcoolice din productia interna"
+"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru bauturile alcoolice din productia interna",
+"Denumire": "Contributia pentru finantarea unor cheltuieli de sanatate pentru bauturile alcoolice din productia interna"
 },
 {
 "TaxType": "944",
-"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru bauturile alcoolice din achizitii intracomunitare/ import"
+"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate pentru bauturile alcoolice din achizitii intracomunitare/ import",
+"Denumire": "Contributia pentru finantarea unor cheltuieli de sanatate pentru bauturile alcoolice din achizitii intracomunitare/ import"
 },
 {
 "TaxType": "945",
-"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate din activitati publicitare la produsele din tutun si bauturi alcoolice"
+"Denumire2": "Contributia pentru finantarea unor cheltuieli de sanatate din activitati publicitare la produsele din tutun si bauturi alcoolice",
+"Denumire": "Contributia pentru finantarea unor cheltuieli de sanatate din activitati publicitare la produsele din tutun si bauturi alcoolice"
 },
 {
 "TaxType": "946",
-"Denumire2": "Contributie trimestriala datorata pentru medicamentele suportate din Fondul national unic de asigurari sociale de sanatate si din bugetul Ministerului Sanatatii, aflate in sold, la data de 1 octombrie 2011 si neachitate"
+"Denumire2": "Contributie trimestriala datorata pentru medicamentele suportate din Fondul national unic de asigurari sociale de sanatate si din bugetul Ministerului Sanatatii, aflate in sold, la data de 1 octombrie 2011 si neachitate",
+"Denumire": "Contributie trimestriala datorata pentru medicamentele suportate din Fondul national unic de asigurari sociale de sanatate si din bugetul Ministerului Sanatatii, aflate in sold, la data de 1 octombrie 2011 si neachitate"
 },
 {
 "TaxType": "947",
-"Denumire2": "Disponibil din taxe pentru emisiile poluante provenite de la autovehicule"
+"Denumire2": "Disponibil din taxe pentru emisiile poluante provenite de la autovehicule",
+"Denumire": "Disponibil din taxe pentru emisiile poluante provenite de la autovehicule"
 },
 {
 "TaxType": "950",
-"Denumire2": "Venituri din valorificarea unor bunuri ale institutiilor publice"
+"Denumire2": "Venituri din valorificarea unor bunuri ale institutiilor publice",
+"Denumire": "Venituri din valorificarea unor bunuri ale institutiilor publice"
 },
 {
 "TaxType": "951",
-"Denumire2": "Sume din recuperarea debitelor provenite din drepturi necuvenite"
+"Denumire2": "Sume din recuperarea debitelor provenite din drepturi necuvenite",
+"Denumire": "Sume din recuperarea debitelor provenite din drepturi necuvenite"
 },
 {
 "TaxType": "952",
-"Denumire2": "Venituri din recuperarea cheltuielilor de judecata, imputatii si despagubiri"
+"Denumire2": "Venituri din recuperarea cheltuielilor de judecata, imputatii si despagubiri",
+"Denumire": "Venituri din recuperarea cheltuielilor de judecata, imputatii si despagubiri"
 },
 {
 "TaxType": "953",
-"Denumire2": "Alte venituri din valorificarea unor bunuri"
+"Denumire2": "Alte venituri din valorificarea unor bunuri",
+"Denumire": "Alte venituri din valorificarea unor bunuri"
 },
 {
 "TaxType": "954",
-"Denumire2": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente bugetului de stat"
+"Denumire2": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente bugetului de stat",
+"Denumire": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente bugetului de stat"
 },
 {
 "TaxType": "955",
-"Denumire2": "Fond de risc"
+"Denumire2": "Fond de risc",
+"Denumire": "Fond de risc"
 },
 {
 "TaxType": "956",
-"Denumire2": "Venituri din ajutoare de stat recuperate"
+"Denumire2": "Venituri din ajutoare de stat recuperate",
+"Denumire": "Venituri din ajutoare de stat recuperate"
 },
 {
 "TaxType": "957",
-"Denumire2": "Venituri din recuperarea cheltuielilor efectuate in cursul procesului de executare silita"
+"Denumire2": "Venituri din recuperarea cheltuielilor efectuate in cursul procesului de executare silita",
+"Denumire": "Venituri din recuperarea cheltuielilor efectuate in cursul procesului de executare silita"
 },
 {
 "TaxType": "958",
-"Denumire2": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente sistemului public de pensii"
+"Denumire2": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente sistemului public de pensii",
+"Denumire": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente sistemului public de pensii"
 },
 {
 "TaxType": "959",
-"Denumire2": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente sistemului de asigurare pentru accidente de munca si boli profesionale"
+"Denumire2": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente sistemului de asigurare pentru accidente de munca si boli profesionale",
+"Denumire": "Sume din recuperarea debitelor provenite din drepturile necuvenite aferente sistemului de asigurare pentru accidente de munca si boli profesionale"
 },
 {
 "TaxType": "960",
-"Denumire2": "Varsaminte din reducerea drepturilor salariale"
+"Denumire2": "Varsaminte din reducerea drepturilor salariale",
+"Denumire": "Varsaminte din reducerea drepturilor salariale"
 },
 {
 "TaxType": "961",
-"Denumire2": "Venituri din comisionul perceput de catre inspectoratele teritoriale de munca, datorat pana la data de 31 decembrie 2010"
+"Denumire2": "Venituri din comisionul perceput de catre inspectoratele teritoriale de munca, datorat pana la data de 31 decembrie 2010",
+"Denumire": "Venituri din comisionul perceput de catre inspectoratele teritoriale de munca, datorat pana la data de 31 decembrie 2010"
 },
 {
 "TaxType": "970",
-"Denumire2": "Alte venituri"
+"Denumire2": "Alte venituri",
+"Denumire": "Alte venituri"
 },
 {
 "TaxType": "971",
-"Denumire2": "Venituri rezultate din garantiile acordate si platite institutiilor de credit in cadrul programului <PRIMA CASA>"
+"Denumire2": "Venituri rezultate din garantiile acordate si platite institutiilor de credit in cadrul programului <PRIMA CASA>",
+"Denumire": "Venituri rezultate din garantiile acordate si platite institutiilor de credit in cadrul programului <PRIMA CASA>"
 },
 {
 "TaxType": "972",
-"Denumire2": "Creante recuperate in urma atragerii raspunderii solidare"
+"Denumire2": "Creante recuperate in urma atragerii raspunderii solidare",
+"Denumire": "Creante recuperate in urma atragerii raspunderii solidare"
 },
 {
 "TaxType": "981",
-"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BS"
+"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BS",
+"Denumire": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BS"
 },
 {
 "TaxType": "982",
-"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BCAS"
+"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BCAS",
+"Denumire": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BCAS"
 },
 {
 "TaxType": "983",
-"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BSAN"
+"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BSAN",
+"Denumire": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BSAN"
 },
 {
 "TaxType": "984",
-"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BSOM"
+"Denumire2": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BSOM",
+"Denumire": "Restituiri fonduri din finantarea bugetara a anilor precedenti - BSOM"
 },
 {
 "TaxType": "985",
-"Denumire2": "Venituri din compensarea creantelor din despagubiri BS"
+"Denumire2": "Venituri din compensarea creantelor din despagubiri BS",
+"Denumire": "Venituri din compensarea creantelor din despagubiri BS"
 },
 {
 "TaxType": "986",
-"Denumire2": "Venituri din compensarea creantelor din despagubiri CAS"
+"Denumire2": "Venituri din compensarea creantelor din despagubiri CAS",
+"Denumire": "Venituri din compensarea creantelor din despagubiri CAS"
 },
 {
 "TaxType": "987",
-"Denumire2": "Venituri din compensarea creantelor din despagubiri CASS"
+"Denumire2": "Venituri din compensarea creantelor din despagubiri CASS",
+"Denumire": "Venituri din compensarea creantelor din despagubiri CASS"
 },
 {
 "TaxType": "988",
-"Denumire2": "Venituri din compensarea creantelor din despagubiri SOMAJ"
+"Denumire2": "Venituri din compensarea creantelor din despagubiri SOMAJ",
+"Denumire": "Venituri din compensarea creantelor din despagubiri SOMAJ"
 },
 {
 "TaxType": "990",
-"Denumire2": "Sume reprezentând impozit pe venit si contributii sociale datorate de persoanele fizice in curs de distribuire"
+"Denumire2": "Sume reprezentând impozit pe venit si contributii sociale datorate de persoanele fizice in curs de distribuire",
+"Denumire": "Sume reprezentând impozit pe venit si contributii sociale datorate de persoanele fizice in curs de distribuire"
 },
 {
 "TaxType": "991",
-"Denumire2": "Cont unic nerezidenti"
+"Denumire2": "Cont unic nerezidenti",
+"Denumire": "Cont unic nerezidenti"
 },
 {
 "TaxType": "992",
-"Denumire2": "Venituri ale bugetului de stat incasate in contul unic, in curs de distribuire"
+"Denumire2": "Venituri ale bugetului de stat incasate in contul unic, in curs de distribuire",
+"Denumire": "Venituri ale bugetului de stat incasate in contul unic, in curs de distribuire"
 },
 {
 "TaxType": "993",
-"Denumire2": "Venituri ale bugetelor asigurarilor sociale de stat incasate in contul unic, in curs de distribuire"
+"Denumire2": "Venituri ale bugetelor asigurarilor sociale de stat incasate in contul unic, in curs de distribuire",
+"Denumire": "Venituri ale bugetelor asigurarilor sociale de stat incasate in contul unic, in curs de distribuire"
 },
 {
 "TaxType": "994",
-"Denumire2": "Disponibil al bugetelor asigurarilor sociale si fondurilor speciale, in curs de distribuire"
+"Denumire2": "Disponibil al bugetelor asigurarilor sociale si fondurilor speciale, in curs de distribuire",
+"Denumire": "Disponibil al bugetelor asigurarilor sociale si fondurilor speciale, in curs de distribuire"
 },
 {
 "TaxType": "995",
-"Denumire2": "Disponibil din sume incasate din infiintarea popririi (banca/tert) asupra sumelor ce se cuvin debitorilor"
+"Denumire2": "Disponibil din sume incasate din infiintarea popririi (banca/tert) asupra sumelor ce se cuvin debitorilor",
+"Denumire": "Disponibil din sume incasate din infiintarea popririi (banca/tert) asupra sumelor ce se cuvin debitorilor"
 },
 {
 "TaxType": "997",
-"Denumire2": "Disponibil din sume incasate reprezentand prejudiciul cauzat si recuperat in conditiile art.10 din Legea nr. 241/2005"
+"Denumire2": "Disponibil din sume incasate reprezentand prejudiciul cauzat si recuperat in conditiile art.10 din Legea nr. 241/2005",
+"Denumire": "Disponibil din sume incasate reprezentand prejudiciul cauzat si recuperat in conditiile art.10 din Legea nr. 241/2005"
 },
 {
 "TaxType": "998",
-"Denumire2": "Sume incasate pentru bugetul de stat, bugetul asigurarilor de stat si bugetul Fondului national unic de asigurari sociale de sanatate, in curs de distribuire"
+"Denumire2": "Sume incasate pentru bugetul de stat, bugetul asigurarilor de stat si bugetul Fondului national unic de asigurari sociale de sanatate, in curs de distribuire",
+"Denumire": "Sume incasate pentru bugetul de stat, bugetul asigurarilor de stat si bugetul Fondului national unic de asigurari sociale de sanatate, in curs de distribuire"
 },
 {
 "TaxType": "999",
-"Denumire2": "Alte impozite, taxe, contributii"
+"Denumire2": "Alte impozite, taxe, contributii",
+"Denumire": "Alte impozite, taxe, contributii"
 }
 ]

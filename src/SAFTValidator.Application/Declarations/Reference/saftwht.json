@@ -2,371 +2,445 @@
 {
 "TaxCode": "150010",
 "Denumire2": "Impozit pe dividende distribuite persoanelor juridice",
-"Procent": 5.0
+"Procent": 5.0,
+"Denumire": "Impozit pe dividende distribuite persoanelor juridice"
 },
 {
 "TaxCode": "150020",
 "Denumire2": "Impozit pe dividende distribuite persoanelor juridice",
-"Procent": 5.26
+"Procent": 5.26,
+"Denumire": "Impozit pe dividende distribuite persoanelor juridice"
 },
 {
 "TaxCode": "150030",
 "Denumire2": "Impozit pe dividende distribuite persoanelor juridice",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe dividende distribuite persoanelor juridice"
 },
 {
 "TaxCode": "604010",
 "Denumire2": "Impozit pe veniturile din dividende distribuite persoanelor fizice",
-"Procent": 5.0
+"Procent": 5.0,
+"Denumire": "Impozit pe veniturile din dividende distribuite persoanelor fizice"
 },
 {
 "TaxCode": "605010",
 "Denumire2": "Impozit pe veniturile din dobanzi",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din dobanzi"
 },
 {
 "TaxCode": "606010",
 "Denumire2": "Impozit pe veniturile din lichidarea unei persoane juridice",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din lichidarea unei persoane juridice"
 },
 {
 "TaxCode": "606020",
 "Denumire2": "Impozit pe veniturile din lichidarea unei persoane juridice",
-"Procent": 11.11
+"Procent": 11.11,
+"Denumire": "Impozit pe veniturile din lichidarea unei persoane juridice"
 },
 {
 "TaxCode": "607010",
 "Denumire2": "Impozit pe veniturile din pensii",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din pensii"
 },
 {
 "TaxCode": "607020",
 "Denumire2": "Impozit pe veniturile din pensii",
-"Procent": 11.11
+"Procent": 11.11,
+"Denumire": "Impozit pe veniturile din pensii"
 },
 {
 "TaxCode": "608010",
 "Denumire2": "Impozit pe veniturile din premii",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din premii"
 },
 {
 "TaxCode": "621010",
 "Denumire2": "Impozit pe veniturile din jocuri de noroc",
-"Procent": 1.0
+"Procent": 1.0,
+"Denumire": "Impozit pe veniturile din jocuri de noroc"
 },
 {
 "TaxCode": "621020",
 "Denumire2": "Impozit pe veniturile din jocuri de noroc",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe veniturile din jocuri de noroc"
 },
 {
 "TaxCode": "621030",
 "Denumire2": "Impozit pe veniturile din jocuri de noroc",
-"Procent": 25.0
+"Procent": 25.0,
+"Denumire": "Impozit pe veniturile din jocuri de noroc"
 },
 {
 "TaxCode": "690010",
 "Denumire2": "Impozit pe veniturile din alte surse",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din alte surse"
 },
 {
 "TaxCode": "690020",
 "Denumire2": "Impozit pe veniturile din alte surse",
-"Procent": 11.11
+"Procent": 11.11,
+"Denumire": "Impozit pe veniturile din alte surse"
 },
 {
 "TaxCode": "631010",
 "Denumire2": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente",
-"Procent": 5.0
+"Procent": 5.0,
+"Denumire": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "631020",
 "Denumire2": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "631030",
 "Denumire2": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "631040",
 "Denumire2": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente",
-"Procent": 3.0
+"Procent": 3.0,
+"Denumire": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632010",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632020",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 19.05
+"Procent": 19.05,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632030",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632040",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632050",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632060",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 1.0
+"Procent": 1.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632070",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 3.0
+"Procent": 3.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632080",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 5.0
+"Procent": 5.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632090",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632100",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 12.5
+"Procent": 12.5,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "632110",
 "Denumire2": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente",
-"Procent": 15.0
+"Procent": 15.0,
+"Denumire": "Impozit pe veniturile din dobanzi obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633010",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633020",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 19.05
+"Procent": 19.05,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633030",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 2.5
+"Procent": 2.5,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633040",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 3.0
+"Procent": 3.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633050",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 5.0
+"Procent": 5.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633060",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 7.0
+"Procent": 7.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633070",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633080",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 12.0
+"Procent": 12.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633090",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 12.5
+"Procent": 12.5,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633100",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 15.0
+"Procent": 15.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633110",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "633120",
 "Denumire2": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din redevente obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634010",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634020",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 19.05
+"Procent": 19.05,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634030",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 5.0
+"Procent": 5.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634040",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634050",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 2.0
+"Procent": 2.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634060",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 4.0
+"Procent": 4.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634070",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 3.0
+"Procent": 3.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634080",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 6.0
+"Procent": 6.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634090",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 12.5
+"Procent": 12.5,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634100",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 15.0
+"Procent": 15.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "634110",
 "Denumire2": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile din comisioane obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "635010",
 "Denumire2": "Impozit pe veniturile obtinute din Romania de persoane nerezidente din activitati sportive si de divertisment",
-"Procent": 11.11
+"Procent": 11.11,
+"Denumire": "Impozit pe veniturile obtinute din Romania de persoane nerezidente din activitati sportive si de divertisment"
 },
 {
 "TaxCode": "635020",
 "Denumire2": "Impozit pe veniturile obtinute din Romania de persoane nerezidente din activitati sportive si de divertisment",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile obtinute din Romania de persoane nerezidente din activitati sportive si de divertisment"
 },
 {
 "TaxCode": "636010",
 "Denumire2": "Impozit pe veniturile din servicii prestate de persoane nerezidente",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe veniturile din servicii prestate de persoane nerezidente"
 },
 {
 "TaxCode": "636020",
 "Denumire2": "Impozit pe veniturile din servicii prestate de persoane nerezidente",
-"Procent": 19.05
+"Procent": 19.05,
+"Denumire": "Impozit pe veniturile din servicii prestate de persoane nerezidente"
 },
 {
 "TaxCode": "636030",
 "Denumire2": "Impozit pe veniturile din servicii prestate de persoane nerezidente",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile din servicii prestate de persoane nerezidente"
 },
 {
 "TaxCode": "637010",
 "Denumire2": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in Romania",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in Romania"
 },
 {
 "TaxCode": "637020",
 "Denumire2": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in Romania",
-"Procent": 11.11
+"Procent": 11.11,
+"Denumire": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in Romania"
 },
 {
 "TaxCode": "639010",
 "Denumire2": "Impozit pe venituri din lichidarea unei persoane juridice romane realizate de persoane nerezidente ",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe venituri din lichidarea unei persoane juridice romane realizate de persoane nerezidente"
 },
 {
 "TaxCode": "639020",
 "Denumire2": "Impozit pe venituri din lichidarea unei persoane juridice romane realizate de persoane nerezidente ",
-"Procent": 19.05
+"Procent": 19.05,
+"Denumire": "Impozit pe venituri din lichidarea unei persoane juridice romane realizate de persoane nerezidente"
 },
 {
 "TaxCode": "639030",
 "Denumire2": "Impozit pe venituri din lichidarea unei persoane juridice romane realizate de persoane nerezidente ",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe venituri din lichidarea unei persoane juridice romane realizate de persoane nerezidente"
 },
 {
 "TaxCode": "640010",
 "Denumire2": "Impozit pe veniturile reprezentand remuneratii primite de persoane juridice nerezidente care actioneaza in calitate de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice romane ",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe veniturile reprezentand remuneratii primite de persoane juridice nerezidente care actioneaza in calitate de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice romane"
 },
 {
 "TaxCode": "640020",
 "Denumire2": "Impozit pe veniturile reprezentand remuneratii primite de persoane juridice nerezidente care actioneaza in calitate de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice romane ",
-"Procent": 19.05
+"Procent": 19.05,
+"Denumire": "Impozit pe veniturile reprezentand remuneratii primite de persoane juridice nerezidente care actioneaza in calitate de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice romane"
 },
 {
 "TaxCode": "640030",
 "Denumire2": "Impozit pe veniturile reprezentand remuneratii primite de persoane juridice nerezidente care actioneaza in calitate de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice romane ",
-"Procent": 0.0
+"Procent": 0.0,
+"Denumire": "Impozit pe veniturile reprezentand remuneratii primite de persoane juridice nerezidente care actioneaza in calitate de administrator, fondator sau membru al consiliului de administratie al unei persoane juridice romane"
 },
 {
 "TaxCode": "641010",
 "Denumire2": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana fizica",
-"Procent": 10.0
+"Procent": 10.0,
+"Denumire": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana fizica"
 },
 {
 "TaxCode": "641020",
 "Denumire2": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana fizica (cu suta majorata aplicata)",
-"Procent": 11.11
+"Procent": 11.11,
+"Denumire": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana fizica (cu suta majorata aplicata)"
 },
 {
 "TaxCode": "641030",
 "Denumire2": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana juridica ",
-"Procent": 16.0
+"Procent": 16.0,
+"Denumire": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana juridica"
 },
 {
 "TaxCode": "641040",
 "Denumire2": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana juridica (cu suta majorata aplicata)",
-"Procent": 19.05
+"Procent": 19.05,
+"Denumire": "Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoana juridica (cu suta majorata aplicata)"
 },
 {
 "TaxCode": "631011",
 "Denumire2": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente",
-"Procent": 5.26
+"Procent": 5.26,
+"Denumire": "Impozit pe veniturile din dividende obtinute din Romania de persoane nerezidente"
 },
 {
 "TaxCode": "608020",
 "Denumire2": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in Romania. (cu suta majorata aplicata)",
-"Procent": 11.11
+"Procent": 11.11,
+"Denumire": "Impozit pe veniturile obtinute de persoane fizice nerezidente din premii acordate la concursuri organizate in Romania. (cu suta majorata aplicata)"
 },
 {
 "TaxCode": "632120",
 "Denumire2": "Impozit pe veniturile obtinute de persoane  nerezidente din dobanzi, pentru Cehia si Bosnia Hertegovina",
-"Procent": 7.0
+"Procent": 7.0,
+"Denumire": "Impozit pe veniturile obtinute de persoane  nerezidente din dobanzi, pentru Cehia si Bosnia Hertegovina"
 },
 {
 "TaxCode": "632130",
 "Denumire2": "Impozit pe veniturile obtinute de persoane  nerezidente din dobanzi, pentru Azerbaidjan si Iran",
-"Procent": 8.0
+"Procent": 8.0,
+"Denumire": "Impozit pe veniturile obtinute de persoane  nerezidente din dobanzi, pentru Azerbaidjan si Iran"
 }
 ]

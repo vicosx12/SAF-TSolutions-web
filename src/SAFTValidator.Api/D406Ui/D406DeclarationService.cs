@@ -162,6 +162,62 @@ FROM D406_GL_TAX_INFORMATION t JOIN D406_GL_LINE l ON l.RUN_ID=t.RUN_ID AND l.SO
         return TaxTableCalculation.Compute(codes, lines, DateOnly.FromDateTime(DateTime.Today), VatReference.Desktop);
     }
 
+    /// <summary>Desktop GeneralLedgerEntries page: transactions, lines and tax rows computed like saft_import_prelucrare.prg.</summary>
+    public async Task<GleResult> GeneralLedgerEntriesAsync(Guid runId, CancellationToken ct)
+    {
+        var master = await MasterFilesAsync(runId, ct);
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        await SAFTValidator.Infrastructure.D406.D406SchemaInstaller.EnsureGleColumnsAsync(c, ct);
+        var run = runId.ToString();
+        async Task Read(string sql, Action<FbDataReader> row)
+        {
+            await using var cmd = new FbCommand(sql, c);
+            cmd.Parameters.AddWithValue("@run", run);
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct)) row(r);
+        }
+        static string S(FbDataReader r, int i) => r.IsDBNull(i) ? "" : r.GetString(i).Trim();
+        static decimal D(FbDataReader r, int i) => r.IsDBNull(i) ? 0m : Convert.ToDecimal(r.GetValue(i));
+        static int I(FbDataReader r, int i) => r.IsDBNull(i) ? 0 : Convert.ToInt32(r.GetValue(i));
+        // The parser stores missing dates as DateOnly.MinValue.
+        static DateOnly? Dt(FbDataReader r, int i) => r.IsDBNull(i) ? null : DateOnly.FromDateTime(Convert.ToDateTime(r.GetValue(i))) is var d && d.Year > 1 ? d : null;
+
+        var currency = "";
+        await Read("SELECT CURRENCY_CODE FROM D406_HEADER WHERE RUN_ID=@run", r => currency = S(r, 0));
+        var transactions = new List<GleTransactionInput>();
+        await Read(@"SELECT SOURCE_ORDINAL,TRANSACTION_ID,JOURNAL_ID,PERIOD_NO,PERIOD_YEAR,TRANSACTION_DATE,SYSTEM_ENTRY_DATE,GL_POSTING_DATE,CUSTOMER_ID,SUPPLIER_ID
+FROM D406_GL_TRANSACTION WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", r =>
+            transactions.Add(new(Convert.ToInt64(r.GetValue(0)), S(r, 1), S(r, 2), I(r, 3), I(r, 4), Dt(r, 5), Dt(r, 6), Dt(r, 7), S(r, 8), S(r, 9))));
+        var lines = new List<GleLineInput>();
+        await Read(@"SELECT SOURCE_ORDINAL,TRANSACTION_SOURCE_ORDINAL,TRANSACTION_ID,RECORD_ID,ACCOUNT_ID,CUSTOMER_ID,SUPPLIER_ID,DESCRIPTION,
+DEBIT_AMOUNT,CREDIT_AMOUNT,CURRENCY_CODE,CURRENCY_AMOUNT,EXCHANGE_RATE FROM D406_GL_LINE WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", r =>
+            lines.Add(new(Convert.ToInt64(r.GetValue(0)), Convert.ToInt64(r.GetValue(1)), S(r, 2), S(r, 3), S(r, 4), S(r, 5), S(r, 6), S(r, 7),
+                D(r, 8), D(r, 9), S(r, 10), D(r, 11), D(r, 12))));
+        var taxes = new List<GleTaxInput>();
+        await Read(@"SELECT GL_LINE_SOURCE_ORDINAL,TAX_TYPE,TAX_CODE,TAX_PERCENTAGE,TAX_BASE,TAX_AMOUNT FROM D406_GL_TAX_INFORMATION
+WHERE RUN_ID=@run ORDER BY GL_LINE_SOURCE_ORDINAL,TAX_INFORMATION_ORDINAL", r =>
+            taxes.Add(new(Convert.ToInt64(r.GetValue(0)), S(r, 1), S(r, 2), r.IsDBNull(3) ? null : Convert.ToDecimal(r.GetValue(3)), D(r, 4), D(r, 5))));
+
+        var totals = await MasterRecordsAsync(c, runId, "GeneralLedgerEntriesTotals", ct);
+        GleXmlTotals? xml = null;
+        if (totals.Count > 0)
+        {
+            decimal V(string k) => totals.Select(t => t.GetValueOrDefault(k)).FirstOrDefault(v => v is not null) is { } v
+                && decimal.TryParse(v, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : 0m;
+            xml = new(V("NumberOfEntries"), V("TotalDebit"), V("TotalCredit"));
+        }
+
+        static IReadOnlyDictionary<string, string> Names(PartnerResult p) =>
+            p.Rows.Where(r => !r.Missing).GroupBy(r => r.PartyId).ToDictionary(g => g.Key, g => g.First().Denumire);
+        static HashSet<(string, string)> Missing(PartnerResult p) => p.Rows.Where(r => r.Missing).Select(r => (r.AccountId, r.PartyId)).ToHashSet();
+        static HashSet<(string, string)> Duplicates(PartnerResult p) =>
+            p.Rows.GroupBy(r => (r.AccountId, r.PartyId)).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
+        var partners = new GlePartners(Names(master.Customers), Names(master.Suppliers), Missing(master.Customers), Missing(master.Suppliers),
+            Duplicates(master.Customers), Duplicates(master.Suppliers));
+        var accounts = master.Accounts.Where(a => !a.LipsaCont).Select(a => a.AccountId).ToHashSet(StringComparer.Ordinal);
+        return GeneralLedgerEntriesCalculation.Compute(transactions, lines, taxes, xml, currency, accounts, partners, VatReference.Desktop);
+    }
+
     public async Task<IReadOnlyList<GlaRow>> GeneralLedgerAccountsAsync(Guid runId, CancellationToken ct) => (await MasterFilesAsync(runId, ct)).Accounts;
 
     /// <summary>GeneralLedgerAccounts, Customers and Suppliers computed together, as the desktop import does.</summary>

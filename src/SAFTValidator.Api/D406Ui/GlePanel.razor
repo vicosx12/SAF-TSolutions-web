@@ -1,0 +1,139 @@
+@using SAFTValidator.Application.Declarations
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<GlePanel> Logger
+
+@* Desktop page GeneralLedgerEntries (saft2_declaratie.scx, Pagini.Editare): header totals, transactions, lines, tax rows. *@
+<div class="gle-head">
+    <div class="gle-totals">
+        <label>* NumberOfEntries</label>@Box(Xml?.NumberOfEntries, _calc.NumberOfEntries, Count)
+        <label>* TotalDebit</label>@Box(Xml?.TotalDebit, _calc.TotalDebit, Plain)
+        <label>* TotalCredit</label>@Box(Xml?.TotalCredit, _calc.TotalCredit, Plain)
+    </div>
+    <div class="gle-filters">
+        <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>SetFilter(() => OnlyProblems = e.Value is true)" /> Numai probleme</label>
+        <label><input type="checkbox" checked="@_baza" @onchange="e=>SetFilter(() => _baza = e.Value is true)" /> Problema baza</label>
+        <label><input type="checkbox" checked="@_tva" @onchange="e=>SetFilter(() => _tva = e.Value is true)" /> Problema TVA</label>
+    </div>
+    @if (ProblemCount > 0) { <button type="button" class="gla-errors" @onclick="()=>SetFilter(() => OnlyProblems = true)">(@ProblemCount)</button> }
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null)
+{
+    @if (_result.XmlTotals is null)
+    {
+        <MudText Typo="Typo.caption">Totalurile din XML (GeneralLedgerEntries) se preiau doar la importurile facute dupa aceasta versiune; reimporta fisierul pentru a le compara.</MudText>
+    }
+    <div class="d300-grid gla-grid gle-tx">
+        <table>
+            <thead><tr>
+                <th>* SystemEntryDate</th><th>* JournalID</th><th>* Description</th><th>* Type</th><th>* TransactionID</th><th>* Name</th>
+                <th>* Period</th><th>* TransactionDate</th><th>Explicatie</th><th>* GLPostingDate</th><th>* CustomerID</th><th>* SupplierID</th><th class="num">NID</th>
+            </tr></thead>
+            <tbody>
+                <Virtualize Items="_visible" Context="t" ItemSize="21" SpacerElement="tr" OverscanCount="20">
+                    <tr class="@RowClass(t.Explicatie, t == _tx)" @onclick="() => SelectTx(t)">
+                        <td>@Date(t.SystemEntryDate)</td><td>@t.JournalId</td><td></td><td></td><td>@t.TransactionId</td><td>@t.Denumire</td>
+                        <td>@t.Period</td><td>@Date(t.TransactionDate)</td><td>@t.Explicatie</td><td>@Date(t.GlPostingDate)</td>
+                        <td>@t.CustomerId</td><td>@t.SupplierId</td><td class="num">@(t.Nid).</td>
+                    </tr>
+                </Virtualize>
+            </tbody>
+        </table>
+    </div>
+    <div class="d300-grid gla-grid gle-lines">
+        <table>
+            <thead><tr>
+                <th>* RecordID</th><th>* TransactionID</th><th>* AccountID</th><th>* CustomerID</th><th>* SupplierID</th><th>* Description</th>
+                <th>* D / C</th><th class="num">* Amount</th><th>* CurrencyCode</th><th class="num">* CurrencyAmount</th><th class="num">* TaxBase</th>
+                <th class="num">* TaxAmount</th><th class="num">* ExchangeRate</th><th>* StandardAccountID</th><th>Explicatie</th>
+            </tr></thead>
+            <tbody>
+            @foreach (var l in _tx?.Lines ?? [])
+            {
+                <tr class="@RowClass(l.Explicatie, l == _line)" @onclick="() => _line = l">
+                    <td>@l.RecordId</td><td>@l.TransactionId</td><td>@l.AccountId</td><td>@l.CustomerId</td><td>@l.SupplierId</td><td>@l.Description</td>
+                    <td>@l.Dc</td><td class="num">@Z(l.Amount)</td><td>@l.CurrencyCode</td><td class="num">@Plain(l.CurrencyAmount)</td><td class="num">@Z(l.TaxBase)</td>
+                    <td class="num">@Z(l.TaxAmount)</td><td class="num">@Rate(l.ExchangeRate)</td><td>@l.StandardId</td><td>@l.Explicatie</td>
+                </tr>
+            }
+            </tbody>
+            @{ var footer = FooterLines.ToList(); }
+            <tfoot><tr>
+                <td>Total :@footer.Count inreg.</td><td></td><td></td><td></td><td></td><td></td><td></td>
+                <td class="num">@Plain(footer.Sum(l => l.Amount))</td><td></td><td></td><td class="num">@Plain(footer.Sum(l => l.TaxBase))</td>
+                <td class="num">@Plain(footer.Sum(l => l.TaxAmount))</td><td></td><td></td><td></td>
+            </tr></tfoot>
+        </table>
+    </div>
+    <div class="d300-grid gla-grid gle-taxes">
+        <table>
+            <thead><tr>
+                <th>* RecordID</th><th>* AccountID</th><th>* Description</th><th>* D / C</th><th class="num">* Amount</th><th>* CurrencyCode</th>
+                <th class="num">* CurrencyAmount</th><th>* TaxType</th><th>* TaxCode</th><th class="num">* TaxPercentage</th><th class="num">* TaxBase</th>
+                <th class="num">* TaxAmount</th><th class="num">ExchangeRate</th><th>Explicatie</th><th class="num">TaxAmount2</th><th class="num">TaxBase2</th>
+                <th class="num">TaxBase (D)</th><th class="num">TaxAmount (D)</th>
+            </tr></thead>
+            <tbody>
+            @foreach (var x in _line?.Taxes ?? [])
+            {
+                <tr class="@RowClass(x.Explicatie, false)">
+                    <td></td><td>@x.AccountId</td><td>@x.Description</td><td>@x.Dc</td><td class="num">@Z(x.Amount)</td><td></td>
+                    <td></td><td>@x.TaxType</td><td>@x.TaxCode</td><td class="num">@Z(x.TaxPercentage)</td><td class="num">@Z(x.TaxBase)</td>
+                    <td class="num">@Z(x.TaxAmount)</td><td></td><td>@x.Explicatie</td><td class="num">@Plain(x.TaxAmount2)</td><td class="num">@Plain(x.TaxBase2)</td>
+                    <td class="num">@Plain(x.TaxBaseD)</td><td class="num">@Plain(x.TaxAmountD)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private GleResult? _result;
+    private List<GleTransaction> _visible = [];
+    private GleTransaction? _tx;
+    private GleLine? _line;
+    private string? _error;
+    private bool _busy, _baza, _tva;
+    private GleXmlTotals _calc = new(0, 0, 0);
+    private GleXmlTotals? Xml => _result?.XmlTotals;
+
+    private static readonly System.Globalization.CultureInfo Us = System.Globalization.CultureInfo.InvariantCulture;
+    private static string Plain(decimal v) => v.ToString("0.00", Us);
+    private static string Count(decimal v) => v.ToString("#,##0", Us);
+    private static string Z(decimal v) => v == 0 ? "" : Plain(v);
+    private static string Rate(decimal v) => v == 0 ? "" : v.ToString("0.0000", Us);
+    private static string Date(DateOnly? d) => d?.ToString("yyyy-MM-dd", Us) ?? "";
+    private static string RowClass(string explicatie, bool selected) => (explicatie.Length > 0 ? "diff" : "") + (selected ? " d406-selected" : "");
+
+    // Third box is the XML minus calculated difference, shown only when it is not zero (form Refresh).
+    private RenderFragment Box(decimal? xml, decimal calc, Func<decimal, string> fmt) => @<span class="gle-boxes">
+        <input readonly value="@(xml is null ? "" : fmt(xml.Value))" /><input readonly value="@fmt(calc)" />
+        @if (xml is not null && xml.Value - calc != 0) { <input class="diff" readonly value="@fmt(xml.Value - calc)" /> }
+    </span>;
+
+    private int ProblemCount => _result?.Transactions.Count(t => t.Explicatie.Length > 0) ?? 0;
+    // ProblemaBaza.Click: the same filter applies to transactions and, for the footer, to lines.
+    private bool Matches(string explicatie, bool baza, bool tva) => (!OnlyProblems || explicatie.Length > 0) && (!_baza || baza) && (!_tva || tva);
+    private IEnumerable<GleLine> FooterLines => (_result?.Transactions ?? []).SelectMany(t => t.Lines).Where(l => Matches(l.Explicatie, l.ProblemaBaza, l.ProblemaTva));
+
+    private void SetFilter(Action change) { change(); ApplyFilter(); }
+    private void ApplyFilter()
+    {
+        _visible = (_result?.Transactions ?? []).Where(t => Matches(t.Explicatie, t.ProblemaBaza, t.ProblemaTva)).ToList();
+        if (_tx is null || !_visible.Contains(_tx)) SelectTx(_visible.FirstOrDefault());
+    }
+    private void SelectTx(GleTransaction? t) { _tx = t; _line = t?.Lines.FirstOrDefault(); }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _busy = true; _error = null;
+        try { _result = await Declarations.GeneralLedgerEntriesAsync(RunId, CancellationToken.None); _calc = _result.Calculated; _tx = null; ApplyFilter(); }
+        catch (Exception ex) { _error = "Inregistrarile nu au putut fi calculate. Verifica logul API."; Logger.LogError(ex, "GLE failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+}

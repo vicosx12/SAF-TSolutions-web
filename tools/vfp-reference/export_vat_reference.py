@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(src) as z:
     tt = read(f'{tmp}/dbf/safttt.DBF', f'{tmp}/dbf/safttt.FPT')
     wht = read(f'{tmp}/dbf/saftwht.DBF', f'{tmp}/dbf/saftwht.FPT')
 with open(f'{out}/safttt.json', 'w', encoding='utf-8') as f:
-    json.dump([{'TaxType': r['TAXTYPE'].strip(), 'Denumire2': r['DENUMIRE2'][:240]} for r in tt], f, ensure_ascii=False, indent=0)
+    json.dump([{'TaxType': r['TAXTYPE'].strip(), 'Denumire2': r['DENUMIRE2'][:240], 'Denumire': r['DENUMIRE'].strip()} for r in tt], f, ensure_ascii=False, indent=0)
 with open(f'{out}/saftwht.json', 'w', encoding='utf-8') as f:
-    json.dump([{'TaxCode': r['TAXCODE'].strip(), 'Denumire2': r['DENUMIRE2'][:240], 'Procent': r['PROCENT']} for r in wht], f, ensure_ascii=False, indent=0)
+    json.dump([{'TaxCode': r['TAXCODE'].strip(), 'Denumire2': r['DENUMIRE2'][:240], 'Procent': r['PROCENT'], 'Denumire': r['DENUMIRE'].strip()} for r in wht], f, ensure_ascii=False, indent=0)
 print(len(tt), len(wht))
