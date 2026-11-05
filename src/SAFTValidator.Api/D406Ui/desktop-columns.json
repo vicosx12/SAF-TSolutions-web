@@ -1516,7 +1516,7 @@
       "DesktopName": "DC",
       "Caption": "* D / C",
       "Source": "GeneralLedgerEntriesLines.DC",
-      "RawField": null,
+      "RawField": "DC",
       "Order": 7,
       "Format": ""
     },
@@ -1524,7 +1524,7 @@
       "DesktopName": "Amount",
       "Caption": "* Amount",
       "Source": "GeneralLedgerEntriesLines.Amount",
-      "RawField": null,
+      "RawField": "AMOUNT",
       "Order": 8,
       "Format": "Z"
     },
@@ -1598,7 +1598,7 @@
       "DesktopName": "AccountID",
       "Caption": "* AccountID",
       "Source": "GeneralLedgerEntriesLinesTax.AccountID",
-      "RawField": null,
+      "RawField": "ACCOUNT_ID",
       "Order": 2,
       "Format": ""
     },
@@ -1614,7 +1614,7 @@
       "DesktopName": "DC",
       "Caption": "* D / C",
       "Source": "GeneralLedgerEntriesLinesTax.DC",
-      "RawField": null,
+      "RawField": "DC",
       "Order": 4,
       "Format": ""
     },
@@ -1622,7 +1622,7 @@
       "DesktopName": "Amount",
       "Caption": "* Amount",
       "Source": "GeneralLedgerEntriesLinesTax.Amount",
-      "RawField": null,
+      "RawField": "AMOUNT",
       "Order": 5,
       "Format": "Z"
     },
@@ -1630,7 +1630,7 @@
       "DesktopName": "CurrencyCode",
       "Caption": "* CurrencyCode",
       "Source": "GeneralLedgerEntriesLinesTax.CurrencyCode",
-      "RawField": null,
+      "RawField": "TAX_CURRENCY_CODE",
       "Order": 6,
       "Format": ""
     },
@@ -1638,7 +1638,7 @@
       "DesktopName": "CurrencyAmount",
       "Caption": "* CurrencyAmount",
       "Source": "GeneralLedgerEntriesLinesTax.CurrencyAmount",
-      "RawField": null,
+      "RawField": "TAX_CURRENCY_AMOUNT",
       "Order": 7,
       "Format": ""
     },
@@ -1646,7 +1646,7 @@
       "DesktopName": "TaxType",
       "Caption": "* TaxType",
       "Source": "GeneralLedgerEntriesLinesTax.TaxType",
-      "RawField": null,
+      "RawField": "TAX_TYPE",
       "Order": 8,
       "Format": ""
     },
@@ -1654,7 +1654,7 @@
       "DesktopName": "TaxCode",
       "Caption": "* TaxCode",
       "Source": "GeneralLedgerEntriesLinesTax.TaxCode",
-      "RawField": null,
+      "RawField": "TAX_CODE",
       "Order": 9,
       "Format": ""
     },
@@ -1662,7 +1662,7 @@
       "DesktopName": "TaxPercentage",
       "Caption": "* TaxPercentage",
       "Source": "GeneralLedgerEntriesLinesTax.TaxPercentage",
-      "RawField": null,
+      "RawField": "TAX_PERCENTAGE",
       "Order": 10,
       "Format": "Z"
     },
@@ -1670,7 +1670,7 @@
       "DesktopName": "TaxBase",
       "Caption": "* TaxBase",
       "Source": "GeneralLedgerEntriesLinesTax.TaxBase",
-      "RawField": null,
+      "RawField": "TAX_BASE",
       "Order": 11,
       "Format": "Z"
     },
@@ -1678,7 +1678,7 @@
       "DesktopName": "TaxAmount",
       "Caption": "* TaxAmount",
       "Source": "GeneralLedgerEntriesLinesTax.TaxAmount",
-      "RawField": null,
+      "RawField": "TAX_AMOUNT",
       "Order": 12,
       "Format": "Z"
     },
@@ -1686,7 +1686,7 @@
       "DesktopName": "ExchangeRate",
       "Caption": "ExchangeRate",
       "Source": "GeneralLedgerEntriesLinesTax.ExchangeRate",
-      "RawField": null,
+      "RawField": "TAX_EXCHANGE_RATE",
       "Order": 13,
       "Format": "Z"
     },

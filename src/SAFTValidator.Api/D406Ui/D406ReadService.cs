@@ -6,9 +6,21 @@ namespace SAFTValidator.Api.D406Ui;
 // Read-only query path. Never changes the parser, sink, metadata or source values.
 public sealed class D406ReadService(IConfiguration configuration)
 {
+    // VFP saft_import_prelucrare.prg (lines 705-720): DC = "D"/"C" and Amount come from whichever
+    // DebitAmount/CreditAmount element the line has. Lines with neither or both stay unresolved.
+    private static string Dc(string a) => $"CASE WHEN COALESCE({a}.CREDIT_AMOUNT,0)<>0 AND COALESCE({a}.DEBIT_AMOUNT,0)=0 THEN 'C' WHEN COALESCE({a}.DEBIT_AMOUNT,0)<>0 AND COALESCE({a}.CREDIT_AMOUNT,0)=0 THEN 'D' END";
+    private static string Amount(string a) => $"CASE WHEN COALESCE({a}.CREDIT_AMOUNT,0)<>0 AND COALESCE({a}.DEBIT_AMOUNT,0)=0 THEN {a}.CREDIT_AMOUNT WHEN COALESCE({a}.DEBIT_AMOUNT,0)<>0 AND COALESCE({a}.CREDIT_AMOUNT,0)=0 THEN {a}.DEBIT_AMOUNT END";
+    private static string ParentLine(string expr) =>
+        $"(SELECT {expr} FROM D406_GL_LINE l WHERE l.RUN_ID=t.RUN_ID AND l.SOURCE_ORDINAL=t.GL_LINE_SOURCE_ORDINAL)";
+    private static readonly IReadOnlyDictionary<string, (string Name, string Expr)[]> ComputedColumns = new Dictionary<string, (string, string)[]>
+    {
+        ["D406_GL_LINE"] = [("DC", Dc("t")), ("AMOUNT", Amount("t"))],
+        // VFP lines 76-84: tax sub-rows inherit AccountID, DC and Amount from their GL line.
+        ["D406_GL_TAX_INFORMATION"] = [("ACCOUNT_ID", ParentLine("l.ACCOUNT_ID")), ("DC", ParentLine(Dc("l"))), ("AMOUNT", ParentLine(Amount("l")))],
+    };
     private static readonly IReadOnlyDictionary<string, string[]> MonetaryFields = new Dictionary<string, string[]>
     {
-        ["D406_GL_LINE"] = ["DEBIT_AMOUNT", "CREDIT_AMOUNT", "TAX_BASE", "TAX_AMOUNT"],
+        ["D406_GL_LINE"] = ["AMOUNT", "DEBIT_AMOUNT", "CREDIT_AMOUNT", "TAX_BASE", "TAX_AMOUNT"],
         ["D406_GL_TAX_INFORMATION"] = ["TAX_BASE", "TAX_AMOUNT"],
         ["D406_INVOICE_LINE"] = ["LINE_AMOUNT", "TAX_BASE", "TAX_AMOUNT"],
         ["D406_PAYMENT_LINE"] = ["AMOUNT", "TAX_AMOUNT"]
@@ -21,8 +33,8 @@ public sealed class D406ReadService(IConfiguration configuration)
         var counts = new Dictionary<string, long>();
         foreach (var spec in D406Catalog.All)
         {
-            var sql = $"SELECT COUNT(*) FROM {spec.Table} WHERE RUN_ID=@run";
-            if (spec.Filter is not null) sql += " AND " + spec.Filter;
+            var sql = $"SELECT COUNT(*) FROM {spec.Table} t WHERE t.RUN_ID=@run";
+            if (spec.Filter is not null) sql += " AND t." + spec.Filter;
             await using var cmd = new FbCommand(sql, c);
             cmd.Parameters.AddWithValue("@run", runId);
             counts[spec.Key] = Convert.ToInt64(await cmd.ExecuteScalarAsync(ct));
@@ -72,13 +84,13 @@ WHERE r.RDB$RELATION_NAME=@table ORDER BY r.RDB$FIELD_POSITION",c))
         var tie=columns.Contains("SOURCE_ORDINAL")?"SOURCE_ORDINAL":"RUN_ID";
         var sort=string.IsNullOrEmpty(query.Sort)?tie:query.Sort;
         if(!columns.Contains(sort))throw new ArgumentException("Invalid sort column.");
-        var where="RUN_ID=@run";
-        if(spec.Filter is not null)where+=" AND "+spec.Filter;
-        if(query.Parent.HasValue)where+=$" AND {spec.ParentField}=@parent";
+        var where="t.RUN_ID=@run";
+        if(spec.Filter is not null)where+=" AND t."+spec.Filter;
+        if(query.Parent.HasValue)where+=$" AND t.{spec.ParentField}=@parent";
         if(query.Search.Length>0)
         {
             if(textColumns.Count==0)throw new ArgumentException("No searchable text columns.");
-            where+=" AND ("+string.Join(" OR ",textColumns.Select((col,i)=>$"{col} CONTAINING @q{i}"))+")";
+            where+=" AND ("+string.Join(" OR ",textColumns.Select((col,i)=>$"t.{col} CONTAINING @q{i}"))+")";
         }
         void Bind(FbCommand cmd)
         {
@@ -88,15 +100,17 @@ WHERE r.RDB$RELATION_NAME=@table ORDER BY r.RDB$FIELD_POSITION",c))
                 for(int i=0;i<textColumns.Count;i++)cmd.Parameters.AddWithValue("@q"+i,query.Search);
         }
         long total;
-        await using(var cmd=new FbCommand($"SELECT COUNT(*) FROM {spec.Table} WHERE {where}",c))
+        await using(var cmd=new FbCommand($"SELECT COUNT(*) FROM {spec.Table} t WHERE {where}",c))
         { Bind(cmd);total=Convert.ToInt64(await cmd.ExecuteScalarAsync(ct)); }
         var totals=new Dictionary<string,decimal>();
+        var computed=ComputedColumns.TryGetValue(spec.Table,out var extra)?extra:[];
+        string Expr(string name)=>computed.FirstOrDefault(x=>x.Name==name).Expr ?? "t."+name;
         if(MonetaryFields.TryGetValue(spec.Table,out var monetaryFields))
         {
-            var fields=monetaryFields.Where(columns.Contains).ToArray();
+            var fields=monetaryFields.Where(f=>columns.Contains(f)||computed.Any(x=>x.Name==f)).ToArray();
             if(fields.Length>0)
             {
-                await using var cmd=new FbCommand($"SELECT {string.Join(",",fields.Select(x=>$"SUM({x})"))} FROM {spec.Table} WHERE {where}",c);
+                await using var cmd=new FbCommand($"SELECT {string.Join(",",fields.Select(x=>$"SUM({Expr(x)})"))} FROM {spec.Table} t WHERE {where}",c);
                 Bind(cmd);
                 await using var r=await cmd.ExecuteReaderAsync(ct);
                 if(await r.ReadAsync(ct))
@@ -104,9 +118,9 @@ WHERE r.RDB$RELATION_NAME=@table ORDER BY r.RDB$FIELD_POSITION",c))
             }
         }
         var direction=query.Desc?"DESC":"ASC";
-        var order=sort==tie?$"{sort} {direction}":$"{sort} {direction},{tie} ASC";
+        var order=sort==tie?$"t.{sort} {direction}":$"t.{sort} {direction},t.{tie} ASC";
         var rows=new List<D406Row>();
-        await using(var cmd=new FbCommand($"SELECT * FROM {spec.Table} WHERE {where} ORDER BY {order} ROWS {query.Skip+1} TO {query.Skip+query.Take}",c))
+        await using(var cmd=new FbCommand($"SELECT t.*{string.Concat(computed.Select(x=>$",{x.Expr} AS {x.Name}"))} FROM {spec.Table} t WHERE {where} ORDER BY {order} ROWS {query.Skip+1} TO {query.Skip+query.Take}",c))
         {
             Bind(cmd); await using var r=await cmd.ExecuteReaderAsync(ct);
             while(await r.ReadAsync(ct))

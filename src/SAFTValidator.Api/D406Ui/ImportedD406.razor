@@ -117,20 +117,18 @@
             @DetailPager(_invoicePage,"invoice")
         </MudPaper>
     }
-    @if (Spec.Key == "transactions" && _selected?.SourceOrdinal is long transactionOrdinal)
+    @if (Spec.Key == "transactions")
     {
+        @* Desktop GLE page: three stacked grids, lines footer totals cover the whole file (gridfooter). *@
         <MudPaper Class="pa-3 my-3">
-            <MudText Typo="Typo.h6">Linii contabile · tranzactie @transactionOrdinal</MudText>
+            <MudText Typo="Typo.subtitle2">GeneralLedgerEntriesLines@(_selected?.SourceOrdinal is long t ? $" · tranzactie {t}" : "")</MudText>
             @if (_detailBusy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
             @if (_detailError is not null){<MudAlert Severity="Severity.Error">@_detailError</MudAlert>}
-            <D406DataGrid @key="transactionOrdinal" TRow="D406Row" Rows="_glPage.Rows" Columns="DetailColumns(_glPage)" Totals="_glPage.Totals" Selected="@_glSelected?.Identity" OnSelect="SelectGlLine" />
+            <D406DataGrid @key="@("gl-"+_selected?.SourceOrdinal)" TRow="D406Row" Rows="_glPage.Rows" Columns="GlColumns" Totals="_glFileTotals" FooterLabel="@GlFooterLabel" Selected="@_glSelected?.Identity" OnSelect="SelectGlLine" />
             @DetailPager(_glPage,"gl")
-            @if (_glSelected?.SourceOrdinal is long glOrdinal)
-            {
-                <MudText Typo="Typo.h6" Class="mt-4">Subdetalii taxe · linie @glOrdinal</MudText>
-                <D406DataGrid @key="glOrdinal" TRow="D406Row" Rows="_taxPage.Rows" Columns="DetailColumns(_taxPage)" Totals="_taxPage.Totals" />
-                @DetailPager(_taxPage,"tax")
-            }
+            <MudText Typo="Typo.subtitle2" Class="mt-4">GeneralLedgerEntriesLinesTax@(_glSelected?.SourceOrdinal is long g ? $" · linie {g}" : "")</MudText>
+            <D406DataGrid @key="@("tax-"+_glSelected?.SourceOrdinal)" TRow="D406Row" Rows="_taxPage.Rows" Columns="TaxColumns" Totals="EmptyTotals" />
+            @DetailPager(_taxPage,"tax")
         </MudPaper>
     }
     <div class="d406-toolbar">
@@ -221,6 +219,8 @@
             if(version!=_version)return;
             _context=context;_page=page;
             _selected=page.Rows.FirstOrDefault(r=>r.Identity==Selected);
+            // Desktop grids always have a current record; GLE opens on the first transaction.
+            if(_selected is null && Spec.Key=="transactions" && string.IsNullOrEmpty(Selected)) _selected=page.Rows.FirstOrDefault();
             if (_selected is not null) await LoadDetails(_selected);
         }
         catch(OperationCanceledException){}
@@ -277,10 +277,21 @@
     private long _detailVersion;
     private int _invoiceSkip,_glSkip,_taxSkip;
     private IReadOnlyList<DisplayColumn> DetailColumns(D406Page page)=>page.Columns.Select(c=>new DisplayColumn(c,c,c)).ToArray();
+    private static readonly IReadOnlyDictionary<string,decimal> EmptyTotals=new Dictionary<string,decimal>();
+    private IReadOnlyDictionary<string,decimal> _glFileTotals=EmptyTotals;
+    private IReadOnlyList<DisplayColumn> GlColumns=>DesktopDetailColumns(_glPage,"GridGeneralLedgerEntriesLines");
+    private IReadOnlyList<DisplayColumn> TaxColumns=>DesktopDetailColumns(_taxPage,"GridGeneralLedgerEntriesLinesTax");
+    private string GlFooterLabel=>$"Total :{_counts?.GetValueOrDefault("transactions") ?? 0} inreg.";
+    // Same column order and captions as the VFP grid; unmapped desktop columns render empty.
+    private IReadOnlyList<DisplayColumn> DesktopDetailColumns(D406Page page,string grid)=>
+        View!="raw" && DesktopColumns.All.TryGetValue(grid,out var cols)
+            ? cols.Select(c=>new DisplayColumn(c.DesktopName,c.Caption,c.RawField)).ToArray()
+            : DetailColumns(page);
     private void ClearDetailPages(){_invoicePage=new([],[],0);_glPage=new([],[],0);_taxPage=new([],[],0);_glSelected=null;_invoiceSkip=_glSkip=_taxSkip=0;_detailError=null;}
     private async Task LoadDetails(D406Row row)
     {
         ClearDetailPages();
+        if(Spec.Key=="transactions" && row.SourceOrdinal is null)return;
         if(row.SourceOrdinal is not long ordinal || !(ShowsInvoiceDetails||Spec.Key=="transactions"))return;
         var version=++_detailVersion;_detailCts?.Cancel();_detailCts?.Dispose();_detailCts=new();var ct=_detailCts.Token;
         _detailBusy=true;_detailError=null;
@@ -295,8 +306,10 @@
             else
             {
                 var page=await Reader.ReadAsync(new(RunId,"gl-lines",0,SafeTake,"","",false,ordinal),ct);
+                var file=await Reader.ReadAsync(new(RunId,"gl-lines",0,1,"","",false,null),ct);
                 if(version!=_detailVersion)return;
-                _glPage=page;
+                _glPage=page;_glFileTotals=file.Totals;
+                if(page.Rows.FirstOrDefault() is { } first){_detailBusy=false;await SelectGlLine(first);}
             }
         }
         catch(OperationCanceledException){}
