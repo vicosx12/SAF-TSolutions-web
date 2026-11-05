@@ -6,6 +6,23 @@ namespace SAFTValidator.Api.D406Ui;
 // Read-only query path. Never changes the parser, sink, metadata or source values.
 public sealed class D406ReadService(IConfiguration configuration)
 {
+    public async Task<IReadOnlyDictionary<string, long>> ModuleCountsAsync(Guid runId, CancellationToken ct)
+    {
+        if (runId == Guid.Empty) throw new ArgumentException("Invalid RunId.", nameof(runId));
+        await using var c = new FbConnection(ConnectionString);
+        await c.OpenAsync(ct);
+        var counts = new Dictionary<string, long>();
+        foreach (var spec in D406Catalog.All)
+        {
+            var sql = $"SELECT COUNT(*) FROM {spec.Table} WHERE RUN_ID=@run";
+            if (spec.Filter is not null) sql += " AND " + spec.Filter;
+            await using var cmd = new FbCommand(sql, c);
+            cmd.Parameters.AddWithValue("@run", runId);
+            counts[spec.Key] = Convert.ToInt64(await cmd.ExecuteScalarAsync(ct));
+        }
+        return counts;
+    }
+
     private string ConnectionString => Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")
         ?? configuration.GetConnectionString("Default")
         ?? throw new InvalidOperationException("Firebird connection is not configured.");

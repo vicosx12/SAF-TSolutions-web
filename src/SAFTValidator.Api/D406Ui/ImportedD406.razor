@@ -17,6 +17,38 @@
         <MudTextField T="string" Label="Deschide alt RunId" @bind-Value="_runInput" />
         <MudButton OnClick="OpenRun" Disabled="_busy">Deschide</MudButton>
     </MudPaper>
+    <MudPaper Class="pa-3 my-3">
+        <MudText Typo="Typo.h6">Sumar date importate</MudText>
+        <MudText Typo="Typo.body2">Numărări din înregistrările persistate pentru acest RunId; erorile de import și corelările fiscale nu sunt disponibile în această vizualizare.</MudText>
+        @if (_countsBusy)
+        {
+            <MudProgressLinear Indeterminate="true" />
+        }
+        else if (_counts is not null)
+        {
+            <div class="d406-nav">
+                @foreach (var group in D406Catalog.All.GroupBy(x => x.Group))
+                {
+                    <div class="d406-group"><strong>@group.Key</strong>
+                    @foreach (var item in group)
+                    {
+                        <MudButton Variant="Variant.Text" Color="Color.Primary"
+                                   Href="@($"/d406/{RunId}?tab={item.Key}")">
+                            @item.Label: @_counts.GetValueOrDefault(item.Key) rânduri
+                        </MudButton>
+                    }
+                    </div>
+                }
+            </div>
+        }
+        else if (!string.IsNullOrEmpty(_countsError))
+        {
+            <MudText Color="Color.Error">Sumarul nu a putut fi încărcat.</MudText>
+        }
+        <MudAlert Severity="Severity.Info" Dense="true" Class="mt-2">
+            Numărul de linii este disponibil în modulele cu grid-uri de detalii. Verificarea corelărilor și erorile aferente nu sunt implementate.
+        </MudAlert>
+    </MudPaper>
     <nav class="d406-nav" aria-label="Date D406">
         @foreach (var group in D406Catalog.All.GroupBy(x=>x.Group))
         {
@@ -130,6 +162,9 @@
     [SupplyParameterFromQuery(Name="hidden")] public string? Hidden {get;set;}
     private D406Page _page=new([],[],0);
     private RunContext? _context;
+    private IReadOnlyDictionary<string,long>? _counts;
+    private bool _countsBusy;
+    private string? _countsError;
     private D406Row? _selected;
     private string _runInput="",_searchInput="";
     private string? _error;
@@ -153,11 +188,15 @@
         _detailVersion++;_detailCts?.Cancel();_detailCts?.Dispose();_detailCts=null;_detailBusy=false;ClearDetailPages();
         _cts?.Cancel();_cts?.Dispose();_cts=new();var token=_cts.Token;
         _busy=true;_error=null;_selected=null;_page=new([],[],0);
+        _countsBusy=true;_countsError=null;_counts=null;
         _runInput=RunId.ToString();_searchInput=SearchText??"";
         _hidden=(Hidden??"").Split(',',StringSplitOptions.RemoveEmptyEntries).ToHashSet();
         try
         {
             var context=await Reader.ContextAsync(RunId,token);
+            try { var counts=await Reader.ModuleCountsAsync(RunId,token); if(version==_version) _counts=counts; }
+            catch(OperationCanceledException){throw;}
+            catch(Exception ex){ if(version==_version){_countsError="Sumarul indisponibil.";Logger.LogError(ex,"D406 summary read failed for {RunId}",RunId);} }
             var page=await Reader.ReadAsync(new(RunId,Spec.Key,SafeSkip,SafeTake,SearchText??"",Sort??"",Desc,Parent),token);
             if(version!=_version)return;
             _context=context;_page=page;
@@ -167,9 +206,9 @@
         catch(OperationCanceledException){}
         catch(Exception ex)
         {
-            if(version==_version){_context=null;_error="Citirea a esuat. Verifica RunId, filtrele si logul API.";Logger.LogError(ex,"D406 UI read failed for {RunId}",RunId);}
+            if(version==_version){_context=null;_countsError="Sumarul indisponibil.";_error="Citirea a esuat. Verifica RunId, filtrele si logul API.";Logger.LogError(ex,"D406 UI read failed for {RunId}",RunId);}
         }
-        finally{if(version==_version)_busy=false;}
+        finally{if(version==_version){_busy=false;_countsBusy=false;}}
     }
     private void Go(string? tab=null,int? skip=null,int? take=null,string? search=null,string? sort=null,bool? desc=null,
                     long? parent=null,bool clearParent=false,string? selected=null,bool clearSelected=false,string? hidden=null,bool reset=false)
