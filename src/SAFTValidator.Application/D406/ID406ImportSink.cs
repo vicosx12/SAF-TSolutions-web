@@ -15,6 +15,7 @@ public interface ID406ImportSink
  ValueTask WriteInvoiceLineAsync(Guid runId,D406InvoiceLine row,CancellationToken ct);
  ValueTask WritePaymentAsync(Guid runId,D406Payment row,CancellationToken ct);
  ValueTask WritePaymentLineAsync(Guid runId,D406PaymentLine row,CancellationToken ct);
+ ValueTask WriteMasterRecordAsync(Guid runId,D406MasterRecord row,CancellationToken ct)=>ValueTask.CompletedTask;
  ValueTask CompleteAsync(Guid runId,D406ImportCounts counts,CancellationToken ct);
  ValueTask FailAsync(Guid runId,string error,CancellationToken ct);
 }

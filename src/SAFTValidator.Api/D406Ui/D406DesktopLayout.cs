@@ -72,6 +72,13 @@ public static class D406DesktopLayout
         return (Top[0], null);
     }
 
+    /// <summary>Desktop pages without a raw catalog grid that already have a dedicated web panel.</summary>
+    public static readonly HashSet<string> ImplementedSections =
+    [
+        "MasterFiles/AnalysisTypeTable", "MasterFiles/MovementTypeTable", "MasterFiles/PhysicalStock", "MasterFiles/Owners", "MasterFiles/Assets",
+        "Correlations/D394", "Correlations/D390", "Correlations/D300",
+    ];
+
     public static bool IsKnownSection(string section) =>
         Top.Any(t => t.Key is null && t.Children.Count == 0 && t.Caption == section) ||
         Top.Any(t => t.Children.Any(s => s.Key is null && s.Path(t) == section));

@@ -1,0 +1,111 @@
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<MasterTablePanel> Logger
+
+@* Simple MasterFiles pages (saft2_declaratie.scx Masters.UM/CentreCost/TipMisc/Produse/Stocuri/Owners/Assets). *@
+@if (Layout.Checkbox is not null || Layout.Note is not null)
+{
+    <div class="master-head">
+        @if (Layout.Checkbox is not null)
+        {
+            <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> @Layout.Checkbox</label>
+        }
+        @if (Layout.Note is not null) { <span class="master-note">@Layout.Note</span> }
+    </div>
+}
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_rows is not null)
+{
+    <div class="d300-grid gla-grid">
+        <table>
+            <thead><tr>@foreach (var c in Layout.Columns){<th>@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var (r, i) in Visible)
+            {
+                <tr class="@(Explicatie(r).Length>0?"diff":"")">
+                    @foreach (var c in Layout.Columns){<td class="@(c.Numeric?"num":"")">@(c.Field == NrCrt ? $"{i}." : r.GetValueOrDefault(c.Field, ""))</td>}
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (_rows.Count == 0 && Layout.MasterKind is not null)
+    {
+        <MudText Typo="Typo.caption">Nicio inregistrare. Sectiunea se preia din XML doar la importurile facute dupa aceasta versiune; reimporta fisierul daca D406 contine aceste date.</MudText>
+    }
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public string Page { get; set; } = "";
+    [Parameter] public bool OnlyProblems { get; set; }
+    private IReadOnlyList<IReadOnlyDictionary<string, string>>? _rows;
+    private string? _error;
+    private bool _busy;
+
+    private const string NrCrt = "#NrCrt";
+    private sealed record Col(string Caption, string Field, bool Numeric = false);
+    private sealed record PageLayout(string? MasterKind, string? Checkbox, string? Note, Col[] Columns);
+    private static Col C(string caption, string field, bool numeric = false) => new(caption, field, numeric);
+
+    // Captions/order from the desktop grids; Products and PhysicalStock follow the "Produse"/"Stocuri" screens,
+    // Owners and Assets follow the desktop Owners/Assets tables (no grid exists on saft2_declaratie).
+    private static readonly Dictionary<string, PageLayout> Layouts = new()
+    {
+        ["uom"] = new(null, null, null, [C("* UnitOfMeasure", "UnitOfMeasure"), C("* Description", "Description"), C("U.M.", "UM"), C("Explicatie", "Explicatie"), C("NID", NrCrt, true)]),
+        ["MasterFiles/AnalysisTypeTable"] = new("AnalysisTypeTableEntry", null, null,
+            [C("* AnalysisID", "AnalysisID"), C("* AnalysisIDDescription", "AnalysisIDDescription"), C("* AnalysisType", "AnalysisType"), C("* AnalysisTypeDescription", "AnalysisTypeDescription"), C("NID", NrCrt, true), C("Centru cost", "CentruCost")]),
+        ["MasterFiles/MovementTypeTable"] = new("MovementTypeTableEntry", "Numai articole cu date incomplete", "*se completeaza la Cerere",
+            [C("* MovementType", "MovementType"), C("* Description", "Description"), C("NID", NrCrt, true)]),
+        ["products"] = new(null, null, null,
+            [C("* ProductCode", "ProductCode"), C("* Description", "Description"), C("* ProductCommodityCode", "ProductCommodityCode"), C("* UOMBase", "UOMBase"),
+             C("UomStandard", "UOMStandard"), C("UomToUomBaseConversionFactor", "UOMToUOMBaseConversionFactor", true), C("Nr. crt.", NrCrt, true)]),
+        ["MasterFiles/PhysicalStock"] = new("PhysicalStockEntry", "Numai articole cu date incomplete", "*se completeaza la Cerere",
+            [C("* Warehouse ID", "WarehouseID"), C("* ProductCode", "ProductCode"), C("* ProductType", "ProductType"), C("* OwnerID", "OwnerID"),
+             C("UomPhysicalStock", "UOMPhysicalStock"), C("UomToUomBaseConversionFactor", "UOMToUOMBaseConversionFactor", true), C("StockAccountCommodityCode", "StockAccountCommodityCode"),
+             C("UnitPrice", "UnitPrice", true), C("OpeningStockQuantity", "OpeningStockQuantity", true), C("OpeningStockValue", "OpeningStockValue", true),
+             C("ClosingStockQuantity", "ClosingStockQuantity", true), C("ClosingStockValue", "ClosingStockValue", true),
+             C("StockCharacteristic", "StockCharacteristic"), C("StockCharacteristicValue", "StockCharacteristicValue"), C("Nr. crt.", NrCrt, true)]),
+        ["MasterFiles/Owners"] = new("Owner", "Numai articole cu date incomplete", "*se completeaza la Cerere",
+            [C("* RegistrationNumber", "RegistrationNumber"), C("* Name", "Name"), C("StreetName", "StreetName"), C("Number", "Number"), C("AdditionalAddressDetail", "AdditionalAddressDetail"),
+             C("* City", "City"), C("PostalCode", "PostalCode"), C("Region", "Region"), C("* Country", "Country"), C("AddressType", "AddressType"),
+             C("FirstName", "FirstName"), C("LastName", "LastName"), C("Telephone", "Telephone"), C("Email", "Email"), C("Website", "Website"),
+             C("TaxRegistrationNumber", "TaxRegistrationNumber"), C("IBANNumber", "IBANNumber"), C("BankAccountNumber", "BankAccountNumber"), C("BankAccountName", "BankAccountName"),
+             C("* OwnerID", "OwnerID"), C("AccountID", "AccountID"), C("Nr. crt.", NrCrt, true)]),
+        ["MasterFiles/Assets"] = new("Asset", "Numai articole cu date incomplete", "*se completeaza Anual",
+            [C("* AssetID", "AssetID"), C("* AccountID", "AccountID"), C("* Description", "Description"), C("SupplierName", "SupplierName"), C("SupplierID", "SupplierID"),
+             C("StreetName", "StreetName"), C("Number", "Number"), C("AdditionalAddressDetail", "AdditionalAddressDetail"), C("Building", "Building"), C("City", "City"),
+             C("PostalCode", "PostalCode"), C("Region", "Region"), C("Country", "Country"), C("AddressType", "AddressType"),
+             C("PurchaseOrderDate", "PurchaseOrderDate"), C("* DateOfAcquisition", "DateOfAcquisition"), C("* StartUpDate", "StartUpDate"),
+             C("* AssetValuationType", "AssetValuationType"), C("ValuationClass", "ValuationClass"),
+             C("AcquisitionAndProductionCostsBegin", "AcquisitionAndProductionCostsBegin", true), C("AcquisitionAndProductionCostsEnd", "AcquisitionAndProductionCostsEnd", true),
+             C("InvestmentSupport", "InvestmentSupport", true), C("AssetLifeYear", "AssetLifeYear", true), C("AssetLifeMonth", "AssetLifeMonth", true),
+             C("AssetAddition", "AssetAddition", true), C("Transfers", "Transfers", true), C("AssetDisposal", "AssetDisposal", true), C("BookValueBegin", "BookValueBegin", true),
+             C("DepreciationMethod", "DepreciationMethod"), C("DepreciationPercentage", "DepreciationPercentage", true), C("DepreciationForPeriod", "DepreciationForPeriod", true),
+             C("AppreciationForPeriod", "AppreciationForPeriod", true), C("ExtraordinaryDepreciationMethod", "ExtraordinaryDepreciationMethod"),
+             C("ExtraordinaryDepreciationAmountForPeriod", "ExtraordinaryDepreciationAmountForPeriod", true), C("AccumulatedDepreciation", "AccumulatedDepreciation", true),
+             C("BookValueEnd", "BookValueEnd", true), C("Nr. crt.", NrCrt, true)]),
+    };
+    private PageLayout Layout => Layouts.TryGetValue(Page, out var l) ? l : Layouts["uom"];
+
+    // The desktop never fills Explicatie for these tables, so "Numai ... incomplete" shows no rows there either.
+    private static string Explicatie(IReadOnlyDictionary<string, string> r) => r.GetValueOrDefault("Explicatie", "");
+    private IEnumerable<(IReadOnlyDictionary<string, string> Row, int Nr)> Visible =>
+        (_rows ?? []).Select((r, i) => (r, i + 1)).Where(x => !OnlyProblems || Explicatie(x.r).Length > 0);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _busy = true; _error = null;
+        try
+        {
+            _rows = Page switch
+            {
+                "uom" => await Declarations.UomAsync(RunId, CancellationToken.None),
+                "products" => await Declarations.ProductsAsync(RunId, CancellationToken.None),
+                _ => await Declarations.MasterRecordsAsync(RunId, Layout.MasterKind!, CancellationToken.None),
+            };
+        }
+        catch (Exception ex) { _error = "Datele nu au putut fi citite. Verifica logul API."; Logger.LogError(ex, "Master page {Page} failed for {RunId}", Page, RunId); }
+        finally { _busy = false; }
+    }
+}

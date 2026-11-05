@@ -128,6 +128,26 @@ public class D406StreamingParserTests
         Assert.Equal(42.50m, sink.PaymentLine!.Amount);
     }
 
+    [Fact]
+    public async Task Master_files_without_dedicated_tables_are_kept_field_by_field()
+    {
+        var sink = new RecordingSink();
+        var xml = $"<AuditFile xmlns=\"{Ns}\"><Header/><MasterFiles>" +
+            "<TaxTable><TaxTableEntry><TaxType>300</TaxType><Description>TVA</Description><TaxCodeDetails><TaxCode>310309</TaxCode><BaseRate>1</BaseRate></TaxCodeDetails><TaxCodeDetails><TaxCode>301101</TaxCode></TaxCodeDetails></TaxTableEntry></TaxTable>" +
+            "<AnalysisTypeTable><AnalysisTypeTableEntry><AnalysisType>CC</AnalysisType><AnalysisID>C1</AnalysisID></AnalysisTypeTableEntry></AnalysisTypeTable>" +
+            "<Owners><Owner><OwnerID>7</OwnerID><Name>Prop</Name></Owner></Owners>" +
+            "<Assets><Asset><AssetID>A1</AssetID><Supplier><SupplierName>Furn</SupplierName></Supplier><Valuations><Valuation><AssetValuationType>F</AssetValuationType></Valuation><Valuation><AssetValuationType>T</AssetValuationType></Valuation></Valuations></Asset></Assets>" +
+            "</MasterFiles></AuditFile>";
+        await new D406StreamingParser(sink).ParseAsync(Guid.NewGuid(), StreamOf(xml), TestContext.Current.CancellationToken);
+
+        Assert.Equal(new[] { "TaxCodeDetails", "TaxCodeDetails", "AnalysisTypeTableEntry", "Owner", "Asset" }, sink.Master.Select(m => m.Kind));
+        Assert.Equal(new[] { 1L, 2, 3, 4, 5 }, sink.Master.Select(m => m.SourceOrdinal));
+        var details = sink.Master[0].Fields.ToDictionary(f => f.Key, f => f.Value);
+        Assert.Equal(("300", "310309", "1"), (details["TaxType"], details["TaxCode"], details["BaseRate"]));
+        var asset = sink.Master[4].Fields.ToDictionary(f => f.Key, f => f.Value);
+        Assert.Equal(("A1", "Furn", "F"), (asset["AssetID"], asset["SupplierName"], asset["AssetValuationType"]));
+    }
+
     private static Stream StreamOf(string xml) => new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xml));
 
     private sealed class RecordingSink : ID406ImportSink
@@ -137,6 +157,8 @@ public class D406StreamingParserTests
         public D406PaymentLine? PaymentLine { get; private set; }
         public D406TransactionLine? TransactionLine { get; private set; }
         public List<D406TransactionTaxInformation> TaxInformation { get; } = [];
+        public List<D406MasterRecord> Master { get; } = [];
+        public ValueTask WriteMasterRecordAsync(Guid id, D406MasterRecord row, CancellationToken ct) { Master.Add(row); return ValueTask.CompletedTask; }
         public bool Completed { get; private set; }
         public bool Failed { get; private set; }
         public ValueTask BeginAsync(Guid id, D406Header row, CancellationToken ct) => ValueTask.CompletedTask;

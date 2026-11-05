@@ -79,6 +79,14 @@
     {
         <GlaPanel RunId="RunId" OnlyProblems="@(Problems)" />
     }
+    else if (Section is null && Spec.Key == "tax")
+    {
+        <TaxTablePanel RunId="RunId" OnlyProblems="@(Problems)" />
+    }
+    else if ((Section is null && Spec.Key is "uom" or "products") || Section is "MasterFiles/AnalysisTypeTable" or "MasterFiles/MovementTypeTable" or "MasterFiles/PhysicalStock" or "MasterFiles/Owners" or "MasterFiles/Assets")
+    {
+        <MasterTablePanel @key="@(Section ?? Spec.Key)" RunId="RunId" Page="@(Section ?? Spec.Key)" OnlyProblems="@(Problems)" />
+    }
     else if (Section is null && Spec.Key is "customers" or "suppliers")
     {
         <PartnerPanel @key="Spec.Key" RunId="RunId" Customers="@(Spec.Key=="customers")" OnlyProblems="@(Problems)" />
@@ -231,7 +239,7 @@
             try { var counts=await Reader.ModuleCountsAsync(RunId,token); if(version==_version) _counts=counts; }
             catch(OperationCanceledException){throw;}
             catch(Exception ex){ if(version==_version){_countsError="Sumarul indisponibil.";Logger.LogError(ex,"D406 summary read failed for {RunId}",RunId);} }
-            if(Section is not null || Spec.Key is "accounts" or "customers" or "suppliers"){if(version==_version)_context=context;return;}
+            if(Section is not null || Spec.Key is "accounts" or "customers" or "suppliers" or "tax" or "uom" or "products"){if(version==_version)_context=context;return;}
             var page=await Reader.ReadAsync(new(RunId,Spec.Key,SafeSkip,SafeTake,SearchText??"",Sort??"",Desc,Parent),token);
             if(version!=_version)return;
             _context=context;_page=page;
@@ -260,7 +268,7 @@
         };
         Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(values));
     }
-    private string SubTabClass(DesktopPage sub)=>(ActivePage.Sub==sub?"active":"")+(sub.Key is null?" pending":"");
+    private string SubTabClass(DesktopPage sub)=>(ActivePage.Sub==sub?"active":"")+(sub.Key is null&&!D406DesktopLayout.ImplementedSections.Contains(sub.Path(ActivePage.Top))?" pending":"");
     private void SwitchTab(string tab)=>Go(tab:tab,reset:true,hidden:"");
     private void OpenPage(DesktopPage top,DesktopPage? sub)
     {

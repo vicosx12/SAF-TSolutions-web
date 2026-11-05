@@ -71,6 +71,97 @@ WHERE l.RUN_ID=@run ORDER BY i.SOURCE_ORDINAL,l.SOURCE_ORDINAL", c))
         return new(f394, f390, result);
     }
 
+    /// <summary>D406_MASTER_RECORD rows of one kind, in XML order. Runs imported before this table existed return no rows.</summary>
+    public async Task<IReadOnlyList<IReadOnlyDictionary<string, string>>> MasterRecordsAsync(Guid runId, string kind, CancellationToken ct)
+    {
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        return await MasterRecordsAsync(c, runId, kind, ct);
+    }
+
+    private static async Task<List<IReadOnlyDictionary<string, string>>> MasterRecordsAsync(FbConnection c, Guid runId, string kind, CancellationToken ct)
+    {
+        await SAFTValidator.Infrastructure.D406.D406SchemaInstaller.EnsureMasterRecordTableAsync(c, ct);
+        var rows = new List<IReadOnlyDictionary<string, string>>();
+        await using var cmd = new FbCommand("SELECT FIELDS FROM D406_MASTER_RECORD WHERE RUN_ID=@run AND KIND=@kind ORDER BY SOURCE_ORDINAL", c);
+        cmd.Parameters.AddWithValue("@run", runId.ToString());
+        cmd.Parameters.AddWithValue("@kind", kind);
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct))
+        {
+            var pairs = System.Text.Json.JsonSerializer.Deserialize<string[][]>(r.GetString(0)) ?? [];
+            var row = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var p in pairs) if (p.Length == 2) row.TryAdd(p[0], p[1]);
+            rows.Add(row);
+        }
+        return rows;
+    }
+
+    public async Task<IReadOnlyList<IReadOnlyDictionary<string, string>>> UomAsync(Guid runId, CancellationToken ct)
+    {
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        var rows = new List<IReadOnlyDictionary<string, string>>();
+        await using var cmd = new FbCommand("SELECT UOM_CODE, DESCRIPTION FROM D406_UOM WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c);
+        cmd.Parameters.AddWithValue("@run", runId.ToString());
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct))
+            rows.Add(new Dictionary<string, string> { ["UnitOfMeasure"] = r.IsDBNull(0) ? "" : r.GetString(0).Trim(), ["Description"] = r.IsDBNull(1) ? "" : r.GetString(1).Trim() });
+        return rows;
+    }
+
+    public async Task<IReadOnlyList<IReadOnlyDictionary<string, string>>> ProductsAsync(Guid runId, CancellationToken ct)
+    {
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        var rows = new List<IReadOnlyDictionary<string, string>>();
+        await using var cmd = new FbCommand("SELECT PRODUCT_CODE, DESCRIPTION, COMMODITY_CODE, UOM_BASE, UOM_STANDARD, CONVERSION_FACTOR FROM D406_PRODUCT WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c);
+        cmd.Parameters.AddWithValue("@run", runId.ToString());
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct))
+        {
+            string S(int i) => r.IsDBNull(i) ? "" : Convert.ToString(r.GetValue(i), System.Globalization.CultureInfo.InvariantCulture)!.Trim();
+            rows.Add(new Dictionary<string, string>
+            {
+                ["ProductCode"] = S(0), ["Description"] = S(1), ["ProductCommodityCode"] = S(2), ["UOMBase"] = S(3), ["UOMStandard"] = S(4),
+                ["UOMToUOMBaseConversionFactor"] = r.IsDBNull(5) ? "" : Convert.ToDecimal(r.GetValue(5)).ToString("0.######", System.Globalization.CultureInfo.InvariantCulture),
+            });
+        }
+        return rows;
+    }
+
+    public async Task<TaxTableResult> TaxTableAsync(Guid runId, CancellationToken ct)
+    {
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        var run = runId.ToString();
+        static decimal Num(string? v) => decimal.TryParse(v, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : 0m;
+        var codes = new List<TaxCodeInput>();
+        var details = await MasterRecordsAsync(c, runId, "TaxCodeDetails", ct);
+        if (details.Count > 0)
+        {
+            long nid = 0;
+            foreach (var d in details)
+                codes.Add(new(++nid, d.GetValueOrDefault("TaxType", ""), d.GetValueOrDefault("TaxCode", ""), d.GetValueOrDefault("Description", ""), Num(d.GetValueOrDefault("TaxPercentage")), Num(d.GetValueOrDefault("BaseRate"))));
+        }
+        else
+        {
+            // Runs imported before D406_MASTER_RECORD: no BaseRate available.
+            await using var cmd = new FbCommand("SELECT TAX_TYPE, TAX_CODE, DESCRIPTION, PERCENTAGE FROM D406_TAX_CODE WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c);
+            cmd.Parameters.AddWithValue("@run", run);
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            long nid = 0;
+            while (await r.ReadAsync(ct))
+                codes.Add(new(++nid, r.IsDBNull(0) ? "" : r.GetString(0), r.IsDBNull(1) ? "" : r.GetString(1), r.IsDBNull(2) ? "" : r.GetString(2), r.IsDBNull(3) ? 0m : Convert.ToDecimal(r.GetValue(3)), 0m));
+        }
+        var lines = new List<GlTaxLine>();
+        await using (var cmd = new FbCommand(@"SELECT t.TAX_TYPE, t.TAX_CODE, CASE WHEN COALESCE(l.CREDIT_AMOUNT,0)<>0 THEN 'C' WHEN COALESCE(l.DEBIT_AMOUNT,0)<>0 THEN 'D' ELSE '' END, t.TAX_BASE, t.TAX_AMOUNT
+FROM D406_GL_TAX_INFORMATION t JOIN D406_GL_LINE l ON l.RUN_ID=t.RUN_ID AND l.SOURCE_ORDINAL=t.GL_LINE_SOURCE_ORDINAL WHERE t.RUN_ID=@run", c))
+        {
+            cmd.Parameters.AddWithValue("@run", run);
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+                lines.Add(new(r.IsDBNull(0) ? "" : r.GetString(0), r.IsDBNull(1) ? "" : r.GetString(1), r.GetString(2), r.IsDBNull(3) ? 0m : Convert.ToDecimal(r.GetValue(3)), r.IsDBNull(4) ? 0m : Convert.ToDecimal(r.GetValue(4))));
+        }
+        return TaxTableCalculation.Compute(codes, lines, DateOnly.FromDateTime(DateTime.Today), VatReference.Desktop);
+    }
+
     public async Task<IReadOnlyList<GlaRow>> GeneralLedgerAccountsAsync(Guid runId, CancellationToken ct) => (await MasterFilesAsync(runId, ct)).Accounts;
 
     /// <summary>GeneralLedgerAccounts, Customers and Suppliers computed together, as the desktop import does.</summary>

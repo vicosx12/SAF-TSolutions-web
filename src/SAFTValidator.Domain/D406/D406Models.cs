@@ -13,13 +13,5 @@ public sealed record D406InvoiceLine(long SourceOrdinal,long InvoiceSourceOrdina
 public sealed record D406Payment(long SourceOrdinal,string PaymentRefNo,DateOnly TransactionDate,string PaymentMethod,string Description);
 public sealed record D406PaymentLine(long SourceOrdinal,long PaymentSourceOrdinal,string PaymentRefNo,int LineNumber,string AccountId,string CustomerId,string SupplierId,string DebitCreditIndicator,decimal Amount,string TaxType,string TaxCode,decimal TaxAmount);
 public sealed record D406ImportCounts(int Accounts,int Customers,int Suppliers,int TaxCodes,int Uoms,int Products,int Transactions,int TransactionLines,int SalesInvoices,int PurchaseInvoices,int InvoiceLines,int Payments,int PaymentLines);
-
-
-
-
-
-
-
-
-
-
+/// <summary>MasterFiles element stored as its leaf fields (first occurrence of each local name), e.g. Asset, Owner, PhysicalStockEntry.</summary>
+public sealed record D406MasterRecord(long SourceOrdinal,string Kind,IReadOnlyList<KeyValuePair<string,string>> Fields);

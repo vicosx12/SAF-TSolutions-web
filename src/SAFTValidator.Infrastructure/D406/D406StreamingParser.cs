@@ -6,7 +6,7 @@ public sealed class D406StreamingParser(ID406ImportSink sink, Action<string,D406
  public async Task<D406ImportCounts> ParseAsync(Guid runId,Stream input,CancellationToken ct)
  {
   var settings=new XmlReaderSettings{Async=true,DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,IgnoreComments=true,IgnoreWhitespace=true,MaxCharactersInDocument=2_000_000_000};
-  using var r=XmlReader.Create(input,settings);var c=new MutableCounts();long accountOrdinal=0,partyOrdinal=0,taxOrdinal=0,uomOrdinal=0,productOrdinal=0,transactionOrdinal=0,glLineOrdinal=0,invoiceOrdinal=0,invoiceLineOrdinal=0,paymentOrdinal=0,paymentLineOrdinal=0,glTaxInformationOrdinal=0;string? section=null,invoiceSide=null;
+  using var r=XmlReader.Create(input,settings);var c=new MutableCounts();long masterOrdinal=0,accountOrdinal=0,partyOrdinal=0,taxOrdinal=0,uomOrdinal=0,productOrdinal=0,transactionOrdinal=0,glLineOrdinal=0,invoiceOrdinal=0,invoiceLineOrdinal=0,paymentOrdinal=0,paymentLineOrdinal=0,glTaxInformationOrdinal=0;string? section=null,invoiceSide=null;
   void Report(string stage)=>onProgress?.Invoke(stage,c.Freeze());
   try{
    while(await r.ReadAsync()){
@@ -18,9 +18,10 @@ public sealed class D406StreamingParser(ID406ImportSink sink, Action<string,D406
     if(n=="GeneralLedgerEntries"){section=n;continue;}
     if(n=="Account"&&section is null){var x=await ReadElementAsync(r,ct);await sink.WriteAccountAsync(runId,Account(++accountOrdinal,x),ct);c.Accounts++;Report("Account");continue;}
     if(n is "Customer" or "Supplier"){var x=await ReadElementAsync(r,ct);await sink.WritePartyAsync(runId,Party(++partyOrdinal,x,n),ct);if(n=="Customer")c.Customers++;else c.Suppliers++;Report(n);continue;}
-    if(n=="TaxTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteTaxCodeAsync(runId,Tax(++taxOrdinal,x),ct);c.TaxCodes++;Report("TaxTableEntry");continue;}
+    if(n=="TaxTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteTaxCodeAsync(runId,Tax(++taxOrdinal,x),ct);foreach(var d in E(x,"TaxCodeDetails"))await sink.WriteMasterRecordAsync(runId,Master(++masterOrdinal,"TaxCodeDetails",d,("TaxType",T(x,"TaxType"))),ct);c.TaxCodes++;Report("TaxTableEntry");continue;}
     if(n=="UOMTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteUomAsync(runId,new(++uomOrdinal,T(x,"UnitOfMeasure"),T(x,"Description")),ct);c.Uoms++;Report("UOMTableEntry");continue;}
     if(n=="Product"){var x=await ReadElementAsync(r,ct);await sink.WriteProductAsync(runId,Product(++productOrdinal,x),ct);c.Products++;Report("Product");continue;}
+    if(section is null&&n is "AnalysisTypeTableEntry" or "MovementTypeTableEntry" or "PhysicalStockEntry" or "Owner" or "Asset"){var x=await ReadElementAsync(r,ct);await sink.WriteMasterRecordAsync(runId,Master(++masterOrdinal,n,x),ct);Report(n);continue;}
     if(n=="Transaction"&&section=="GeneralLedgerEntries"){var x=await ReadElementAsync(r,ct);var tx=Transaction(++transactionOrdinal,x);await sink.WriteTransactionAsync(runId,tx,ct);c.Transactions++;foreach(var le in E(x,"TransactionLine")){var line=TransactionLine(++glLineOrdinal,tx.SourceOrdinal,tx.TransactionId,le);await sink.WriteTransactionLineAsync(runId,line,ct);var childTaxOrdinal=0;foreach(var taxEntry in E(le,"TaxInformation")){await sink.WriteTransactionTaxInformationAsync(runId,TransactionTaxInformation(++glTaxInformationOrdinal,line.SourceOrdinal,++childTaxOrdinal,taxEntry),ct);}c.TransactionLines++;}Report("Transaction");continue;}
     if(n=="Invoice"&&invoiceSide is not null){var x=await ReadElementAsync(r,ct);var inv=Invoice(++invoiceOrdinal,x,invoiceSide);await sink.WriteInvoiceAsync(runId,inv,ct);if(invoiceSide=="Sales")c.SalesInvoices++;else c.PurchaseInvoices++;foreach(var le in E(x,"InvoiceLine")){await sink.WriteInvoiceLineAsync(runId,InvoiceLine(++invoiceLineOrdinal,inv.SourceOrdinal,inv.Side,inv.InvoiceNo,le),ct);c.InvoiceLines++;}Report("Invoice");continue;}
     if(n=="Payment"&&section=="Payments"){var x=await ReadElementAsync(r,ct);var p=Payment(++paymentOrdinal,x);await sink.WritePaymentAsync(runId,p,ct);c.Payments++;var i=0;foreach(var le in E(x,"PaymentLine")){await sink.WritePaymentLineAsync(runId,PaymentLine(++paymentLineOrdinal,p.SourceOrdinal,p.PaymentRefNo,++i,le),ct);c.PaymentLines++;}Report("Payment");continue;}
@@ -50,6 +51,8 @@ catch (Exception ex)
 }
  }
  static async Task<XElement> ReadElementAsync(XmlReader r,CancellationToken ct){using var sub=r.ReadSubtree();await sub.ReadAsync();return await XElement.LoadAsync(sub,LoadOptions.None,ct);}
+ // Desktop cursors keep one column per leaf name, so the first occurrence wins (e.g. Asset.Valuations).
+ static D406MasterRecord Master(long ordinal,string kind,XElement x,params (string Key,string Value)[] extra){var fields=new List<KeyValuePair<string,string>>();var seen=new HashSet<string>(StringComparer.Ordinal);foreach(var (k,v) in extra)if(seen.Add(k))fields.Add(new(k,v));foreach(var e in x.Descendants().Where(e=>!e.HasElements)){var k=e.Name.LocalName;if(seen.Add(k))fields.Add(new(k,e.Value.Trim()));}return new(ordinal,kind,fields);}
  static string T(XElement x,string n)=>x.Descendants().FirstOrDefault(e=>e.Name.LocalName==n)?.Value.Trim()??"";
  static IEnumerable<XElement> E(XElement x,string n)=>x.Elements().Where(e=>e.Name.LocalName==n);
  static decimal D(XElement x,string n){var text=T(x,n);if(text.Length==0)return 0m;if(decimal.TryParse(text,NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out var v))return v;throw new FormatException($"Invalid decimal value '{text}' in {n}.");}

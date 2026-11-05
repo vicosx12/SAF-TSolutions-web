@@ -1,0 +1,69 @@
+@using SAFTValidator.Application.Declarations
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<TaxTablePanel> Logger
+
+@* Desktop MasterFiles / TaxTable: GridTaxTableTotals, or GridTaxTable when "Detaliat" is checked. *@
+<div class="gla-head">
+    <div class="tax-options" role="radiogroup" aria-label="TaxType">
+        <label><input type="radio" name="tax-type" checked="@(_type==1)" @onchange="()=>_type=1" /> toate</label>
+        <label><input type="radio" name="tax-type" checked="@(_type==2)" @onchange="()=>_type=2" /> 300</label>
+        <label><input type="radio" name="tax-type" checked="@(_type==3)" @onchange="()=>_type=3" /> celelalte</label>
+    </div>
+    <label><input type="checkbox" checked="@_detaliat" @onchange="e=>_detaliat=e.Value is true" /> Detaliat</label>
+    <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai informatii cu date incomplete</label>
+    @if (ProblemCount > 0) { <button type="button" class="gla-errors" @onclick="()=>OnlyProblems=true">@ProblemCount</button> }
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null)
+{
+    <div class="d300-grid gla-grid">
+        <table>
+            <thead><tr>@foreach (var c in Columns){<th class="@(c.Numeric?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in Visible)
+            {
+                <tr class="@(r.Explicatie.Length>0?"diff":"")">@foreach (var c in Columns){<td class="@(c.Numeric?"num":"")">@c.Value(r)</td>}</tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private TaxTableResult? _result;
+    private string? _error;
+    private bool _busy, _detaliat;
+    private int _type = 1;
+
+    private static readonly System.Globalization.CultureInfo Us = System.Globalization.CultureInfo.InvariantCulture;
+    private static string Z(decimal v) => v == 0 ? "" : v.ToString("#,##0.00", Us);
+    private sealed record Col(string Caption, Func<TaxTableRow, string> Value, bool Numeric = false);
+    private static Col[] Common =>
+    [
+        new("tTVA", r => r.TTva), new("TVA Inc.", r => r.Tvai ? "Da" : ""), new("TVA Neex.", r => r.Tvan ? "Da" : ""),
+        new("RCD", r => Z(r.Rcd), true), new("RCC", r => Z(r.Rcc), true), new("SoldFinalDB", r => Z(r.Sfd), true), new("SoldFinalCR", r => Z(r.Sfc), true),
+        new("RCDT", r => Z(r.Rcdt), true), new("RCCT", r => Z(r.Rcct), true),
+        new("* % TaxPercentage", r => r.TaxPercentage.ToString("0.000", Us), true), new("* BaseRate", r => r.BaseRate.ToString("0.0000", Us), true),
+        new("* Description", r => r.Description),
+    ];
+    private static readonly Col[] TotalsColumns = [new("* TaxType", r => r.TaxType), .. Common, new("Explicatie", r => r.Explicatie)];
+    private static readonly Col[] DetailColumns = [new("* TaxType", r => r.TaxType), new("* TaxCode", r => r.TaxCode), .. Common, new("NID", r => r.Nid == 0 ? "" : $"{r.Nid}.", true), new("Explicatie", r => r.Explicatie)];
+    private Col[] Columns => _detaliat ? DetailColumns : TotalsColumns;
+
+    private IEnumerable<TaxTableRow> Rows => _result is null ? [] : _detaliat ? _result.Detail : _result.Totals;
+    private int ProblemCount => Rows.Count(r => r.Explicatie.Length > 0);
+    // Toate.Click: TaxType = '3' is a prefix test (SET EXACT OFF).
+    private IEnumerable<TaxTableRow> Visible => Rows.Where(r =>
+        (_type == 1 || (_type == 2 ? r.TaxType.StartsWith('3') : !r.TaxType.StartsWith('3'))) && (!OnlyProblems || r.Explicatie.Length > 0));
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _busy = true; _error = null;
+        try { _result = await Declarations.TaxTableAsync(RunId, CancellationToken.None); }
+        catch (Exception ex) { _error = "Taxele nu au putut fi calculate. Verifica logul API."; Logger.LogError(ex, "TaxTable failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+}
