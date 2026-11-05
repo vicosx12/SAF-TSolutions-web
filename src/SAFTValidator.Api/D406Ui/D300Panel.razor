@@ -1,0 +1,90 @@
+@using SAFTValidator.Application.Declarations
+@using Microsoft.AspNetCore.Components.Forms
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<D300Panel> Logger
+
+<div class="d300-toolbar">
+    <div class="d300-options" role="radiogroup" aria-label="Randuri D300">
+        <label><input type="radio" name="d300-scope" checked="@(_scope==1)" @onchange="()=>_scope=1" /> toate</label>
+        <label><input type="radio" name="d300-scope" checked="@(_scope==2)" @onchange="()=>_scope=2" /> prezente in declaratie</label>
+        <label><input type="radio" name="d300-scope" checked="@(_scope==3)" @onchange="()=>_scope=3" /> adaugate din SAF-T</label>
+    </div>
+    <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
+    @if (ProblemCount > 0) { <span class="d300-errors">Erori: @ProblemCount</span> }
+    <label class="d300-upload">Incarca D300 (XML)
+        <InputFile accept=".xml" OnChange="Upload" disabled="@_busy" />
+    </label>
+    <span>@(_result?.FileName is { } f ? $"Declaratie: {f}" : "Nicio declaratie D300 incarcata")</span>
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null && _result.Declaration is null)
+{
+    <MudAlert Severity="Severity.Info" Dense="true">Fara D300 sunt afisate doar valorile din SAF-T (Baza2, TVA2), ca in desktop; Explicatie se completeaza numai cand exista declaratia.</MudAlert>
+}
+@if (_result is not null)
+{
+    <div class="d300-grid">
+        <table>
+            <thead><tr>@foreach (var c in Columns){<th class="@(c.Numeric?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in Visible)
+            {
+                <tr class="@(r.Explicatie.Length>0?"diff":"")">@foreach (var c in Columns){<td class="@(c.Numeric?"num":"")">@c.Value(r)</td>}</tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <MudText Typo="Typo.caption">@Visible.Count() randuri</MudText>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private D300Result? _result;
+    private string? _error;
+    private bool _busy;
+    private int _scope = 1;
+
+    private sealed record Col(string Caption, Func<D300Row, string> Value, bool Numeric = false);
+    private static string N(decimal v) => v == 0 ? "" : v.ToString("N2", CultureInfo.GetCultureInfo("ro-RO"));
+    // Column order and captions from desktop GridD300 (DesktopColumns "GridD300").
+    private static readonly Col[] Columns =
+    [
+        new("TTVA", r => r.TTva), new("TTVAP", r => r.TTvaP), new("Denumire", r => r.Denumire),
+        new("Baza", r => N(r.Baza), true), new("TVA", r => N(r.Tva), true), new("Baza2", r => N(r.Baza2), true), new("TVA2", r => N(r.Tva2), true),
+        new("BazaD", r => N(r.BazaD), true), new("TVAD", r => N(r.TvaD), true), new("eFormula", r => r.EFormula ? "Da" : ""),
+        new("Explicatie", r => r.Explicatie), new("CUI", r => r.Cui), new("Luna", r => r.Luna), new("An", r => r.An),
+        new("Tip decont", r => r.TipDecont), new("Pro rata", r => N(r.ProRata), true), new("SAFT", r => r.Saft ? "Da" : ""),
+    ];
+    private int ProblemCount => _result?.Rows.Count(r => r.Explicatie.Length > 0) ?? 0;
+    // Desktop Toate.Click filter: !EMPTY(Explicatie), !SAFT / SAFT.
+    private IEnumerable<D300Row> Visible => (_result?.Rows ?? []).Where(r =>
+        (!OnlyProblems || r.Explicatie.Length > 0) && (_scope == 1 || (_scope == 2 ? !r.Saft : r.Saft)));
+
+    protected override async Task OnParametersSetAsync() => await Load();
+
+    private async Task Load()
+    {
+        _busy = true; _error = null;
+        try { _result = await Declarations.D300Async(RunId, CancellationToken.None); }
+        catch (Exception ex) { _error = "Corelarea D300 nu a putut fi calculata. Verifica migrarea 023 si logul API."; Logger.LogError(ex, "D300 correlation failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+
+    private async Task Upload(InputFileChangeEventArgs e)
+    {
+        _busy = true; _error = null;
+        try
+        {
+            await using var stream = e.File.OpenReadStream(D406DeclarationService.MaxBytes);
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer);
+            await Declarations.SaveD300Async(RunId, e.File.Name, buffer.ToArray(), CancellationToken.None);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or System.Xml.XmlException or IOException)
+        { _error = ex.Message; _busy = false; return; }
+        catch (Exception ex) { _error = "Declaratia nu a putut fi salvata."; Logger.LogError(ex, "D300 upload failed for {RunId}", RunId); _busy = false; return; }
+        await Load();
+    }
+}

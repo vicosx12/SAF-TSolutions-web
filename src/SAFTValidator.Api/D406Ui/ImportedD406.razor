@@ -67,7 +67,11 @@
             }
         </nav>
     }
-    @if (Section is not null)
+    @if (Section == "Correlations/D300")
+    {
+        <D300Panel RunId="RunId" OnlyProblems="@(Problems)" />
+    }
+    else if (Section is not null)
     {
         <MudAlert Severity="Severity.Warning" Class="my-3">
             Pagina desktop „@Section” nu este încă implementată în versiunea web. Nu sunt afișate date sau rezultate simulate.
@@ -175,6 +179,7 @@
     [SupplyParameterFromQuery(Name="origin")] public string? Origin {get;set;}
     [SupplyParameterFromQuery(Name="hidden")] public string? Hidden {get;set;}
     [SupplyParameterFromQuery(Name="section")] public string? SectionParam {get;set;}
+    [SupplyParameterFromQuery(Name="problems")] public bool Problems {get;set;}
     private string? Section => SectionParam is not null && D406DesktopLayout.IsKnownSection(SectionParam) ? SectionParam : null;
     private (DesktopPage Top, DesktopPage? Sub) ActivePage => D406DesktopLayout.Active(Spec.Key, Origin, Section);
     private D406Page _page=new([],[],0);

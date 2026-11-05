@@ -11,6 +11,7 @@ public static class D406UiHosting
         services.AddRazorComponents().AddInteractiveServerComponents();
         services.AddMudServices();
         services.AddScoped<D406ReadService>();
+        services.AddScoped<D406DeclarationService>();
         return services;
     }
     public static WebApplication MapD406MudUi(this WebApplication app)

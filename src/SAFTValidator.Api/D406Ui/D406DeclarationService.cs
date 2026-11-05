@@ -1,0 +1,98 @@
+using FirebirdSql.Data.FirebirdClient;
+using Microsoft.Extensions.Configuration;
+using SAFTValidator.Application.Declarations;
+namespace SAFTValidator.Api.D406Ui;
+
+public sealed record D300Result(string? FileName, D300Declaration? Declaration, IReadOnlyList<D300Row> Rows);
+
+public sealed class D406DeclarationService(IConfiguration configuration)
+{
+    public const int MaxBytes = 5 * 1024 * 1024;
+    private string ConnectionString => Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")
+        ?? configuration.GetConnectionString("Default")
+        ?? throw new InvalidOperationException("Firebird connection is not configured.");
+
+    /// <summary>Validates like desktop Verificare (same CUI, month inside the D406 period) and replaces the run's D300.</summary>
+    public async Task SaveD300Async(Guid runId, string fileName, byte[] content, CancellationToken ct)
+    {
+        if (content.Length == 0 || content.Length > MaxBytes) throw new InvalidDataException("Fisier gol sau prea mare.");
+        var declaration = D300Declaration.Parse(new MemoryStream(content));
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        var header = await HeaderAsync(c, runId, ct);
+        if (declaration.Cui.Length > 0 && Cui(declaration.Cui) != Cui(header.Cui))
+            throw new InvalidDataException($"Declaratie pentru alt CUI: {declaration.Cui} (D406: {header.Cui}).");
+        if (!int.TryParse(declaration.Luna, out var month) || !int.TryParse(declaration.An, out var year))
+            throw new InvalidDataException("Declaratia nu are luna/an.");
+        var start = new DateOnly(year, month, 1);
+        if (start < header.Start || start > header.End)
+            throw new InvalidDataException($"Declaratie neluata in calcul: {declaration.Luna}.{declaration.An} nu este in perioada D406.");
+        await using var tx = await c.BeginTransactionAsync(ct);
+        await using (var del = new FbCommand("DELETE FROM D406_DECLARATION WHERE RUN_ID=@run AND KIND='D300'", c, tx))
+        { del.Parameters.AddWithValue("@run", runId.ToString()); await del.ExecuteNonQueryAsync(ct); }
+        await using (var ins = new FbCommand("INSERT INTO D406_DECLARATION (ID,RUN_ID,KIND,FILE_NAME,UPLOADED_AT,CONTENT) VALUES (@id,@run,'D300',@name,CURRENT_TIMESTAMP,@content)", c, tx))
+        {
+            ins.Parameters.AddWithValue("@id", Guid.NewGuid().ToString());
+            ins.Parameters.AddWithValue("@run", runId.ToString());
+            ins.Parameters.AddWithValue("@name", Path.GetFileName(fileName));
+            ins.Parameters.AddWithValue("@content", content);
+            await ins.ExecuteNonQueryAsync(ct);
+        }
+        await tx.CommitAsync(ct);
+    }
+
+    public async Task<D300Result> D300Async(Guid runId, CancellationToken ct)
+    {
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        var header = await HeaderAsync(c, runId, ct);
+        string? fileName = null; D300Declaration? declaration = null;
+        await using (var cmd = new FbCommand("SELECT FILE_NAME, CONTENT FROM D406_DECLARATION WHERE RUN_ID=@run AND KIND='D300'", c))
+        {
+            cmd.Parameters.AddWithValue("@run", runId.ToString());
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            if (await r.ReadAsync(ct))
+            {
+                fileName = r.IsDBNull(0) ? null : r.GetString(0);
+                declaration = D300Declaration.Parse(new MemoryStream((byte[])r.GetValue(1)));
+            }
+        }
+        var tax = new List<SAFTValidator.Application.Declarations.GlTaxRow>();
+        await using (var cmd = new FbCommand(@"SELECT t.TAX_CODE,t.TAX_PERCENTAGE,l.ACCOUNT_ID,l.DEBIT_AMOUNT,l.CREDIT_AMOUNT,t.TAX_BASE,t.TAX_AMOUNT
+FROM D406_GL_TAX_INFORMATION t JOIN D406_GL_LINE l ON l.RUN_ID=t.RUN_ID AND l.SOURCE_ORDINAL=t.GL_LINE_SOURCE_ORDINAL
+WHERE t.RUN_ID=@run", c))
+        {
+            cmd.Parameters.AddWithValue("@run", runId.ToString());
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+            {
+                decimal? D(int i) => r.IsDBNull(i) ? null : Convert.ToDecimal(r.GetValue(i));
+                var debit = D(3) ?? 0m; var credit = D(4) ?? 0m;
+                // Same D/C resolution as the GLE grid (saft_import_prelucrare.prg 705-720).
+                var (dc, amount) = debit != 0 && credit == 0 ? ("D", debit) : credit != 0 && debit == 0 ? ("C", credit) : ("", 0m);
+                tax.Add(new(r.IsDBNull(0) ? null : r.GetString(0), D(1), r.IsDBNull(2) ? null : r.GetString(2), dc, amount, D(5), D(6)));
+            }
+        }
+        var accounts = new List<GlAccountBalance>();
+        await using (var cmd = new FbCommand("SELECT STANDARD_ACCOUNT_ID,OPENING_DEBIT,OPENING_CREDIT FROM D406_ACCOUNT WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c))
+        {
+            cmd.Parameters.AddWithValue("@run", runId.ToString());
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+                accounts.Add(new(r.IsDBNull(0) ? null : r.GetString(0), Convert.ToDecimal(r.GetValue(1)), Convert.ToDecimal(r.GetValue(2))));
+        }
+        return new(fileName, declaration, D300Correlation.Compute(declaration, header.Start, tax, accounts, VatReference.Desktop));
+    }
+
+    private static string Cui(string value) => value.Trim().ToUpperInvariant().Replace("RO", "");
+
+    private static async Task<(string Cui, DateOnly Start, DateOnly End)> HeaderAsync(FbConnection c, Guid runId, CancellationToken ct)
+    {
+        await using var cmd = new FbCommand("SELECT REGISTRATION_NO,PERIOD_START,PERIOD_START_YEAR,PERIOD_END,PERIOD_END_YEAR FROM D406_HEADER WHERE RUN_ID=@run", c);
+        cmd.Parameters.AddWithValue("@run", runId.ToString());
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct) || r.IsDBNull(1) || r.IsDBNull(2)) throw new InvalidOperationException("Antetul D406 lipseste pentru acest RunId.");
+        int I(int i) => Convert.ToInt32(r.GetValue(i));
+        var start = new DateOnly(I(2), I(1), 1);
+        var end = r.IsDBNull(3) || r.IsDBNull(4) ? start : new DateOnly(I(4), I(3), 1);
+        return (r.IsDBNull(0) ? "" : r.GetString(0), start, end.AddMonths(1).AddDays(-1));
+    }
+}

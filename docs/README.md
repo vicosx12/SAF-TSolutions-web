@@ -3,7 +3,7 @@ The attached real XML is NOT included. The inspection file contains only structu
 
 Integration order:
 1. Add Domain models, Application sink, Infrastructure parser project references.
-2. Apply database/010_d406_core.sql to a clean test database.
+2. Apply database/010_d406_core.sql to a clean test database, then the numbered migrations in order (023_d406_declaration.sql is required for Correlations/D300).
 3. Implement FirebirdD406ImportSink with batches and one transaction per RunId.
 4. Add POST /api/import/d406 multipart endpoint.
 5. Run the private contract test with D406_REAL_FILE pointing to the real local XML.

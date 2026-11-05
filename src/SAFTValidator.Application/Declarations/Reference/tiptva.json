@@ -1,0 +1,2315 @@
+[
+{
+"XId": "101",
+"XIdP": "",
+"Grupa": "L",
+"Denumire": "Bunuri de capital",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "102",
+"XIdP": "",
+"Grupa": "LE",
+"Denumire": "Bunuri destinate revanzarii",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "103",
+"XIdP": "",
+"Grupa": "LE",
+"Denumire": "Alte bunuri si prestari de servicii pentru nevoile firmei",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "210",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "TVA de restituit clientilor PF nestabiliti in CE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "104",
+"XIdP": "",
+"Grupa": "LE",
+"Denumire": "Achizitii de bunuri din tara si din import scutite",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "105",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri destinate revanzarii",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "106",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri destinate revanzarii - SCUTITE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "107",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri destinate revanzarii - NEIMPOZABILE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "108",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri pentru nevoile firmei",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "109",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri pentru nevoile firmei - SCUTITE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "110",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri pentru nevoile firmei - NEIMPOZABILE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "201",
+"XIdP": "",
+"Grupa": "VE",
+"Denumire": "Livrari de bunuri si prestari de servicii taxabile",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "209",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Bunuri si servicii cu taxare inversa",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "203",
+"XIdP": "",
+"Grupa": "VE",
+"Denumire": "Livrari de bunuri si prestari de servicii pentru care locul livrarii/prestarii este in afara Romaniei - cu drept de DEDUCERE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "204",
+"XIdP": "",
+"Grupa": "VE",
+"Denumire": "Livrari de bunuri si prestari de servicii pentru care locul livrarii/prestarii este in afara Romaniei - fara drept de DEDUCERE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "205",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Livrari intracomunitare de bunuri scutite cu drept de DEDUCERE cf. Art. 143, alin.2, lit. A si D",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "206",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Livrari intracomunitare de bunuri scutite cu drept de DEDUCERE cf. Art. 143, alin.2, lit. C si B",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "207",
+"XIdP": "",
+"Grupa": "I",
+"Denumire": "Alte livrari de bunuri si prestari de servicii intracomunitare scutite cu drept de DEDUCERE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "202",
+"XIdP": "",
+"Grupa": "VE",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite FARA DREPT de DEDUCERE",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "208",
+"XIdP": "",
+"Grupa": "VEI",
+"Denumire": "Operatiuni neimpozabile",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "111",
+"XIdP": "",
+"Grupa": "LEI",
+"Denumire": "Bunuri si servicii pentru care cumparatorul este obligat la plata taxei",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "102.1",
+"XIdP": "",
+"Grupa": "LE",
+"Denumire": "Bunuri destinate revanzarii - cereale",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "102.2",
+"XIdP": "",
+"Grupa": "LE",
+"Denumire": "Bunuri destinate revanzarii - alte cereale",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "201.2",
+"XIdP": "",
+"Grupa": "VE",
+"Denumire": "Livrari de alte  cereale",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "201.1",
+"XIdP": "",
+"Grupa": "VE",
+"Denumire": "Livrari de cereale",
+"HasFormula": false,
+"DeLa": "2001-01-01",
+"PanaLa": "2012-12-31"
+},
+{
+"XId": "01",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari intracomunitare de bunuri, scutite conform art. 143 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "02",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari livrari intracomunitare scutite conform art.143 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "03",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri sau prestari de servicii pentru care locul livrarii/locul prestarii este în afara României (în UE sau în afara UE), precum si livrari intracomunitare de bunuri, scutite conform art",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "03.1",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Prestari de servicii intracomunitare care nu beneficiaza de scutire în statul membru în care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "04",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari privind prestarile de servicii intracomunitare care nu beneficiaza de scutire in statul membru in care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "05",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "05.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intraco",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "06",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "07",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, altele decât cele de la rd.5 si 6, si achizitii de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "07.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "08",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "09",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 24%",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "10",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 9%",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "11",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri taxabile cu cota 5%",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "12",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "13",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii supuse masurilor de simplificare (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "14",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite cu drept de deducere, altele decât cele de la rd. 1-3",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "15",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite fara drept de deducere",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "16",
+"XIdP": "",
+"Grupa": "RV",
+"Denumire": "Regularizari taxa colectata",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "18",
+"XIdP": "05",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "18.1",
+"XIdP": "05.1",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "19",
+"XIdP": "06",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitiile intracomunitare bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "20",
+"XIdP": "07",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, altele decât cele de la rd.18 si 19, si achizitii de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "20.1",
+"XIdP": "07.1",
+"Grupa": "I",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "21",
+"XIdP": "08",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitii de servicii intracomunitare pentru care beneficiarul din Romania este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "22",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 24%, altele decât cele de la rd.25",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "23",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "24",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri taxabile cu cota de 5%",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "25",
+"XIdP": "12",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "26",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii scutite de taxa sau neimpozabile, din care :",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "26.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare scutite de taxa",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "29",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "30",
+"XIdP": "",
+"Grupa": "RA",
+"Denumire": "Regularizari taxa dedusa",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "31",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Ajustari conform pro-rata / ajustari pentru bunurile de capital",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "17",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA COLECTATA (suma de la rd.1 pana la rd.16, cu exceptia celor de la rd. 3.1, 5.1, 7.1)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "27",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUCTIBILA (suma de la rd.18 pana la rd.25, cu exceptia celor de la rd. 18.1, 20.1)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "28",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "SUB-TOTAL TAXA DEDUSA CONFORM ART. 145 SI ART. 1451 SAU ART. 147 SI ART. 1451 DIN CODUL FISCAL",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "32",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUSA (rd.28+rd.29+rd.30+rd.31)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "A",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Livrari de bunuri si prestari de servicii efectuate a caror TVA aferenta a ramas neexigibila, existenta in sold la sfarsitul perioadei de raportare, ca urmare a aplicarii sistemului TVA la incasare",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "B",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Achizitii de bunuri si servicii efectuate pentru care nu s-a exercitat dreptul de deducere a TVA aferenta, existenta in sold a sfarsitul perioadei de raportare, ca urmare a aplicarii art. 145 alin.(1)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "33",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA In perioada de raportare (rd.32-rd. 17)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "34",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Taxa de plata In perioada de raportare (rd.17-rd.32)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "35",
+"XIdP": "",
+"Grupa": "F+",
+"Denumire": "Soldul TVA de plata din decontul perioadei fiscale precedente (rd.41 din decontul perioadei fiscale precedente) neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "36",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Diferente de TVA de plata stabilite de organele de inspectie fiscala prin decizie comunicata si neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "37",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TVA de plata cumulat (rd.34+rd.35+rd.36)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "38",
+"XIdP": "",
+"Grupa": "F-",
+"Denumire": "Soldul sumei negative a TVA reportate din perioada precedenta pentru care nu s-a solicitat rambursare (rd.42 din decontul perioadei fiscale precedente)",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "39",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Diferente negative de TVA stabilite de organele de inspectie fiscala prin decizie comunicata pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "40",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA cumulate (rd.33+rd.38+rd.39)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "41",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Sold TVA de plata la sfarsitul perioadei de raportare (rd.37-rd.40)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "42",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Soldul sumei negative de TVA la sfarsitul perioadei de raportare (rd.40-rd.37)",
+"HasFormula": true,
+"DeLa": "2013-01-01",
+"PanaLa": "2015-12-31"
+},
+{
+"XId": "01",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari intracomunitare de bunuri, scutite conform art. 294 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "02",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari livrari intracomunitare scutite conform art.294 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "03",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri sau prestari de servicii pentru care locul livrarii/locul prestarii este în afara României (în UE sau în afara UE), precum si livrari intracomunitare de bunuri, scutite conform art",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "03.1",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Prestari de servicii intracomunitare care nu beneficiaza de scutire în statul membru în care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "04",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari privind prestarile de servicii intracomunitare care nu beneficiaza de scutire in statul membru in care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "05",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "05.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intraco",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "06",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "07",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, altele decât cele de la rd.5 si 6, si achizitii de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "07.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "08",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "09",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 20%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "10",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 9%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "11",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri taxabile cu cota 5%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "12",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "13",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii supuse masurilor de simplificare (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "14",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite cu drept de deducere, altele decât cele de la rd. 1-3",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "15",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite fara drept de deducere",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "16",
+"XIdP": "",
+"Grupa": "RV",
+"Denumire": "Regularizari taxa colectata",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "18",
+"XIdP": "05",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "18.1",
+"XIdP": "05.1",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "19",
+"XIdP": "06",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitiile intracomunitare bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "20",
+"XIdP": "07",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, altele decât cele de la rd.18 si 19, si achizitii de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "20.1",
+"XIdP": "07.1",
+"Grupa": "I",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "21",
+"XIdP": "08",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitii de servicii intracomunitare pentru care beneficiarul din Romania este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "22",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 20%, altele decât cele de la rd.25",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "23",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "24",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri taxabile cu cota de 5%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "25",
+"XIdP": "12",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "26",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii scutite de taxa sau neimpozabile, din care :",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "26.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare scutite de taxa",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "29",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "30",
+"XIdP": "",
+"Grupa": "RA",
+"Denumire": "Regularizari taxa dedusa",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "31",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Ajustari conform pro-rata / ajustari pentru bunurile de capital",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "17",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA COLECTATA (suma de la rd.1 pana la rd.16, cu exceptia celor de la rd. 3.1, 5.1, 7.1)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "27",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUCTIBILA (suma de la rd.18 pana la rd.25, cu exceptia celor de la rd. 18.1, 20.1)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "28",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "SUB-TOTAL TAXA DEDUSA CONFORM ART. 297 SI ART. 298 SAU ART. 300 SI ART. 298 DIN CODUL FISCAL",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "32",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUSA (rd.28+rd.29+rd.30+rd.31)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "A",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Livrari de bunuri si prestari de servicii efectuate a caror TVA aferenta a ramas neexigibila, existenta in sold la sfarsitul perioadei de raportare, ca urmare a aplicarii sistemului TVA la incasare",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "B",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Achizitii de bunuri si servicii efectuate pentru care nu s-a exercitat dreptul de deducere a TVA aferenta, existenta in sold a sfarsitul perioadei de raportare, ca urmare a aplicarii art. 297 alin.(1)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "33",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA In perioada de raportare (rd.32-rd. 17)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "34",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Taxa de plata In perioada de raportare (rd.17-rd.32)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "35",
+"XIdP": "",
+"Grupa": "F+",
+"Denumire": "Soldul TVA de plata din decontul perioadei fiscale precedente (rd.41 din decontul perioadei fiscale precedente) neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "36",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Diferente de TVA de plata stabilite de organele de inspectie fiscala prin decizie comunicata si neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "37",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TVA de plata cumulat (rd.34+rd.35+rd.36)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "38",
+"XIdP": "",
+"Grupa": "F-",
+"Denumire": "Soldul sumei negative a TVA reportate din perioada precedenta pentru care nu s-a solicitat rambursare (rd.42 din decontul perioadei fiscale precedente)",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "39",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Diferente negative de TVA stabilite de organele de inspectie fiscala prin decizie comunicata pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "40",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA cumulate (rd.33+rd.38+rd.39)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "41",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Sold TVA de plata la sfarsitul perioadei de raportare (rd.37-rd.40)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "42",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Soldul sumei negative de TVA la sfarsitul perioadei de raportare (rd.40-rd.37)",
+"HasFormula": true,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "25.1",
+"XIdP": "12.1",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii, taxabile cu 20%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "25.2",
+"XIdP": "12.2",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, taxabile cu 9%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "25.3",
+"XIdP": "12.3",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, taxabile cu 5%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "12.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii, taxabile cu 20%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "12.2",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, taxabile cu 9%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "12.3",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, taxabile cu 5%",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "A1",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Livrari de bunuri si prestari de servicii realizate in ultimele 6 luni/2 trimestre calendaristice",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "B1",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Achizitii de bunuri si servicii realizate in ultimele 6 luni/2 trimestre calendaristice",
+"HasFormula": false,
+"DeLa": "2016-01-01",
+"PanaLa": "2016-12-31"
+},
+{
+"XId": "01",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari intracomunitare de bunuri, scutite conform art. 294 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "02",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari livrari intracomunitare scutite conform art.294 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "03",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri sau prestari de servicii pentru care locul livrarii/locul prestarii este în afara României (în UE sau în afara UE), precum si livrari intracomunitare de bunuri, scutite conform art",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "03.1",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Prestari de servicii intracomunitare care nu beneficiaza de scutire în statul membru în care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "04",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari privind prestarile de servicii intracomunitare care nu beneficiaza de scutire in statul membru in care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "05",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "05.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intraco",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "06",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "07",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, altele decât cele de la rd.5 si 6, si achizitii de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "07.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "08",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "09",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 19%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "10",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 9%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "11",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri taxabile cu cota 5%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "12",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "13",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii supuse masurilor de simplificare (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "14",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite cu drept de deducere, altele decât cele de la rd. 1-3",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "15",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite fara drept de deducere",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "16",
+"XIdP": "",
+"Grupa": "RV",
+"Denumire": "Regularizari taxa colectata",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "18",
+"XIdP": "05",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "18.1",
+"XIdP": "05.1",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "19",
+"XIdP": "06",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitiile intracomunitare bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "20",
+"XIdP": "07",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, altele decât cele de la rd.18 si 19, si achizitii de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "20.1",
+"XIdP": "07.1",
+"Grupa": "I",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "21",
+"XIdP": "08",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitii de servicii intracomunitare pentru care beneficiarul din Romania este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "22",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 19%, altele decât cele de la rd.25",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "23",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "24",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri taxabile cu cota de 5%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "25",
+"XIdP": "12",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "28",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii scutite de taxa sau neimpozabile, din care :",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "28.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare scutite de taxa",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "31",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "32",
+"XIdP": "",
+"Grupa": "RA",
+"Denumire": "Regularizari taxa dedusa",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "33",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Ajustari conform pro-rata / ajustari pentru bunurile de capital",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "17",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA COLECTATA (suma de la rd.1 pana la rd.16, cu exceptia celor de la rd. 3.1, 5.1, 7.1)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "29",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUCTIBILA (suma de la rd.18 pana la rd.27, cu exceptia celor de la rd. 18.1,20.1, 25.1, 25.2, 25.3)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "30",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "SUB-TOTAL TAXA DEDUSA CONFORM ART. 297 SI ART. 298 SAU ART. 300 SI ART. 298 DIN CODUL FISCAL",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "34",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUSA (rd.30+rd.31+rd.32+rd.33)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "A",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Livrari de bunuri si prestari de servicii efectuate a caror TVA aferenta a ramas neexigibila, existenta in sold la sfarsitul perioadei de raportare, ca urmare a aplicarii sistemului TVA la incasare",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "B",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Achizitii de bunuri si servicii efectuate pentru care nu s-a exercitat dreptul de deducere a TVA aferenta, existenta in sold a sfarsitul perioadei de raportare, ca urmare a aplicarii art. 297 alin.(1)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "35",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA In perioada de raportare (rd.34-rd. 17)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "36",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Taxa de plata In perioada de raportare (rd.17-rd.34)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "37",
+"XIdP": "",
+"Grupa": "F+",
+"Denumire": "Soldul TVA de plata din decontul perioadei fiscale precedente (rd.43 din decontul perioadei fiscale precedente) neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "38",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Diferente de TVA de plata stabilite de organele de inspectie fiscala prin decizie comunicata si neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "39",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TVA de plata cumulat (rd.36+rd.37+rd.38)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "40",
+"XIdP": "",
+"Grupa": "F-",
+"Denumire": "Soldul sumei negative a TVA reportate din perioada precedenta pentru care nu s-a solicitat rambursare (rd.44 din decontul perioadei fiscale precedente)",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "41",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Diferente negative de TVA stabilite de organele de inspectie fiscala prin decizie comunicata pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "42",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA cumulate (rd.35+rd.40+rd.41)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "43",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Sold TVA de plata la sfarsitul perioadei de raportare (rd.35-rd.42)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "44",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Soldul sumei negative de TVA la sfarsitul perioadei de raportare (rd.42-rd.39)",
+"HasFormula": true,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "25.1",
+"XIdP": "12.1",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii, taxabile cu 19%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "25.2",
+"XIdP": "12.2",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, taxabile cu 9%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "25.3",
+"XIdP": "12.3",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, taxabile cu 5%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "12.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii, taxabile cu 19%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "12.2",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, taxabile cu 9%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "12.3",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, taxabile cu 5%",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "A1",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Livrari de bunuri si prestari de servicii realizate in ultimele 6 luni/2 trimestre calendaristice",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "B1",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Achizitii de bunuri si servicii realizate in ultimele 6 luni/2 trimestre calendaristice",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "26",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Compensatia in cota forfetara pentru achizitii de produse si servicii agricole",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "27",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Regularizari privind compensatia in cota forfetara",
+"HasFormula": false,
+"DeLa": "2017-01-01",
+"PanaLa": "2019-06-30"
+},
+{
+"XId": "01",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari intracomunitare de bunuri, scutite conform art. 294 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "02",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari livrari intracomunitare scutite conform art.294 alin.(2) lit.a) si d) din Codul fiscal",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "03",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri sau prestari de servicii pentru care locul livrarii/locul prestarii este în afara României (în UE sau în afara UE), precum si livrari intracomunitare de bunuri, scutite conform art",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "03.1",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Prestari de servicii intracomunitare care nu beneficiaza de scutire în statul membru în care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "04",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Regularizari privind prestarile de servicii intracomunitare care nu beneficiaza de scutire in statul membru in care taxa este datorata",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "05",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "05.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intraco",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "06",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "07",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, altele decât cele de la rd.5 si 6, si achizitii de servicii pentru care beneficiarul din România este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "07.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "08",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Regularizari privind achizitiile de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "09",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 19%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "10",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii, taxabile cu cota 9%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "11",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri taxabile cu cota 5%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "12",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "12.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii, taxabile cu 19%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "12.2",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, taxabile cu 9%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "12.3",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri, taxabile cu 5%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "13",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii supuse masurilor de simplificare (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "14",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite cu drept de deducere, altele decât cele de la rd. 1-3",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "15",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Livrari de bunuri si prestari de servicii scutite fara drept de deducere",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "16",
+"XIdP": "",
+"Grupa": "RV",
+"Denumire": "Regularizari taxa colectata",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "17",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "Prestari servicii intracomunitare cf art 278, alin 8 din Cod Fiscal pentru care locul prestarii este in Romania",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "18",
+"XIdP": "",
+"Grupa": "RV",
+"Denumire": "Regularizari privind prestari servicii intracomunitare cf art 278, alin 8 din Cod Fiscal pentru care locul prestarii este in Romania",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "19",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA COLECTATA (suma de la rd.1 pana la rd.18, cu exceptia celor de la rd. 3.1, 7.1, )",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "20",
+"XIdP": "05",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare de bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "20.1",
+"XIdP": "05.1",
+"Grupa": "I",
+"Denumire": "Achizitii intracomunitare pentru care cumparatorul este obligat la plata TVA (taxare inversa), iar furnizorul este înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "21",
+"XIdP": "06",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitiile intracomunitare bunuri pentru care cumparatorul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "22",
+"XIdP": "07",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii pentru care beneficiarul este obligat la plata TVA (taxare inversa), din care:",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "22.1",
+"XIdP": "07.1",
+"Grupa": "I",
+"Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "23",
+"XIdP": "08",
+"Grupa": "I",
+"Denumire": "Regularizari privind achizitii de servicii intracomunitare pentru care beneficiarul din România este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "24",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 19%, altele decât cele de la rd.27",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "25",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "26",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri taxabile cu cota de 5%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "27",
+"XIdP": "12",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare pentru care beneficiarul este obligat la plata TVA (taxare inversa)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "27.1",
+"XIdP": "12.1",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri si servicii, taxabile cu 19%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "27.2",
+"XIdP": "12.2",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, taxabile cu 9%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "27.3",
+"XIdP": "12.3",
+"Grupa": "I",
+"Denumire": "Achizitii de bunuri, taxabile cu 5%",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "28",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Compensatia in cota forfetara pentru achizitii de produse si servicii agricole",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "29",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Regularizari privind compensatia in cota forfetara",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "30",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de bunuri si servicii scutite de taxa sau neimpozabile, din care :",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "30.1",
+"XIdP": "",
+"Grupa": "A",
+"Denumire": "Achizitii de servicii intracomunitare scutite de taxa",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "31",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUCTIBILA (suma de la rd.20 pana la rd.29, cu exceptia celor de la rd. 18.1,20.1, 25.1, 25.2, 25.3)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "32",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "SUB-TOTAL TAXA DEDUSA CONFORM ART. 297 SI ART. 298 SAU ART. 300 SI ART. 298 DIN CODUL FISCAL",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "33",
+"XIdP": "",
+"Grupa": "V",
+"Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "34",
+"XIdP": "",
+"Grupa": "RA",
+"Denumire": "Regularizari taxa dedusa",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "35",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Ajustari conform pro-rata / ajustari pentru bunurile de capital",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "36",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TOTAL TAXA DEDUSA (rd.32+rd.33+rd.34+rd.35)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "37",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA In perioada de raportare (rd.36-rd. 19)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "38",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Taxa de plata In perioada de raportare (rd.19-rd.36)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "39",
+"XIdP": "",
+"Grupa": "F+",
+"Denumire": "Soldul TVA de plata din decontul perioadei fiscale precedente (rd.45 din decontul perioadei fiscale precedente) neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "40",
+"XIdP": "",
+"Grupa": "R",
+"Denumire": "Diferente de TVA de plata stabilite de organele de inspectie fiscala prin decizie comunicata si neachitate pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "41",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "TVA de plata cumulat (rd.38+rd.39+rd.40)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "42",
+"XIdP": "",
+"Grupa": "F-",
+"Denumire": "Soldul sumei negative a TVA reportate din perioada precedenta pentru care nu s-a solicitat rambursare (rd.46 din decontul perioadei fiscale precedente)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "43",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Diferente negative de TVA stabilite de organele de inspectie fiscala prin decizie comunicata pana la data depunerii decontului de TVA",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "44",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Suma negativa a TVA cumulate (rd.37+rd.42+rd.43)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "45",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Sold TVA de plata la sfarsitul perioadei de raportare (rd.41-rd.44)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "46",
+"XIdP": "",
+"Grupa": "T",
+"Denumire": "Soldul sumei negative de TVA la sfarsitul perioadei de raportare (rd.44-rd.41)",
+"HasFormula": true,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "A",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Livrari de bunuri si prestari de servicii efectuate a caror TVA aferenta a ramas neexigibila, existenta in sold la sfarsitul perioadei de raportare, ca urmare a aplicarii sistemului TVA la incasare",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "A1",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Livrari de bunuri si prestari de servicii realizate in ultimele 6 luni/2 trimestre calendaristice",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "B",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Achizitii de bunuri si servicii efectuate pentru care nu s-a exercitat dreptul de deducere a TVA aferenta, existenta in sold a sfarsitul perioadei de raportare, ca urmare a aplicarii art. 297 alin.(1)",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "B1",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Achizitii de bunuri si servicii realizate in ultimele 6 luni/2 trimestre calendaristice",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "X501",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "Total an precedent - Informatii privind valoarea totala, fara TVA, a prestarilor de servicii catre persoane neimpozabile din alte state membre UE prevazute la art. 278 alin. (8) lit. b) din Codul fisc",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+},
+{
+"XId": "X502",
+"XIdP": "",
+"Grupa": "X",
+"Denumire": "An curent (inclusiv perioada de raportare) - Informatii privind valoarea totala, fara TVA, a prestarilor de servicii catre persoane neimpozabile din alte state membre UE prevazute la art. 278 alin. (8",
+"HasFormula": false,
+"DeLa": "2019-07-01",
+"PanaLa": "2100-12-31"
+}
+]

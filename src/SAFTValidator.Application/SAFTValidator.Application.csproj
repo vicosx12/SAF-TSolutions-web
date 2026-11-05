@@ -1,1 +1,1 @@
-<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../SAFTValidator.Domain/SAFTValidator.Domain.csproj" /></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../SAFTValidator.Domain/SAFTValidator.Domain.csproj" /></ItemGroup><ItemGroup><EmbeddedResource Include="Declarations/Reference/*.json" /></ItemGroup></Project>
