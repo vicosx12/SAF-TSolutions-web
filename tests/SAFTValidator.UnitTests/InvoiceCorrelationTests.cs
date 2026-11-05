@@ -87,5 +87,9 @@ public class InvoiceCorrelationTests
         Assert.Equal("", InvoiceCorrelation.CnpCuiType("4221307"));
         Assert.Equal("", InvoiceCorrelation.CnpCuiType("DE123"));
         Assert.Equal("", InvoiceCorrelation.CnpCuiType(""));
+        Assert.Equal("CUI", InvoiceCorrelation.CnpCuiType("4221306*12"));  // text after "*" ignored
+        Assert.Equal("", InvoiceCorrelation.CnpCuiType("04221306"));       // leading zero rejected
+        Assert.Equal("", InvoiceCorrelation.CnpCuiType("12345678901"));    // more than 10 digits
+        Assert.Equal("", InvoiceCorrelation.CnpCuiType("0960523460024"));  // CNP starting with 0
     }
 }

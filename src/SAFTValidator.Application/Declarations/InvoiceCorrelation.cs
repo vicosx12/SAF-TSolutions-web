@@ -129,7 +129,7 @@ public static class InvoiceCorrelation
         return new(d394, d390);
     }
 
-    /// <summary>Port of desktop _CNP_CUI_T. _CNP/_CUI are not in the archives; they use the official control-digit rules.</summary>
+    /// <summary>Port of desktop _CNP_CUI_T.</summary>
     public static string CnpCuiType(string? code)
     {
         var c = (code ?? "").Trim();
@@ -139,27 +139,44 @@ public static class InvoiceCorrelation
         return "";
     }
 
-    public static bool IsCui(string c)
+    /// <summary>Port of desktop _CUI: text after the first "*" is ignored.</summary>
+    public static bool IsCui(string? value)
     {
-        if (c.Length is < 2 or > 10 || !c.All(char.IsAsciiDigit)) return false;
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        var stars = value.Count(ch => ch == '*');
+        var c = value.Trim();
+        if (c.Length - stars > 10) return false;
+        if (c.StartsWith('0')) return false;
+        for (var i = 0; i < c.Length; i++)
+        {
+            if (c[i] == '*') { c = c[..i]; break; }
+            if (!char.IsAsciiDigit(c[i])) return false;
+        }
         const string key = "753217532";
-        var body = c[..^1].PadLeft(9, '0');
         var sum = 0;
-        for (var i = 0; i < 9; i++) sum += (body[i] - '0') * (key[i] - '0');
+        // Body digits reversed (without the control digit) times the reversed key.
+        for (var i = 0; i < c.Length - 1; i++) sum += (c[c.Length - 2 - i] - '0') * (key[key.Length - 1 - i] - '0');
         var control = sum * 10 % 11;
         if (control == 10) control = 0;
-        return control == c[^1] - '0';
+        // VFP VAL(SUBSTR("",0)) is 0, so a CUI that starts with "*" passes.
+        var last = c.Length == 0 ? 0 : c[^1] - '0';
+        return control == last;
     }
 
-    public static bool IsCnp(string c)
+    /// <summary>Port of desktop _CNP.</summary>
+    public static bool IsCnp(string? value)
     {
-        if (c.Length != 13 || !c.All(char.IsAsciiDigit)) return false;
-        const string key = "279146358279";
+        var c = (value ?? "").Trim();
+        if (c.Length != 13) return false;
+        // ALLTRIM(lcCNP) = "0" under SET EXACT OFF is a prefix test: any CNP starting with 0 is rejected.
+        if (c.StartsWith('0')) return false;
+        int V(int i) => char.IsAsciiDigit(c[i]) ? c[i] - '0' : 0; // VAL("*") = 0
+        int[] weights = [2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9];
         var sum = 0;
-        for (var i = 0; i < 12; i++) sum += (c[i] - '0') * (key[i] - '0');
+        for (var i = 0; i < 12; i++) sum += V(i) * weights[i];
         var control = sum % 11;
         if (control == 10) control = 1;
-        return control == c[12] - '0';
+        return control == V(12);
     }
 
     private sealed class Agg
