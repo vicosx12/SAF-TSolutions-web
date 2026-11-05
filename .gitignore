@@ -32,3 +32,4 @@ D406_*.xml
 # OS
 Thumbs.db
 .DS_Store
+__pycache__/
