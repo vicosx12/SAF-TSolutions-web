@@ -9,6 +9,9 @@
                 <CellTemplate Context="cell">
                     @(col.RawField is null ? "NEMAPAT" : CellText.Format(cell.Item.Cells.GetValueOrDefault(col.RawField)))
                 </CellTemplate>
+                <FooterTemplate>
+                    @(col.RawField is not null && Totals.TryGetValue(col.RawField, out var total) ? CellText.Format(total) : "")
+                </FooterTemplate>
             </TemplateColumn>
         }
     </Columns>
@@ -17,6 +20,7 @@
 @code {
     [Parameter] public IEnumerable<TRow> Rows {get;set;} = [];
     [Parameter] public IReadOnlyList<DisplayColumn> Columns {get;set;} = [];
+    [Parameter] public IReadOnlyDictionary<string,decimal> Totals {get;set;} = new Dictionary<string,decimal>();
     [Parameter] public string? Selected {get;set;}
     [Parameter] public EventCallback<TRow> OnSelect {get;set;}
     private Task RowClicked(DataGridRowClickEventArgs<TRow> e) => OnSelect.InvokeAsync(e.Item);

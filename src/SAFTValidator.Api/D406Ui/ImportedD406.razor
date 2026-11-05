@@ -91,14 +91,15 @@
         }
         </details>
     }
-    <D406DataGrid @key="Spec.Key" TRow="D406Row" Rows="_page.Rows" Columns="VisibleColumns" Selected="@Selected" OnSelect="SelectRow" />
+    <MudText Typo="Typo.caption">Totaluri pentru toate rândurile filtrate, nu doar pagina curentă.</MudText>
+    <D406DataGrid @key="Spec.Key" TRow="D406Row" Rows="_page.Rows" Columns="VisibleColumns" Totals="_page.Totals" Selected="@Selected" OnSelect="SelectRow" />
     @if (ShowsInvoiceDetails && _selected?.SourceOrdinal is long invoiceOrdinal)
     {
         <MudPaper Class="pa-3 my-3">
             <MudText Typo="Typo.h6">Linii factură · ordinal @invoiceOrdinal</MudText>
             @if (_detailBusy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
             @if (_detailError is not null){<MudAlert Severity="Severity.Error">@_detailError</MudAlert>}
-            <D406DataGrid @key="invoiceOrdinal" TRow="D406Row" Rows="_invoicePage.Rows" Columns="DetailColumns(_invoicePage)" />
+            <D406DataGrid @key="invoiceOrdinal" TRow="D406Row" Rows="_invoicePage.Rows" Columns="DetailColumns(_invoicePage)" Totals="_invoicePage.Totals" />
             @DetailPager(_invoicePage,"invoice")
         </MudPaper>
     }
@@ -108,12 +109,12 @@
             <MudText Typo="Typo.h6">Linii contabile · tranzactie @transactionOrdinal</MudText>
             @if (_detailBusy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
             @if (_detailError is not null){<MudAlert Severity="Severity.Error">@_detailError</MudAlert>}
-            <D406DataGrid @key="transactionOrdinal" TRow="D406Row" Rows="_glPage.Rows" Columns="DetailColumns(_glPage)" Selected="@_glSelected?.Identity" OnSelect="SelectGlLine" />
+            <D406DataGrid @key="transactionOrdinal" TRow="D406Row" Rows="_glPage.Rows" Columns="DetailColumns(_glPage)" Totals="_glPage.Totals" Selected="@_glSelected?.Identity" OnSelect="SelectGlLine" />
             @DetailPager(_glPage,"gl")
             @if (_glSelected?.SourceOrdinal is long glOrdinal)
             {
                 <MudText Typo="Typo.h6" Class="mt-4">Subdetalii taxe · linie @glOrdinal</MudText>
-                <D406DataGrid @key="glOrdinal" TRow="D406Row" Rows="_taxPage.Rows" Columns="DetailColumns(_taxPage)" />
+                <D406DataGrid @key="glOrdinal" TRow="D406Row" Rows="_taxPage.Rows" Columns="DetailColumns(_taxPage)" Totals="_taxPage.Totals" />
                 @DetailPager(_taxPage,"tax")
             }
         </MudPaper>

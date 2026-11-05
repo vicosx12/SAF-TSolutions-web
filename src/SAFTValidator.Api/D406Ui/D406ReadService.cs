@@ -6,6 +6,13 @@ namespace SAFTValidator.Api.D406Ui;
 // Read-only query path. Never changes the parser, sink, metadata or source values.
 public sealed class D406ReadService(IConfiguration configuration)
 {
+    private static readonly IReadOnlyDictionary<string, string[]> MonetaryFields = new Dictionary<string, string[]>
+    {
+        ["D406_GL_LINE"] = ["DEBIT_AMOUNT", "CREDIT_AMOUNT", "TAX_BASE", "TAX_AMOUNT"],
+        ["D406_GL_TAX_INFORMATION"] = ["TAX_BASE", "TAX_AMOUNT"],
+        ["D406_INVOICE_LINE"] = ["LINE_AMOUNT", "TAX_BASE", "TAX_AMOUNT"],
+        ["D406_PAYMENT_LINE"] = ["AMOUNT", "TAX_AMOUNT"]
+    };
     public async Task<IReadOnlyDictionary<string, long>> ModuleCountsAsync(Guid runId, CancellationToken ct)
     {
         if (runId == Guid.Empty) throw new ArgumentException("Invalid RunId.", nameof(runId));
@@ -83,6 +90,19 @@ WHERE r.RDB$RELATION_NAME=@table ORDER BY r.RDB$FIELD_POSITION",c))
         long total;
         await using(var cmd=new FbCommand($"SELECT COUNT(*) FROM {spec.Table} WHERE {where}",c))
         { Bind(cmd);total=Convert.ToInt64(await cmd.ExecuteScalarAsync(ct)); }
+        var totals=new Dictionary<string,decimal>();
+        if(MonetaryFields.TryGetValue(spec.Table,out var monetaryFields))
+        {
+            var fields=monetaryFields.Where(columns.Contains).ToArray();
+            if(fields.Length>0)
+            {
+                await using var cmd=new FbCommand($"SELECT {string.Join(",",fields.Select(x=>$"SUM({x})"))} FROM {spec.Table} WHERE {where}",c);
+                Bind(cmd);
+                await using var r=await cmd.ExecuteReaderAsync(ct);
+                if(await r.ReadAsync(ct))
+                    for(var i=0;i<fields.Length;i++) totals[fields[i]]=r.IsDBNull(i)?0m:Convert.ToDecimal(r.GetValue(i));
+            }
+        }
         var direction=query.Desc?"DESC":"ASC";
         var order=sort==tie?$"{sort} {direction}":$"{sort} {direction},{tie} ASC";
         var rows=new List<D406Row>();
@@ -96,6 +116,6 @@ WHERE r.RDB$RELATION_NAME=@table ORDER BY r.RDB$FIELD_POSITION",c))
                 rows.Add(D406RowFactory.Create(spec.Table,query.RunId,cells));
             }
         }
-        return new(columns,rows,total);
+        return new(columns,rows,total,totals);
     }
 }

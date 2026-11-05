@@ -2,7 +2,11 @@ using System.Globalization;
 namespace SAFTValidator.Api.D406Ui;
 public sealed record DesktopColumn(string DesktopName,string Caption,string Source,string? RawField,int Order,string Format);
 public sealed record D406Query(Guid RunId,string Tab,int Skip=0,int Take=50,string Search="",string Sort="",bool Desc=false,long? Parent=null);
-public sealed record D406Page(IReadOnlyList<string> Columns,IReadOnlyList<D406Row> Rows,long Total);
+public sealed record D406Page(IReadOnlyList<string> Columns,IReadOnlyList<D406Row> Rows,long Total,IReadOnlyDictionary<string,decimal> Totals)
+{
+    public D406Page(IReadOnlyList<string> columns,IReadOnlyList<D406Row> rows,long total)
+        : this(columns,rows,total,new Dictionary<string,decimal>()) { }
+}
 public sealed record RunContext(Guid RunId,string Status,string Stage,string FileName,string? RegistrationNo,int? Period,int? Year);
 public static class CellText
 {
