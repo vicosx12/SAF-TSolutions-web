@@ -129,12 +129,37 @@ public static class InvoiceCorrelation
         return new(d394, d390);
     }
 
-    /// <summary>Replacement for desktop _CNP_CUI_T (its source is missing from the archives, see Lipsa_fisiere.PRG).</summary>
+    /// <summary>Port of desktop _CNP_CUI_T. _CNP/_CUI are not in the archives; they use the official control-digit rules.</summary>
     public static string CnpCuiType(string? code)
     {
         var c = (code ?? "").Trim();
-        if (c.Length == 0 || !c.All(char.IsAsciiDigit)) return "";
-        return c.Length == 13 ? "CNP" : c.Length <= 10 ? "CUI" : "";
+        if (c.Any(ch => !char.IsAsciiDigit(ch) && ch != '*')) return "";
+        if (c.Length == 13 && IsCnp(c)) return "CNP";
+        if (c.Length is > 0 and < 13 && IsCui(c)) return "CUI";
+        return "";
+    }
+
+    public static bool IsCui(string c)
+    {
+        if (c.Length is < 2 or > 10 || !c.All(char.IsAsciiDigit)) return false;
+        const string key = "753217532";
+        var body = c[..^1].PadLeft(9, '0');
+        var sum = 0;
+        for (var i = 0; i < 9; i++) sum += (body[i] - '0') * (key[i] - '0');
+        var control = sum * 10 % 11;
+        if (control == 10) control = 0;
+        return control == c[^1] - '0';
+    }
+
+    public static bool IsCnp(string c)
+    {
+        if (c.Length != 13 || !c.All(char.IsAsciiDigit)) return false;
+        const string key = "279146358279";
+        var sum = 0;
+        for (var i = 0; i < 12; i++) sum += (c[i] - '0') * (key[i] - '0');
+        var control = sum % 11;
+        if (control == 10) control = 1;
+        return control == c[12] - '0';
     }
 
     private sealed class Agg

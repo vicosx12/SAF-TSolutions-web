@@ -33,9 +33,9 @@ public class InvoiceCorrelationTests
     [Fact]
     public void Domestic_sale_matches_d394_by_key_and_rounds()
     {
-        var r = Run([Op("L", "1", 19, "123", 100, 19)], [], Sale("00123", "310309", 60.4m, 11.4m), Sale("00123", "310309", 40m, 7.6m));
+        var r = Run([Op("L", "1", 19, "4221306", 100, 19)], [], Sale("004221306", "310309", 60.4m, 11.4m), Sale("004221306", "310309", 40m, 7.6m));
         var row = Assert.Single(r.D394);
-        Assert.Equal((100m, 19m, 0m, 0m, "", "00123", "CUI"), (row.Baza2, row.Tva2, row.BazaD, row.TvaD, row.Explicatie, row.Analitic, row.Cuit));
+        Assert.Equal((100m, 19m, 0m, 0m, "", "004221306", "CUI"), (row.Baza2, row.Tva2, row.BazaD, row.TvaD, row.Explicatie, row.Analitic, row.Cuit));
     }
 
     [Fact]
@@ -73,15 +73,19 @@ public class InvoiceCorrelationTests
     [Fact]
     public void Zero_rated_domestic_cui_sales_are_not_added()
     {
-        var r = Run([], [], Sale("00123", "310312", 100, 0));
+        var r = Run([], [], Sale("004221306", "310312", 100, 0));
         Assert.Empty(r.D394);
     }
 
     [Fact]
     public void Cnp_cui_type_by_length()
     {
-        Assert.Equal("CNP", InvoiceCorrelation.CnpCuiType("1800101123456"));
-        Assert.Equal("CUI", InvoiceCorrelation.CnpCuiType("6472592"));
+        Assert.Equal("CNP", InvoiceCorrelation.CnpCuiType("1960523460024"));
+        Assert.Equal("", InvoiceCorrelation.CnpCuiType("1960523460025"));
+        Assert.Equal("CUI", InvoiceCorrelation.CnpCuiType("4221306"));   // MFP, example from desktop __customerid
+        Assert.Equal("CUI", InvoiceCorrelation.CnpCuiType(" 6472592 "));
+        Assert.Equal("", InvoiceCorrelation.CnpCuiType("4221307"));
         Assert.Equal("", InvoiceCorrelation.CnpCuiType("DE123"));
+        Assert.Equal("", InvoiceCorrelation.CnpCuiType(""));
     }
 }
