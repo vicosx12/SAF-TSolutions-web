@@ -1,0 +1,92 @@
+@using SAFTValidator.Application.Declarations
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<GlaPanel> Logger
+
+@* Desktop page MasterFiles / GeneralLedgerAccounts (saft2_declaratie.scx, Masters.Conturi). *@
+<div class="gla-head">
+    <div class="gla-boxes">
+        <label>SID</label><input readonly value="@B(_head.Sid)" /><label>SIC</label><input readonly value="@B(_head.Sic)" /><input class="diff" readonly value="@B(_head.Sid-_head.Sic)" />
+        <label>RCD</label><input readonly value="@B(_head.Rcd)" /><label>RCC</label><input readonly value="@B(_head.Rcc)" /><input class="diff" readonly value="@B(_head.Rcd-_head.Rcc)" />
+        <label>SFD</label><input readonly value="@B(_head.Sfd)" /><label>SFC</label><input readonly value="@B(_head.Sfc)" /><input class="diff" readonly value="@B(_head.Sfd-_head.Sfc)" />
+    </div>
+    <div class="d300-options" role="radiogroup" aria-label="Clase">
+        <label><input type="radio" name="gla-clase" checked="@(_clase==0)" @onchange="()=>SetClase(0)" /> toate</label>
+        <label><input type="radio" name="gla-clase" checked="@(_clase==7)" @onchange="()=>SetClase(7)" /> clasele 1-7</label>
+        <label><input type="radio" name="gla-clase" checked="@(_clase==8)" @onchange="()=>SetClase(8)" /> clasele 8-9</label>
+    </div>
+    <div class="d300-options">
+        <label><input type="checkbox" checked="@_rulaje" @onchange="e=>_rulaje=e.Value is true" /> Numai conturile care au rulaje</label>
+        <label><input type="checkbox" checked="@_plusuri" @onchange="e=>_plusuri=e.Value is true" /> Numai conturile cu plusuri</label>
+        <label><input type="checkbox" checked="@_diferente" @onchange="e=>_diferente=e.Value is true" /> Numai conturile cu diferente</label>
+        <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
+    </div>
+    @if (ProblemCount > 0) { <button type="button" class="gla-errors" @onclick="()=>OnlyProblems=true">Erori: @ProblemCount</button> }
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_rows is not null)
+{
+    <div class="d300-grid gla-grid">
+        <table>
+            <thead><tr>@foreach (var c in Columns){<th class="@(c.Money?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in Visible)
+            {
+                <tr class="@(r.ESintetic?"syn":"") @(r.Explicatie.Length>0?"diff":"")">
+                    @foreach (var c in Columns){<td class="@(c.Money?"num":"") @(c.Yellow is not null && c.Yellow(r)?"yellow":"")">@c.Value(r)</td>}
+                </tr>
+            }
+            </tbody>
+            <tfoot><tr>@foreach (var c in Columns){<td class="@(c.Money?"num":"")">@(c.Caption=="* Description" ? $"Total :{FooterRows.Count()} inreg." : c.Total is null ? "" : N(FooterRows.Sum(c.Total)))</td>}</tr></tfoot>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private IReadOnlyList<GlaRow>? _rows;
+    private string? _error;
+    private bool _busy, _rulaje, _plusuri, _diferente;
+    private int _clase;
+    private GlaTotals _head = new(0, 0, 0, 0, 0, 0);
+
+    private static readonly System.Globalization.CultureInfo Us = System.Globalization.CultureInfo.InvariantCulture;
+    private static string N(decimal v) => v.ToString("#,##0.00", Us);
+    private static string Z(decimal v) => v == 0 ? "" : N(v);
+    private static string B(decimal v) => v.ToString("0.00", Us);
+
+    private sealed record Col(string Caption, Func<GlaRow, string> Value, bool Money = false, Func<GlaRow, decimal>? Total = null, Func<GlaRow, bool>? Yellow = null);
+    private static Col M(string caption, Func<GlaRow, decimal> f, bool zeroAsBlank = true, Func<GlaRow, bool>? yellow = null) =>
+        new(caption, r => zeroAsBlank ? Z(f(r)) : N(f(r)), true, f, yellow);
+    // Order, captions and Format "Z" as in GridGeneralLedgerAccounts; only SID shows zero values.
+    private static readonly Col[] Columns =
+    [
+        new("* AccountID", r => r.AccountId), new("StandardID", r => r.StandardId), new("* Description", r => r.Denumire),
+        M("* SID", r => r.Sid, zeroAsBlank: false), M("* SIC", r => r.Sic), M("RCD", r => r.Rcd), M("RCC", r => r.Rcc),
+        M("* SFD", r => r.Sfd), M("* SFC", r => r.Sfc), M("NCD", r => r.Ncd), M("NCC", r => r.Ncc), M("PCD", r => r.Pcd), M("PCC", r => r.Pcc),
+        M("FCD", r => r.Fcd), M("FCC", r => r.Fcc), M("DCD", r => r.Dcd, yellow: r => r.Dcd != 0), M("DCC", r => r.Dcc, yellow: r => r.Dcc != 0),
+        new("Explicatie", r => r.Explicatie), new("Tip", r => r.AccountType), new("Data creare", _ => ""),
+    ];
+
+    private int ProblemCount => _rows?.Count(r => r.Explicatie.Length > 0) ?? 0;
+    // Clase.Click filter.
+    private IEnumerable<GlaRow> Visible => (_rows ?? []).Where(r =>
+        (!_rulaje || r.Sid != 0 || r.Sic != 0 || r.Sfd != 0 || r.Sfc != 0) &&
+        (!_plusuri || r.Ncd != 0 || r.Ncc != 0) &&
+        (!_diferente || r.Dcd != 0 || r.Dcc != 0) &&
+        (!OnlyProblems || r.Explicatie.Length > 0) &&
+        (_clase switch { 7 => !r.Clasa8, 8 => r.Clasa8, _ => true }));
+    // GridFooter1.CalcTotal('GeneralLedgerAccounts.eSintetic=.T.') with TotalSintetice = Da (desktop default).
+    private IEnumerable<GlaRow> FooterRows => Visible.Where(r => r.ESintetic);
+
+    private void SetClase(int clase) { _clase = clase; _head = GeneralLedgerAccountsCalculation.Totals(_rows ?? [], clase); }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _busy = true; _error = null;
+        try { _rows = await Declarations.GeneralLedgerAccountsAsync(RunId, CancellationToken.None); SetClase(_clase); }
+        catch (Exception ex) { _error = "Conturile nu au putut fi calculate. Verifica logul API."; Logger.LogError(ex, "GLA calculation failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+}

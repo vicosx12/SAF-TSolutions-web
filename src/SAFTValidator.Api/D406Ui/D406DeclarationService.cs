@@ -70,6 +70,52 @@ WHERE l.RUN_ID=@run ORDER BY i.SOURCE_ORDINAL,l.SOURCE_ORDINAL", c))
         return new(f394, f390, result);
     }
 
+    public async Task<IReadOnlyList<GlaRow>> GeneralLedgerAccountsAsync(Guid runId, CancellationToken ct)
+    {
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        var run = runId.ToString();
+        var accounts = new List<AccountInput>();
+        await using (var cmd = new FbCommand(@"SELECT ACCOUNT_ID,DESCRIPTION,STANDARD_ACCOUNT_ID,ACCOUNT_TYPE,OPENING_DEBIT,OPENING_CREDIT,CLOSING_DEBIT,CLOSING_CREDIT
+FROM D406_ACCOUNT WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c))
+        {
+            cmd.Parameters.AddWithValue("@run", run);
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+            {
+                string? S(int i) => r.IsDBNull(i) ? null : r.GetString(i);
+                decimal D(int i) => r.IsDBNull(i) ? 0m : Convert.ToDecimal(r.GetValue(i));
+                accounts.Add(new(S(0) ?? "", S(1), S(2), S(3), D(4), D(5), D(6), D(7)));
+            }
+        }
+        var moves = new Dictionary<string, (decimal Rcd, decimal Rcc, decimal Fcd, decimal Fcc, decimal Pcd, decimal Pcc)>(StringComparer.Ordinal);
+        var referenced = new List<string>();
+        async Task Sum(string sql, Action<string, decimal, decimal> apply)
+        {
+            await using var cmd = new FbCommand(sql, c);
+            cmd.Parameters.AddWithValue("@run", run);
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+            {
+                var id = r.IsDBNull(0) ? "" : r.GetString(0).Trim();
+                referenced.Add(id);
+                apply(id, r.IsDBNull(1) ? 0m : Convert.ToDecimal(r.GetValue(1)), r.IsDBNull(2) ? 0m : Convert.ToDecimal(r.GetValue(2)));
+            }
+        }
+        (decimal, decimal, decimal, decimal, decimal, decimal) Get(string id) => moves.TryGetValue(id, out var m) ? m : default;
+        // DC as in prelucrare.prg 705-720: the CreditAmount update runs last, so it wins when both elements exist.
+        await Sum(@"SELECT ACCOUNT_ID, SUM(CASE WHEN COALESCE(CREDIT_AMOUNT,0)<>0 THEN 0 ELSE DEBIT_AMOUNT END), SUM(CASE WHEN COALESCE(CREDIT_AMOUNT,0)<>0 THEN CREDIT_AMOUNT ELSE 0 END)
+FROM D406_GL_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID", (id, d, cr) => { var m = Get(id); moves[id] = (m.Item1 + d, m.Item2 + cr, m.Item3, m.Item4, m.Item5, m.Item6); });
+        // Achizitii + Vanzari: FCD from lines with indicator C, FCC from D (Amount + TaxAmount).
+        await Sum(@"SELECT i.ACCOUNT_ID, SUM(CASE WHEN l.DEBIT_CREDIT_IND='C' THEN COALESCE(l.LINE_AMOUNT,0)+COALESCE(l.TAX_AMOUNT,0) ELSE 0 END),
+SUM(CASE WHEN l.DEBIT_CREDIT_IND='D' THEN COALESCE(l.LINE_AMOUNT,0)+COALESCE(l.TAX_AMOUNT,0) ELSE 0 END)
+FROM D406_INVOICE i LEFT JOIN D406_INVOICE_LINE l ON l.RUN_ID=i.RUN_ID AND l.INVOICE_SOURCE_ORDINAL=i.SOURCE_ORDINAL
+WHERE i.RUN_ID=@run GROUP BY i.ACCOUNT_ID", (id, d, cr) => { var m = Get(id); moves[id] = (m.Item1, m.Item2, m.Item3 + d, m.Item4 + cr, m.Item5, m.Item6); });
+        await Sum(@"SELECT ACCOUNT_ID, SUM(CASE WHEN DEBIT_CREDIT_IND='C' THEN AMOUNT ELSE 0 END), SUM(CASE WHEN DEBIT_CREDIT_IND='D' THEN AMOUNT ELSE 0 END)
+FROM D406_PAYMENT_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID", (id, d, cr) => { var m = Get(id); moves[id] = (m.Item1, m.Item2, m.Item3, m.Item4, m.Item5 + d, m.Item6 + cr); });
+        var movements = moves.ToDictionary(x => x.Key, x => new AccountMovements(x.Value.Rcd, x.Value.Rcc, x.Value.Fcd, x.Value.Fcc, x.Value.Pcd, x.Value.Pcc), StringComparer.Ordinal);
+        return GeneralLedgerAccountsCalculation.Compute(accounts, movements, referenced);
+    }
+
     private static async Task<(string? FileName, System.Xml.Linq.XDocument? Xml)> DeclarationAsync(FbConnection c, Guid runId, string kind, CancellationToken ct)
     {
         await using var cmd = new FbCommand("SELECT FILE_NAME, CONTENT FROM D406_DECLARATION WHERE RUN_ID=@run AND KIND=@kind", c);
@@ -122,10 +168,31 @@ WHERE t.RUN_ID=@run", c))
         return new(fileName, declaration, D300Correlation.Compute(declaration, header.Start, tax, accounts, VatReference.Desktop));
     }
 
+    private static volatile bool _schemaReady;
+
+    /// <summary>Applies database/023_d406_declaration.sql when the table is missing, so existing databases keep working.</summary>
+    private static async Task EnsureSchemaAsync(FbConnection c, CancellationToken ct)
+    {
+        if (_schemaReady) return;
+        await using (var check = new FbCommand("SELECT COUNT(*) FROM RDB$RELATIONS WHERE RDB$RELATION_NAME='D406_DECLARATION'", c))
+        {
+            if (Convert.ToInt32(await check.ExecuteScalarAsync(ct)) == 0)
+            {
+                await using var create = new FbCommand(@"CREATE TABLE D406_DECLARATION (
+    ID CHAR(36) NOT NULL PRIMARY KEY, RUN_ID CHAR(36) NOT NULL, KIND VARCHAR(8) NOT NULL, FILE_NAME VARCHAR(260),
+    UPLOADED_AT TIMESTAMP NOT NULL, CONTENT BLOB SUB_TYPE BINARY NOT NULL, CONSTRAINT UQ_D406_DECLARATION UNIQUE (RUN_ID, KIND))", c);
+                try { await create.ExecuteNonQueryAsync(ct); }
+                catch (FbException ex) when (ex.Message.Contains("already exists", StringComparison.OrdinalIgnoreCase)) { }
+            }
+        }
+        _schemaReady = true;
+    }
+
     private static string Cui(string value) => value.Trim().ToUpperInvariant().Replace("RO", "");
 
     private static async Task<(string Cui, DateOnly Start, DateOnly End)> HeaderAsync(FbConnection c, Guid runId, CancellationToken ct)
     {
+        await EnsureSchemaAsync(c, ct);
         await using var cmd = new FbCommand("SELECT REGISTRATION_NO,PERIOD_START,PERIOD_START_YEAR,PERIOD_END,PERIOD_END_YEAR FROM D406_HEADER WHERE RUN_ID=@run", c);
         cmd.Parameters.AddWithValue("@run", runId.ToString());
         await using var r = await cmd.ExecuteReaderAsync(ct);

@@ -19,3 +19,13 @@ for name, rows in [('safttva.json', saft_rows), ('tiptva.json', tip_rows)]:
     with open(f'{out}/{name}', 'w', encoding='utf-8') as f:
         json.dump(rows, f, ensure_ascii=False, indent=0)
 print(len(saft_rows), len(tip_rows))
+
+# Chart of accounts used by saft_import_calcule.prg (AccountType, AccountDescription, eSintetic/eAnalitic).
+with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(src) as z:
+    z.extract('dbf/PlanCont.DBF', tmp)
+    plan = read(f'{tmp}/dbf/PlanCont.DBF')
+plan_rows = [{'Cont': r['CONT'].strip(), 'Csa': int(r['CSA']), 'Apb': int(r['APB']), 'Implicit': r['IMPLICIT'],
+              'Scua': r['SCUA'], 'Denumire': r['DENUMIRE'].strip()} for r in plan]
+with open(f'{out}/plancont.json', 'w', encoding='utf-8') as f:
+    json.dump(plan_rows, f, ensure_ascii=False, indent=0)
+print(len(plan_rows))
