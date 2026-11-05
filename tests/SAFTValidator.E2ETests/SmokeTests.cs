@@ -45,6 +45,24 @@ public sealed class SmokeTests :
     }
 
     [Fact]
+    public void Desktop_page_frames_match_vfp_order()
+    {
+        var layout = SAFTValidator.Api.D406Ui.D406DesktopLayout.Top;
+        Assert.Equal(new[] { "D406", "MasterFiles", "GeneralLedgerEntries", "SourceDocuments", "Correlations", "Settings" }, layout.Select(x => x.Caption));
+        Assert.Equal(new[] { "SalesInvoices", "PurchaseInvoices", "Payments", "MovementOfGoods", "AssetTransactions" }, layout[3].Children.Select(x => x.Caption));
+        Assert.Equal("GeneralLedgerAccounts", layout[1].Children[0].Caption);
+        Assert.Equal(11, layout[1].Children.Count);
+
+        var gl = SAFTValidator.Api.D406Ui.D406DesktopLayout.Active("gl-tax", null, null);
+        Assert.Equal("GeneralLedgerEntries", gl.Top.Caption);
+        var purchaseLines = SAFTValidator.Api.D406Ui.D406DesktopLayout.Active("invoice-lines", "purchases", null);
+        Assert.Equal("PurchaseInvoices", purchaseLines.Sub!.Caption);
+        var pending = SAFTValidator.Api.D406Ui.D406DesktopLayout.Active("accounts", null, "Correlations/D394");
+        Assert.Equal("D394", pending.Sub!.Caption);
+        Assert.False(SAFTValidator.Api.D406Ui.D406DesktopLayout.IsKnownSection("SourceDocuments/SalesInvoices"));
+    }
+
+    [Fact]
     public async Task Health_is_ok()
     {
         var ct =

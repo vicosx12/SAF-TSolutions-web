@@ -17,6 +17,8 @@
         <MudTextField T="string" Label="Deschide alt RunId" @bind-Value="_runInput" />
         <MudButton OnClick="OpenRun" Disabled="_busy">Deschide</MudButton>
     </MudPaper>
+    @if (ActivePage.Top.Caption == "D406")
+    {
     <MudPaper Class="pa-3 my-3">
         <MudText Typo="Typo.h6">Sumar date importate</MudText>
         <MudText Typo="Typo.body2">Numărări din înregistrările persistate pentru acest RunId; erorile de import și corelările fiscale nu sunt disponibile în această vizualizare.</MudText>
@@ -49,18 +51,30 @@
             Numărul de linii este disponibil în modulele cu grid-uri de detalii. Verificarea corelărilor și erorile aferente nu sunt implementate.
         </MudAlert>
     </MudPaper>
-    <nav class="d406-nav" aria-label="Date D406">
-        @foreach (var group in D406Catalog.All.GroupBy(x=>x.Group))
+    }
+    <nav class="d406-tabs" aria-label="Pagini SAF-T">
+        @foreach (var top in D406DesktopLayout.Top)
         {
-            <div class="d406-group"><strong>@group.Key</strong>
-            @foreach(var item in group)
-            {
-                <MudButton Variant="@(Spec.Key==item.Key?Variant.Filled:Variant.Text)" Color="Color.Primary"
-                           OnClick="@(()=>SwitchTab(item.Key))">@item.Label</MudButton>
-            }
-            </div>
+            <button type="button" class="@(ActivePage.Top==top?"active":"")" aria-current="@(ActivePage.Top==top?"page":null)" @onclick="()=>OpenPage(top,null)">@top.Caption</button>
         }
     </nav>
+    @if (ActivePage.Top.Children.Count > 0)
+    {
+        <nav class="d406-tabs d406-subtabs" aria-label="@ActivePage.Top.Caption">
+            @foreach (var sub in ActivePage.Top.Children)
+            {
+                <button type="button" class="@SubTabClass(sub)" aria-current="@(ActivePage.Sub==sub?"page":null)" @onclick="()=>OpenPage(ActivePage.Top,sub)">@sub.Caption</button>
+            }
+        </nav>
+    }
+    @if (Section is not null)
+    {
+        <MudAlert Severity="Severity.Warning" Class="my-3">
+            Pagina desktop „@Section” nu este încă implementată în versiunea web. Nu sunt afișate date sau rezultate simulate.
+        </MudAlert>
+    }
+    else
+    {
     <MudAlert Severity="Severity.Info" Dense="true" Class="my-3">
         Date raw fara deduplicare. Coloanele calculate desktop nemapate sunt enumerate mai jos, nu simulate.
     </MudAlert>
@@ -147,6 +161,7 @@
             </tbody></table>
         </details>
     }
+    }
 </div>
 @code {
     [Parameter] public Guid RunId {get;set;}
@@ -161,6 +176,9 @@
     [SupplyParameterFromQuery(Name="view")] public string? View {get;set;}
     [SupplyParameterFromQuery(Name="origin")] public string? Origin {get;set;}
     [SupplyParameterFromQuery(Name="hidden")] public string? Hidden {get;set;}
+    [SupplyParameterFromQuery(Name="section")] public string? SectionParam {get;set;}
+    private string? Section => SectionParam is not null && D406DesktopLayout.IsKnownSection(SectionParam) ? SectionParam : null;
+    private (DesktopPage Top, DesktopPage? Sub) ActivePage => D406DesktopLayout.Active(Spec.Key, Origin, Section);
     private D406Page _page=new([],[],0);
     private RunContext? _context;
     private IReadOnlyDictionary<string,long>? _counts;
@@ -198,6 +216,7 @@
             try { var counts=await Reader.ModuleCountsAsync(RunId,token); if(version==_version) _counts=counts; }
             catch(OperationCanceledException){throw;}
             catch(Exception ex){ if(version==_version){_countsError="Sumarul indisponibil.";Logger.LogError(ex,"D406 summary read failed for {RunId}",RunId);} }
+            if(Section is not null){if(version==_version)_context=context;return;}
             var page=await Reader.ReadAsync(new(RunId,Spec.Key,SafeSkip,SafeTake,SearchText??"",Sort??"",Desc,Parent),token);
             if(version!=_version)return;
             _context=context;_page=page;
@@ -220,11 +239,22 @@
             ["search"]=reset?"":search??SearchText??"",["sort"]=reset?"":sort??Sort??"",["desc"]=reset?false:desc??Desc,
             ["parent"]=reset||clearParent?null:parent??Parent,
             ["selected"]=reset||clearSelected?null:selected??Selected,
-            ["hidden"]=hidden??Hidden??"",["view"]=View??"raw",["origin"]=reset?null:Origin
+            ["hidden"]=hidden??Hidden??"",["view"]=View??"raw",["origin"]=reset?null:Origin,["section"]=null
         };
         Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(values));
     }
+    private string SubTabClass(DesktopPage sub)=>(ActivePage.Sub==sub?"active":"")+(sub.Key is null?" pending":"");
     private void SwitchTab(string tab)=>Go(tab:tab,reset:true,hidden:"");
+    private void OpenPage(DesktopPage top,DesktopPage? sub)
+    {
+        // A page frame opens on its first sub-page, as the desktop PageOrder does.
+        var target=sub??top.Children.FirstOrDefault();
+        var key=target?.Key??(target is null?top.Key:null);
+        if(key is not null){SwitchTab(key);return;}
+        var section=target is null?top.Caption:target.Path(top);
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(new Dictionary<string,object?>{
+            ["tab"]=Spec.Key,["section"]=section,["skip"]=0,["search"]="",["sort"]="",["desc"]=false,["parent"]=null,["selected"]=null,["hidden"]="",["origin"]=null}));
+    }
     private void ToggleView()=>Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("view",View=="desktop"?"raw":"desktop"));
     private void Search()=>Go(skip:0,search:_searchInput,clearSelected:true);
     private void Reset()=>Go(reset:true);
