@@ -115,6 +115,7 @@ public sealed record GlLineRow : D406Row {
  public long? SOURCE_ORDINAL {get;init;}
  public long? TRANSACTION_SOURCE_ORDINAL {get;init;}
 }
+public sealed record GlTaxRow : D406Row { }
 public sealed record InvoiceRow : D406Row {
  public string? ID {get;init;}
  public string? RUN_ID {get;init;}
@@ -185,6 +186,7 @@ public static class D406RowFactory {
    "D406_PRODUCT" => new ProductRow(),
    "D406_GL_TRANSACTION" => new GlTransactionRow(),
    "D406_GL_LINE" => new GlLineRow(),
+   "D406_GL_TAX_INFORMATION" => new GlTaxRow(),
    "D406_INVOICE" => new InvoiceRow(),
    "D406_INVOICE_LINE" => new InvoiceLineRow(),
    "D406_PAYMENT" => new PaymentRow(),
@@ -198,7 +200,7 @@ public static class D406RowFactory {
   }
   long? Ord(string key) => cells.TryGetValue(key,out var v) && v is not null ? Convert.ToInt64(v) : null;
   var source = Ord("SOURCE_ORDINAL");
-  var parent = Ord("TRANSACTION_SOURCE_ORDINAL") ?? Ord("INVOICE_SOURCE_ORDINAL") ?? Ord("PAYMENT_SOURCE_ORDINAL");
+  var parent = Ord("GL_LINE_SOURCE_ORDINAL") ?? Ord("TRANSACTION_SOURCE_ORDINAL") ?? Ord("INVOICE_SOURCE_ORDINAL") ?? Ord("PAYMENT_SOURCE_ORDINAL");
   return row with { RunId=runId, SourceOrdinal=source, ParentOrdinal=parent, Identity=source?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? runId.ToString(), Cells=cells };
  }
 }

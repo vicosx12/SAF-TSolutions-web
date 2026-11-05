@@ -60,6 +60,32 @@
         </details>
     }
     <D406DataGrid @key="Spec.Key" TRow="D406Row" Rows="_page.Rows" Columns="VisibleColumns" Selected="@Selected" OnSelect="SelectRow" />
+    @if (ShowsInvoiceDetails && _selected?.SourceOrdinal is long invoiceOrdinal)
+    {
+        <MudPaper Class="pa-3 my-3">
+            <MudText Typo="Typo.h6">Linii factură · ordinal @invoiceOrdinal</MudText>
+            @if (_detailBusy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+            @if (_detailError is not null){<MudAlert Severity="Severity.Error">@_detailError</MudAlert>}
+            <D406DataGrid @key="invoiceOrdinal" TRow="D406Row" Rows="_invoicePage.Rows" Columns="DetailColumns(_invoicePage)" />
+            @DetailPager(_invoicePage,"invoice")
+        </MudPaper>
+    }
+    @if (Spec.Key == "transactions" && _selected?.SourceOrdinal is long transactionOrdinal)
+    {
+        <MudPaper Class="pa-3 my-3">
+            <MudText Typo="Typo.h6">Linii contabile · tranzactie @transactionOrdinal</MudText>
+            @if (_detailBusy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+            @if (_detailError is not null){<MudAlert Severity="Severity.Error">@_detailError</MudAlert>}
+            <D406DataGrid @key="transactionOrdinal" TRow="D406Row" Rows="_glPage.Rows" Columns="DetailColumns(_glPage)" Selected="@_glSelected?.Identity" OnSelect="SelectGlLine" />
+            @DetailPager(_glPage,"gl")
+            @if (_glSelected?.SourceOrdinal is long glOrdinal)
+            {
+                <MudText Typo="Typo.h6" Class="mt-4">Subdetalii taxe · linie @glOrdinal</MudText>
+                <D406DataGrid @key="glOrdinal" TRow="D406Row" Rows="_taxPage.Rows" Columns="DetailColumns(_taxPage)" />
+                @DetailPager(_taxPage,"tax")
+            }
+        </MudPaper>
+    }
     <div class="d406-toolbar">
         <MudButton OnClick="Previous" Disabled="@(_busy || SafeSkip==0)">Anterior</MudButton>
         <span>@RangeText</span>
@@ -69,7 +95,7 @@
     {
         <MudPaper Class="pa-3 my-3">
             <MudText Typo="Typo.h6">Rand selectat · ordinal @_selected.SourceOrdinal</MudText>
-            @if (D406Catalog.Child(Spec.Key) is not null && _selected.SourceOrdinal.HasValue)
+            @if (D406Catalog.Child(Spec.Key) is not null && _selected.SourceOrdinal.HasValue && !ShowsInvoiceDetails && Spec.Key!="transactions")
             {
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenChildren">Deschide liniile acestei aparitii</MudButton>
             }
@@ -124,6 +150,7 @@
     private async Task Load()
     {
         var version=++_version;
+        _detailVersion++;_detailCts?.Cancel();_detailCts?.Dispose();_detailCts=null;_detailBusy=false;ClearDetailPages();
         _cts?.Cancel();_cts?.Dispose();_cts=new();var token=_cts.Token;
         _busy=true;_error=null;_selected=null;_page=new([],[],0);
         _runInput=RunId.ToString();_searchInput=SearchText??"";
@@ -135,6 +162,7 @@
             if(version!=_version)return;
             _context=context;_page=page;
             _selected=page.Rows.FirstOrDefault(r=>r.Identity==Selected);
+            if (_selected is not null) await LoadDetails(_selected);
         }
         catch(OperationCanceledException){}
         catch(Exception ex)
@@ -168,7 +196,73 @@
     private void ToggleDirection()=>Go(skip:0,desc:!Desc,clearSelected:true);
     private void ToggleColumn(string column,ChangeEventArgs e)
     {if(e.Value is true)_hidden.Remove(column);else _hidden.Add(column);Go(hidden:string.Join(',',_hidden.OrderBy(x=>x)));}
-    private void SelectRow(D406Row row)=>Go(selected:row.Identity);
+    private void SelectRow(D406Row row) => Go(selected:row.Identity);
+
+    private bool ShowsInvoiceDetails=>Spec.Key is "sales" or "purchases";
+    private D406Page _invoicePage=new([],[],0),_glPage=new([],[],0),_taxPage=new([],[],0);
+    private D406Row? _glSelected;
+    private bool _detailBusy;
+    private string? _detailError;
+    private CancellationTokenSource? _detailCts;
+    private long _detailVersion;
+    private int _invoiceSkip,_glSkip,_taxSkip;
+    private IReadOnlyList<DisplayColumn> DetailColumns(D406Page page)=>page.Columns.Select(c=>new DisplayColumn(c,c,c)).ToArray();
+    private void ClearDetailPages(){_invoicePage=new([],[],0);_glPage=new([],[],0);_taxPage=new([],[],0);_glSelected=null;_invoiceSkip=_glSkip=_taxSkip=0;_detailError=null;}
+    private async Task LoadDetails(D406Row row)
+    {
+        ClearDetailPages();
+        if(row.SourceOrdinal is not long ordinal || !(ShowsInvoiceDetails||Spec.Key=="transactions"))return;
+        var version=++_detailVersion;_detailCts?.Cancel();_detailCts?.Dispose();_detailCts=new();var ct=_detailCts.Token;
+        _detailBusy=true;_detailError=null;
+        try
+        {
+            if(ShowsInvoiceDetails)
+            {
+                var page=await Reader.ReadAsync(new(RunId,"invoice-lines",0,SafeTake,"","",false,ordinal),ct);
+                if(version!=_detailVersion)return;
+                _invoicePage=page;
+            }
+            else
+            {
+                var page=await Reader.ReadAsync(new(RunId,"gl-lines",0,SafeTake,"","",false,ordinal),ct);
+                if(version!=_detailVersion)return;
+                _glPage=page;
+            }
+        }
+        catch(OperationCanceledException){}
+        catch(Exception ex){if(version==_detailVersion){_detailError="Nu s-au putut incarca detaliile.";Logger.LogError(ex,"D406 detail read failed for {RunId}",RunId);}}
+        finally{if(version==_detailVersion)_detailBusy=false;}
+    }
+    private async Task SelectGlLine(D406Row row)
+    {
+        _glSelected=row;_taxPage=new([],[],0);_taxSkip=0;
+        await LoadDetailPage("gl-tax",row.SourceOrdinal,_taxSkip,"tax");
+    }
+    private async Task LoadDetailPage(string tab,long? parent,int skip,string level)
+    {
+        if(parent is not long ordinal)return;
+        var version=++_detailVersion;_detailCts?.Cancel();_detailCts?.Dispose();_detailCts=new();var ct=_detailCts.Token;_detailBusy=true;
+        try
+        {
+            var page=await Reader.ReadAsync(new(RunId,tab,skip,SafeTake,"","",false,ordinal),ct);
+            if(version!=_detailVersion)return;
+            if(level=="invoice")_invoicePage=page;else if(level=="gl")_glPage=page;else _taxPage=page;
+        }
+        catch(OperationCanceledException){}
+        catch(Exception ex){if(version==_detailVersion){_detailError="Nu s-au putut incarca detaliile.";Logger.LogError(ex,"D406 detail read failed for {RunId}",RunId);}}
+        finally{if(version==_detailVersion)_detailBusy=false;}
+    }
+    private Task PageDetail(string level,int delta)
+    {
+        if(level=="invoice"){_invoiceSkip=Math.Max(0,_invoiceSkip+delta*SafeTake);return LoadDetailPage("invoice-lines",_selected?.SourceOrdinal,_invoiceSkip,level);}
+        if(level=="gl"){_glSkip=Math.Max(0,_glSkip+delta*SafeTake);return LoadDetailPage("gl-lines",_selected?.SourceOrdinal,_glSkip,level);}
+        _taxSkip=Math.Max(0,_taxSkip+delta*SafeTake);return LoadDetailPage("gl-tax",_glSelected?.SourceOrdinal,_taxSkip,level);
+    }
+    private RenderFragment DetailPager(D406Page page,string level)=>@<div class="d406-toolbar">
+        <MudButton OnClick="@(()=>PageDetail(level,-1))" Disabled="@(_detailBusy || (level=="invoice"?_invoiceSkip:level=="gl"?_glSkip:_taxSkip)==0)">Anterior</MudButton>
+        <span>@(page.Total==0?"0 randuri":$"{(level=="invoice"?_invoiceSkip:level=="gl"?_glSkip:_taxSkip)+1}–{(level=="invoice"?_invoiceSkip:level=="gl"?_glSkip:_taxSkip)+page.Rows.Count} din {page.Total}")</span>
+        <MudButton OnClick="@(()=>PageDetail(level,1))" Disabled="@(_detailBusy || (level=="invoice"?_invoiceSkip:level=="gl"?_glSkip:_taxSkip)+SafeTake>=page.Total)">Urmator</MudButton>
+    </div>;
     private void OpenChildren()
     {
         if(_selected?.SourceOrdinal is not long ordinal || D406Catalog.Child(Spec.Key) is not string child)return;

@@ -1,4 +1,4 @@
-﻿using FirebirdSql.Data.FirebirdClient;
+using FirebirdSql.Data.FirebirdClient;
 using SAFTValidator.Application.D406;
 using SAFTValidator.Infrastructure.D406;
 using System;
@@ -28,19 +28,26 @@ public static class D406Endpoints
             if (file.Length > 500_000_000)
                 return Results.BadRequest(new { error = "file exceeds 500 MB" });
 
+            var requestedRunId = form["runId"].ToString();
             var runId = Guid.NewGuid();
+            if (!string.IsNullOrWhiteSpace(requestedRunId))
+            {
+                if (!Guid.TryParse(requestedRunId, out runId) || runId == Guid.Empty)
+                    return Results.BadRequest(new { error = "Invalid runId." });
+            }
             var cs = Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")
                 ?? config.GetConnectionString("Default")
                 ?? throw new InvalidOperationException("Firebird connection is not configured.");
-
-            progress.Start(runId);
-            string sha;
-            await using (var hashStream = file.OpenReadStream())
-                sha = Convert.ToHexString(await SHA256.HashDataAsync(hashStream, ct))
-                    .ToLowerInvariant();
+            if (!progress.TryStart(runId, out _))
+                return Results.Conflict(new { runId, error = "This runId has already been used." });
 
             try
             {
+                progress.Report(runId, "Calcul SHA-256", 0);
+                string sha;
+                await using (var hashStream = file.OpenReadStream())
+                    sha = Convert.ToHexString(await SHA256.HashDataAsync(hashStream, ct)).ToLowerInvariant();
+
                 await CreateImportMetadataAsync(
                     cs,
                     runId,
@@ -68,18 +75,14 @@ public static class D406Endpoints
                         progress,
                         500);
 
-                var parser =
-                    new D406StreamingParser(sink);
+                var parser = new D406StreamingParser(sink, (stage, current) => progress.Report(runId, stage, Total(current), current));
 
                 Console.Error.WriteLine(
                     $"D406 {runId}: parser starting.");
 
                 await using var importStream = file.OpenReadStream();
-                var counts =
-                    await parser.ParseAsync(
-                        runId,
-                        importStream,
-                        ct);
+                progress.Report(runId, "Parsing", 0);
+                var counts = await parser.ParseAsync(runId, importStream, ct);
 
                 var processed =
                     Total(counts);
@@ -94,6 +97,7 @@ public static class D406Endpoints
                     null,
                     ct);
 
+                progress.Complete(runId, counts);
                 return Results.Ok(new
                 {
                     runId,
@@ -114,6 +118,7 @@ public static class D406Endpoints
             }
             catch (Exception ex)
             {
+                progress.Fail(runId, "Import failed");
                 Console.Error.WriteLine("D406 IMPORT FAILURE");
                 Console.Error.WriteLine(ex.ToString());
                 await UpdateImportStateSafeAsync(

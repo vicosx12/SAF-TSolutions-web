@@ -1,4 +1,4 @@
-﻿using System.Data;using FirebirdSql.Data.FirebirdClient;using SAFTValidator.Application.D406;using SAFTValidator.Domain.D406;
+using System.Data;using FirebirdSql.Data.FirebirdClient;using SAFTValidator.Application.D406;using SAFTValidator.Domain.D406;
 namespace SAFTValidator.Infrastructure.D406;
 public sealed class FirebirdD406ImportSink(string connectionString,ID406ProgressStore progress,int batchSize=500):ID406ImportSink,IAsyncDisposable
 {
@@ -96,7 +96,7 @@ static string Short(string value)
         : value[..maximumLength] + "...";
 }
  static object Db(object? value)=>value switch{null=>DBNull.Value,DateOnly d=>d.ToDateTime(TimeOnly.MinValue),_=>value};
- public async ValueTask CompleteAsync(Guid runId,D406ImportCounts counts,CancellationToken ct){await Flush(ct);if(transaction is null)throw new InvalidOperationException("Import transaction is not active.");await transaction.CommitAsync(ct);progress.Complete(runId,counts);}
+ public async ValueTask CompleteAsync(Guid runId,D406ImportCounts counts,CancellationToken ct){await Flush(ct);if(transaction is null)throw new InvalidOperationException("Import transaction is not active.");await transaction.CommitAsync(ct);}
  public async ValueTask FailAsync(Guid runId,string error,CancellationToken ct){pending.Clear();if(transaction is not null)await transaction.RollbackAsync(ct);progress.Fail(runId,error);}
  public async ValueTask DisposeAsync(){if(transaction is not null)await transaction.DisposeAsync();if(connection is not null)await connection.DisposeAsync();}
 }

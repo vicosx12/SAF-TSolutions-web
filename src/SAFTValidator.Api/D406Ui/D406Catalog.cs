@@ -11,6 +11,7 @@ public static class D406Catalog {
  new("products","MasterFiles","Produse","D406_PRODUCT","GridProducts",null,null),
  new("transactions","GeneralLedgerEntries","Tranzactii","D406_GL_TRANSACTION","GridGeneralLedgerEntries",null,null),
  new("gl-lines","GeneralLedgerEntries","Linii contabile","D406_GL_LINE","GridGeneralLedgerEntriesLines",null,"TRANSACTION_SOURCE_ORDINAL"),
+ new("gl-tax","GeneralLedgerEntries","Detalii taxe linii contabile","D406_GL_TAX_INFORMATION",null,null,"GL_LINE_SOURCE_ORDINAL"),
  new("sales","SourceDocuments","Vanzari","D406_INVOICE","GridSalesInvoices","SIDE='Sales'",null),
  new("purchases","SourceDocuments","Cumparari","D406_INVOICE","GridPurchaseInvoices","SIDE='Purchase'",null),
  new("invoice-lines","SourceDocuments","Linii facturi","D406_INVOICE_LINE","GridPurchaseInvoicesLine",null,"INVOICE_SOURCE_ORDINAL"),
@@ -18,5 +19,5 @@ public static class D406Catalog {
  new("payment-lines","SourceDocuments","Linii plati","D406_PAYMENT_LINE",null,null,"PAYMENT_SOURCE_ORDINAL"),
  ];
  public static GridSpec Get(string key) => All.SingleOrDefault(x=>x.Key==key) ?? throw new ArgumentException("Unknown grid.");
- public static string? Child(string key) => key switch { "transactions" => "gl-lines", "sales" or "purchases" => "invoice-lines", "payments" => "payment-lines", _ => null };
+ public static string? Child(string key) => key switch { "transactions" => "gl-lines", "gl-lines" => "gl-tax", "sales" or "purchases" => "invoice-lines", "payments" => "payment-lines", _ => null };
 }

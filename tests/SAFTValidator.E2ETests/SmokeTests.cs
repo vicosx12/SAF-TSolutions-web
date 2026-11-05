@@ -3,6 +3,18 @@ using Microsoft.AspNetCore.Mvc.Testing;
 public sealed class SmokeTests :
     IClassFixture<WebApplicationFactory<Program>>
 {
+    [Fact]
+    public void D406_catalog_links_invoice_and_three_level_ledger_details()
+    {
+        Assert.Equal("invoice-lines", SAFTValidator.Api.D406Ui.D406Catalog.Child("sales"));
+        Assert.Equal("invoice-lines", SAFTValidator.Api.D406Ui.D406Catalog.Child("purchases"));
+        Assert.Equal("gl-lines", SAFTValidator.Api.D406Ui.D406Catalog.Child("transactions"));
+        Assert.Equal("gl-tax", SAFTValidator.Api.D406Ui.D406Catalog.Child("gl-lines"));
+        var tax = SAFTValidator.Api.D406Ui.D406Catalog.Get("gl-tax");
+        Assert.Equal("D406_GL_TAX_INFORMATION", tax.Table);
+        Assert.Equal("GL_LINE_SOURCE_ORDINAL", tax.ParentField);
+    }
+
     private readonly HttpClient client;
 
     public SmokeTests(
@@ -20,6 +32,16 @@ public sealed class SmokeTests :
         var row = Assert.IsType<SAFTValidator.Api.D406Ui.GlLineRow>(SAFTValidator.Api.D406Ui.D406RowFactory.Create("D406_GL_LINE", Guid.NewGuid(), cells));
         Assert.Equal(123.45m, row.TAX_BASE);
         Assert.Equal("123.45", SAFTValidator.Api.D406Ui.CellText.Format(row.Cells[column.RawField!]));
+    }
+
+    [Fact]
+    public void Gl_tax_rows_preserve_parent_identity()
+    {
+        var cells = new Dictionary<string, object?> { ["SOURCE_ORDINAL"] = 7L, ["GL_LINE_SOURCE_ORDINAL"] = 3L, ["TAX_BASE"] = 42m };
+        var row = SAFTValidator.Api.D406Ui.D406RowFactory.Create("D406_GL_TAX_INFORMATION", Guid.NewGuid(), cells);
+        Assert.Equal(7, row.SourceOrdinal);
+        Assert.Equal(3, row.ParentOrdinal);
+        Assert.Equal(42m, row.Cells["TAX_BASE"]);
     }
 
     [Fact]

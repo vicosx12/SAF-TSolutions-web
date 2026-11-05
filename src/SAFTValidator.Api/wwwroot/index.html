@@ -9,7 +9,7 @@
     h1{margin-bottom:.25rem}section{border:1px solid #ccd4df;border-radius:.5rem;padding:1.25rem;margin:1.5rem 0}
     label{display:block;font-weight:600;margin-bottom:.5rem}input,button{font:inherit}input{display:block;margin:.5rem 0 1rem;max-width:100%}
     button{padding:.6rem 1rem;cursor:pointer}button:disabled{cursor:wait} [role=status]{min-height:1.5em;margin:.75rem 0}
-    [role=alert]{color:#a11;margin:.75rem 0}pre{background:#f2f4f7;padding:1rem;white-space:pre-wrap}
+    #import-log{max-height:15rem;overflow:auto} [role=alert]{color:#a11;margin:.75rem 0}pre{background:#f2f4f7;padding:1rem;white-space:pre-wrap}
   </style>
 </head>
 <body>
@@ -26,6 +26,7 @@
     </form>
     <p id="import-status" role="status" aria-live="polite"></p>
     <p id="import-error" role="alert" hidden></p>
+    <details id="import-console" open><summary>Consolă import</summary><pre id="import-log" role="log" aria-live="polite">Așteaptă selectarea unui fișier.</pre></details>
   </section>
 
   <section aria-labelledby="demo-title">
@@ -42,6 +43,7 @@
     const status = document.querySelector('#import-status');
     const error = document.querySelector('#import-error');
     const maxFileSize = 500_000_000;
+    const log = document.querySelector('#import-log');
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -71,9 +73,29 @@
       const data = new FormData(form);
       importButton.disabled = true;
       fileInput.disabled = true;
-      status.textContent = 'Importul este în curs. Vă rugăm să așteptați…';
+      log.textContent = '';
+      const start = performance.now();
+      let last = '';
+      const writeLog = (message) => { log.textContent += `${((performance.now()-start)/1000).toFixed(3)} : ${message}\n`; log.scrollTop = log.scrollHeight; };
+      writeLog('Încărcare fișier');
+      const runId = crypto.randomUUID();
+      data.set('runId', runId);
+      status.textContent = 'Importul este în curs. Se încarcă fișierul…';
+      const pollProgress = async () => {
+        try {
+          const response = await fetch('/api/import/d406/' + runId + '/live-progress');
+          if (!response.ok) return;
+          const p = await response.json();
+          const counts = p.counts ? Object.entries(p.counts).map(([name, value]) => `${name}: ${value}`).join(' · ') : '';
+          status.textContent = `${p.stage} — ${p.processedRecords} înregistrări procesate${counts ? ' · ' + counts : ''}`;
+          if (status.textContent !== last) { last = status.textContent; writeLog(last); }
+          if (p.status === 'Failed') throw new Error('Importul nu a reușit. Verificați detaliile după finalizare.');
+        } catch (e) { if (e instanceof Error) status.textContent = e.message; }
+      };
+      const timer = setInterval(pollProgress, 1000);
       try {
         const response = await fetch('/api/import/d406', { method: 'POST', body: data });
+        clearInterval(timer);
         let result = {};
         try { result = await response.json(); } catch { /* Răspunsul poate să nu fie JSON. */ }
         if (!response.ok) {
@@ -84,14 +106,17 @@
         if (!result.runId || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(result.runId)) {
           throw new Error('Importul a răspuns cu un rezultat neașteptat. Încercați din nou.');
         }
+        writeLog('Import reușit. Se deschid paginile SAF-T.');
         status.textContent = 'Import reușit. Se deschid paginile SAF-T…';
         window.location.assign('/d406/' + encodeURIComponent(result.runId));
       } catch (e) {
+        clearInterval(timer);
         status.textContent = '';
         error.textContent = e instanceof TypeError
           ? 'Nu s-a putut contacta serviciul de import. Verificați conexiunea și încercați din nou.'
           : e.message;
         error.hidden = false;
+        writeLog('Import eșuat. Consultați logul serverului pentru detalii.');
       } finally {
         importButton.disabled = false;
         fileInput.disabled = false;

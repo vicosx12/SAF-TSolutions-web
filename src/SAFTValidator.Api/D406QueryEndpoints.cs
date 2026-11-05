@@ -1,3 +1,4 @@
+using SAFTValidator.Application.D406;
 using FirebirdSql.Data.FirebirdClient;
 using System;
 using System.Threading;
@@ -6,6 +7,10 @@ public static class D406QueryEndpoints
 {
     public static IEndpointRouteBuilder MapD406Queries(this IEndpointRouteBuilder app)
     {
+        app.MapGet("/api/import/d406/{runId:guid}/live-progress", (Guid runId, ID406ProgressStore progress) =>
+            progress.TryGet(runId, out var state)
+                ? Results.Ok(new { state.RunId, state.Status, state.Stage, state.ProcessedRecords, state.Counts, hasError = state.Error is not null, state.UpdatedAtUtc })
+                : Results.NotFound());
         app.MapGet("/api/import/d406/{runId:guid}/progress", async (Guid runId, IConfiguration cfg, CancellationToken ct) => {
             var cs = Connection(cfg);
             await using

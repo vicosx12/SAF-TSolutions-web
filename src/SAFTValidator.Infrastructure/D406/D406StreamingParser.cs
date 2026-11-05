@@ -1,12 +1,13 @@
 ﻿using System.Globalization;using System.Xml;using System.Xml.Linq;using SAFTValidator.Application.D406;using SAFTValidator.Domain.D406;
 namespace SAFTValidator.Infrastructure.D406;
-public sealed class D406StreamingParser(ID406ImportSink sink)
+public sealed class D406StreamingParser(ID406ImportSink sink, Action<string,D406ImportCounts>? onProgress = null)
 {
  const string ExpectedNs="mfp:anaf:dgti:d406:declaratie:v1";
  public async Task<D406ImportCounts> ParseAsync(Guid runId,Stream input,CancellationToken ct)
  {
   var settings=new XmlReaderSettings{Async=true,DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,IgnoreComments=true,IgnoreWhitespace=true,MaxCharactersInDocument=2_000_000_000};
   using var r=XmlReader.Create(input,settings);var c=new MutableCounts();long accountOrdinal=0,partyOrdinal=0,taxOrdinal=0,uomOrdinal=0,productOrdinal=0,transactionOrdinal=0,glLineOrdinal=0,invoiceOrdinal=0,invoiceLineOrdinal=0,paymentOrdinal=0,paymentLineOrdinal=0,glTaxInformationOrdinal=0;string? section=null,invoiceSide=null;
+  void Report(string stage)=>onProgress?.Invoke(stage,c.Freeze());
   try{
    while(await r.ReadAsync()){
     ct.ThrowIfCancellationRequested();if(r.NodeType!=XmlNodeType.Element)continue;var n=r.LocalName;
@@ -15,14 +16,14 @@ public sealed class D406StreamingParser(ID406ImportSink sink)
     if(n is "SalesInvoices" or "PurchaseInvoices"){section=n;invoiceSide=n=="SalesInvoices"?"Sales":"Purchase";continue;}
     if(n=="Payments"){section=n;continue;}
     if(n=="GeneralLedgerEntries"){section=n;continue;}
-    if(n=="Account"&&section is null){var x=await ReadElementAsync(r,ct);await sink.WriteAccountAsync(runId,Account(++accountOrdinal,x),ct);c.Accounts++;continue;}
-    if(n is "Customer" or "Supplier"){var x=await ReadElementAsync(r,ct);await sink.WritePartyAsync(runId,Party(++partyOrdinal,x,n),ct);if(n=="Customer")c.Customers++;else c.Suppliers++;continue;}
-    if(n=="TaxTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteTaxCodeAsync(runId,Tax(++taxOrdinal,x),ct);c.TaxCodes++;continue;}
-    if(n=="UOMTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteUomAsync(runId,new(++uomOrdinal,T(x,"UnitOfMeasure"),T(x,"Description")),ct);c.Uoms++;continue;}
-    if(n=="Product"){var x=await ReadElementAsync(r,ct);await sink.WriteProductAsync(runId,Product(++productOrdinal,x),ct);c.Products++;continue;}
-    if(n=="Transaction"&&section=="GeneralLedgerEntries"){var x=await ReadElementAsync(r,ct);var tx=Transaction(++transactionOrdinal,x);await sink.WriteTransactionAsync(runId,tx,ct);c.Transactions++;foreach(var le in E(x,"TransactionLine")){var line=TransactionLine(++glLineOrdinal,tx.SourceOrdinal,tx.TransactionId,le);await sink.WriteTransactionLineAsync(runId,line,ct);var childTaxOrdinal=0;foreach(var taxEntry in E(le,"TaxInformation")){await sink.WriteTransactionTaxInformationAsync(runId,TransactionTaxInformation(++glTaxInformationOrdinal,line.SourceOrdinal,++childTaxOrdinal,taxEntry),ct);}c.TransactionLines++;}continue;}
-    if(n=="Invoice"&&invoiceSide is not null){var x=await ReadElementAsync(r,ct);var inv=Invoice(++invoiceOrdinal,x,invoiceSide);await sink.WriteInvoiceAsync(runId,inv,ct);if(invoiceSide=="Sales")c.SalesInvoices++;else c.PurchaseInvoices++;foreach(var le in E(x,"InvoiceLine")){await sink.WriteInvoiceLineAsync(runId,InvoiceLine(++invoiceLineOrdinal,inv.SourceOrdinal,inv.Side,inv.InvoiceNo,le),ct);c.InvoiceLines++;}continue;}
-    if(n=="Payment"&&section=="Payments"){var x=await ReadElementAsync(r,ct);var p=Payment(++paymentOrdinal,x);await sink.WritePaymentAsync(runId,p,ct);c.Payments++;var i=0;foreach(var le in E(x,"PaymentLine")){await sink.WritePaymentLineAsync(runId,PaymentLine(++paymentLineOrdinal,p.SourceOrdinal,p.PaymentRefNo,++i,le),ct);c.PaymentLines++;}continue;}
+    if(n=="Account"&&section is null){var x=await ReadElementAsync(r,ct);await sink.WriteAccountAsync(runId,Account(++accountOrdinal,x),ct);c.Accounts++;Report("Account");continue;}
+    if(n is "Customer" or "Supplier"){var x=await ReadElementAsync(r,ct);await sink.WritePartyAsync(runId,Party(++partyOrdinal,x,n),ct);if(n=="Customer")c.Customers++;else c.Suppliers++;Report(n);continue;}
+    if(n=="TaxTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteTaxCodeAsync(runId,Tax(++taxOrdinal,x),ct);c.TaxCodes++;Report("TaxTableEntry");continue;}
+    if(n=="UOMTableEntry"){var x=await ReadElementAsync(r,ct);await sink.WriteUomAsync(runId,new(++uomOrdinal,T(x,"UnitOfMeasure"),T(x,"Description")),ct);c.Uoms++;Report("UOMTableEntry");continue;}
+    if(n=="Product"){var x=await ReadElementAsync(r,ct);await sink.WriteProductAsync(runId,Product(++productOrdinal,x),ct);c.Products++;Report("Product");continue;}
+    if(n=="Transaction"&&section=="GeneralLedgerEntries"){var x=await ReadElementAsync(r,ct);var tx=Transaction(++transactionOrdinal,x);await sink.WriteTransactionAsync(runId,tx,ct);c.Transactions++;foreach(var le in E(x,"TransactionLine")){var line=TransactionLine(++glLineOrdinal,tx.SourceOrdinal,tx.TransactionId,le);await sink.WriteTransactionLineAsync(runId,line,ct);var childTaxOrdinal=0;foreach(var taxEntry in E(le,"TaxInformation")){await sink.WriteTransactionTaxInformationAsync(runId,TransactionTaxInformation(++glTaxInformationOrdinal,line.SourceOrdinal,++childTaxOrdinal,taxEntry),ct);}c.TransactionLines++;}Report("Transaction");continue;}
+    if(n=="Invoice"&&invoiceSide is not null){var x=await ReadElementAsync(r,ct);var inv=Invoice(++invoiceOrdinal,x,invoiceSide);await sink.WriteInvoiceAsync(runId,inv,ct);if(invoiceSide=="Sales")c.SalesInvoices++;else c.PurchaseInvoices++;foreach(var le in E(x,"InvoiceLine")){await sink.WriteInvoiceLineAsync(runId,InvoiceLine(++invoiceLineOrdinal,inv.SourceOrdinal,inv.Side,inv.InvoiceNo,le),ct);c.InvoiceLines++;}Report("Invoice");continue;}
+    if(n=="Payment"&&section=="Payments"){var x=await ReadElementAsync(r,ct);var p=Payment(++paymentOrdinal,x);await sink.WritePaymentAsync(runId,p,ct);c.Payments++;var i=0;foreach(var le in E(x,"PaymentLine")){await sink.WritePaymentLineAsync(runId,PaymentLine(++paymentLineOrdinal,p.SourceOrdinal,p.PaymentRefNo,++i,le),ct);c.PaymentLines++;}Report("Payment");continue;}
    }
    var result=c.Freeze();await sink.CompleteAsync(runId,result,ct);return result;
   }
