@@ -79,6 +79,10 @@
     {
         <GlaPanel RunId="RunId" OnlyProblems="@(Problems)" />
     }
+    else if (Section is null && Spec.Key is "customers" or "suppliers")
+    {
+        <PartnerPanel @key="Spec.Key" RunId="RunId" Customers="@(Spec.Key=="customers")" OnlyProblems="@(Problems)" />
+    }
     else if (Section is not null)
     {
         <MudAlert Severity="Severity.Warning" Class="my-3">
@@ -227,7 +231,7 @@
             try { var counts=await Reader.ModuleCountsAsync(RunId,token); if(version==_version) _counts=counts; }
             catch(OperationCanceledException){throw;}
             catch(Exception ex){ if(version==_version){_countsError="Sumarul indisponibil.";Logger.LogError(ex,"D406 summary read failed for {RunId}",RunId);} }
-            if(Section is not null || Spec.Key=="accounts"){if(version==_version)_context=context;return;}
+            if(Section is not null || Spec.Key is "accounts" or "customers" or "suppliers"){if(version==_version)_context=context;return;}
             var page=await Reader.ReadAsync(new(RunId,Spec.Key,SafeSkip,SafeTake,SearchText??"",Sort??"",Desc,Parent),token);
             if(version!=_version)return;
             _context=context;_page=page;

@@ -35,6 +35,10 @@ public sealed record AccountInput(string AccountId, string? Description, string?
 /// <summary>Per-account movements: GL lines (RCD/RCC), invoice lines (FCD/FCC), payments (PCD/PCC).</summary>
 public sealed record AccountMovements(decimal Rcd, decimal Rcc, decimal Fcd, decimal Fcc, decimal Pcd, decimal Pcc);
 
+/// <summary>prelucrare.prg 157-174: account flags derived from Customers/Suppliers.</summary>
+public sealed record PartnerAccountFlags(IReadOnlySet<string> MissingCustomer, IReadOnlySet<string> MissingSupplier,
+    IReadOnlySet<string> CustomersWithExplicatie, IReadOnlySet<string> SuppliersWithExplicatie);
+
 public sealed class GlaRow
 {
     public string AccountId { get; set; } = "";
@@ -75,12 +79,11 @@ public sealed record GlaTotals(decimal Sid, decimal Sic, decimal Rcd, decimal Rc
 /// <summary>
 /// Port of the GeneralLedgerAccounts part of desktop Prg/saft_import_calcule.prg (rulaje, #Multiplu, synthetic
 /// roll-up with llTotalSintetice, AccountType/Denumire, DCD/DCC) and the GLA flags from saft_import_prelucrare.prg.
-/// Partner-based flags (#Analitice, #Customer(s), #Supplier(s), #Dubluri) are not ported yet.
 /// </summary>
 public static class GeneralLedgerAccountsCalculation
 {
     public static IReadOnlyList<GlaRow> Compute(IReadOnlyList<AccountInput> accounts, IReadOnlyDictionary<string, AccountMovements> movements,
-        IEnumerable<string> referencedAccounts, bool totalSintetice = true)
+        IEnumerable<string> referencedAccounts, bool totalSintetice = true, PartnerAccountFlags? partners = null)
     {
         // GeneralLedgerAccounts(): XML accounts; StandardID = StandardAccountID (prelucrare 887).
         var rows = accounts.Select(a => new GlaRow
@@ -171,6 +174,14 @@ public static class GeneralLedgerAccountsCalculation
             // prelucrare.prg 163-165 run after saft_import_calcule.
             if (r.Clasa8 && (r.Rcd != 0 || r.Rcc != 0)) r.Explicatie += "#Clasa8";
             if (r.LipsaCont) r.Explicatie += "#Cont";
+            if (partners is null) continue;
+            var lc = partners.MissingCustomer.Contains(r.AccountId);
+            var ls = partners.MissingSupplier.Contains(r.AccountId);
+            if (lc || ls) r.Explicatie += "#Analitice";
+            if (lc) r.Explicatie += "#Customer";
+            if (ls) r.Explicatie += "#Supplier";
+            if (partners.CustomersWithExplicatie.Contains(r.AccountId)) r.Explicatie += "#Customers";
+            if (partners.SuppliersWithExplicatie.Contains(r.AccountId)) r.Explicatie += "#Suppliers";
         }
         return rows.OrderBy(r => r.AccountId, StringComparer.Ordinal).ThenBy(r => r.StandardId, StringComparer.Ordinal).ToList();
     }

@@ -4,6 +4,7 @@ using SAFTValidator.Application.Declarations;
 namespace SAFTValidator.Api.D406Ui;
 
 public sealed record D300Result(string? FileName, D300Declaration? Declaration, IReadOnlyList<D300Row> Rows);
+public sealed record MasterFilesResult(IReadOnlyList<GlaRow> Accounts, PartnerResult Customers, PartnerResult Suppliers);
 public sealed record InvoiceDeclarationsResult(string? D394File, string? D390File, InvoiceCorrelationResult Rows);
 
 public sealed class D406DeclarationService(IConfiguration configuration)
@@ -70,50 +71,72 @@ WHERE l.RUN_ID=@run ORDER BY i.SOURCE_ORDINAL,l.SOURCE_ORDINAL", c))
         return new(f394, f390, result);
     }
 
-    public async Task<IReadOnlyList<GlaRow>> GeneralLedgerAccountsAsync(Guid runId, CancellationToken ct)
+    public async Task<IReadOnlyList<GlaRow>> GeneralLedgerAccountsAsync(Guid runId, CancellationToken ct) => (await MasterFilesAsync(runId, ct)).Accounts;
+
+    /// <summary>GeneralLedgerAccounts, Customers and Suppliers computed together, as the desktop import does.</summary>
+    public async Task<MasterFilesResult> MasterFilesAsync(Guid runId, CancellationToken ct)
     {
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         var run = runId.ToString();
-        var accounts = new List<AccountInput>();
-        await using (var cmd = new FbCommand(@"SELECT ACCOUNT_ID,DESCRIPTION,STANDARD_ACCOUNT_ID,ACCOUNT_TYPE,OPENING_DEBIT,OPENING_CREDIT,CLOSING_DEBIT,CLOSING_CREDIT
-FROM D406_ACCOUNT WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c))
-        {
-            cmd.Parameters.AddWithValue("@run", run);
-            await using var r = await cmd.ExecuteReaderAsync(ct);
-            while (await r.ReadAsync(ct))
-            {
-                string? S(int i) => r.IsDBNull(i) ? null : r.GetString(i);
-                decimal D(int i) => r.IsDBNull(i) ? 0m : Convert.ToDecimal(r.GetValue(i));
-                accounts.Add(new(S(0) ?? "", S(1), S(2), S(3), D(4), D(5), D(6), D(7)));
-            }
-        }
-        var moves = new Dictionary<string, (decimal Rcd, decimal Rcc, decimal Fcd, decimal Fcc, decimal Pcd, decimal Pcc)>(StringComparer.Ordinal);
-        var referenced = new List<string>();
-        async Task Sum(string sql, Action<string, decimal, decimal> apply)
+        async Task Read(string sql, Action<FbDataReader> row)
         {
             await using var cmd = new FbCommand(sql, c);
             cmd.Parameters.AddWithValue("@run", run);
             await using var r = await cmd.ExecuteReaderAsync(ct);
-            while (await r.ReadAsync(ct))
-            {
-                var id = r.IsDBNull(0) ? "" : r.GetString(0).Trim();
-                referenced.Add(id);
-                apply(id, r.IsDBNull(1) ? 0m : Convert.ToDecimal(r.GetValue(1)), r.IsDBNull(2) ? 0m : Convert.ToDecimal(r.GetValue(2)));
-            }
+            while (await r.ReadAsync(ct)) row(r);
         }
-        (decimal, decimal, decimal, decimal, decimal, decimal) Get(string id) => moves.TryGetValue(id, out var m) ? m : default;
+        static string S(FbDataReader r, int i) => r.IsDBNull(i) ? "" : r.GetString(i).Trim();
+        static decimal D(FbDataReader r, int i) => r.IsDBNull(i) ? 0m : Convert.ToDecimal(r.GetValue(i));
+
+        var accounts = new List<AccountInput>();
+        await Read(@"SELECT ACCOUNT_ID,DESCRIPTION,STANDARD_ACCOUNT_ID,ACCOUNT_TYPE,OPENING_DEBIT,OPENING_CREDIT,CLOSING_DEBIT,CLOSING_CREDIT
+FROM D406_ACCOUNT WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", r => accounts.Add(new(S(r, 0), S(r, 1), S(r, 2), S(r, 3), D(r, 4), D(r, 5), D(r, 6), D(r, 7))));
+        var customers = new List<PartyInput>(); var suppliers = new List<PartyInput>();
+        await Read(@"SELECT PARTY_KIND,ACCOUNT_ID,PARTY_ID,NAME,REGISTRATION_NO,OPENING_DEBIT,OPENING_CREDIT,CLOSING_DEBIT,CLOSING_CREDIT
+FROM D406_PARTY WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", r =>
+            (S(r, 0) == "Customer" ? customers : suppliers).Add(new(S(r, 1), S(r, 2), S(r, 3), S(r, 4), D(r, 5), D(r, 6), D(r, 7), D(r, 8))));
         // DC as in prelucrare.prg 705-720: the CreditAmount update runs last, so it wins when both elements exist.
-        await Sum(@"SELECT ACCOUNT_ID, SUM(CASE WHEN COALESCE(CREDIT_AMOUNT,0)<>0 THEN 0 ELSE DEBIT_AMOUNT END), SUM(CASE WHEN COALESCE(CREDIT_AMOUNT,0)<>0 THEN CREDIT_AMOUNT ELSE 0 END)
-FROM D406_GL_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID", (id, d, cr) => { var m = Get(id); moves[id] = (m.Item1 + d, m.Item2 + cr, m.Item3, m.Item4, m.Item5, m.Item6); });
-        // Achizitii + Vanzari: FCD from lines with indicator C, FCC from D (Amount + TaxAmount).
-        await Sum(@"SELECT i.ACCOUNT_ID, SUM(CASE WHEN l.DEBIT_CREDIT_IND='C' THEN COALESCE(l.LINE_AMOUNT,0)+COALESCE(l.TAX_AMOUNT,0) ELSE 0 END),
+        var gl = new List<GlPartnerMovement>();
+        await Read(@"SELECT ACCOUNT_ID,CUSTOMER_ID,SUPPLIER_ID,
+SUM(CASE WHEN COALESCE(CREDIT_AMOUNT,0)<>0 THEN 0 ELSE DEBIT_AMOUNT END), SUM(CASE WHEN COALESCE(CREDIT_AMOUNT,0)<>0 THEN CREDIT_AMOUNT ELSE 0 END)
+FROM D406_GL_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID,CUSTOMER_ID,SUPPLIER_ID", r => gl.Add(new(S(r, 0), S(r, 1), S(r, 2), D(r, 3), D(r, 4))));
+        // calcule.prg: FCD = lines with indicator C, FCC = indicator D, both Amount + TaxAmount.
+        var salesInv = new List<PartnerAmounts>(); var purchInv = new List<PartnerAmounts>();
+        await Read(@"SELECT i.SIDE,i.ACCOUNT_ID,i.PARTY_ID,
+SUM(CASE WHEN l.DEBIT_CREDIT_IND='C' THEN COALESCE(l.LINE_AMOUNT,0)+COALESCE(l.TAX_AMOUNT,0) ELSE 0 END),
 SUM(CASE WHEN l.DEBIT_CREDIT_IND='D' THEN COALESCE(l.LINE_AMOUNT,0)+COALESCE(l.TAX_AMOUNT,0) ELSE 0 END)
 FROM D406_INVOICE i LEFT JOIN D406_INVOICE_LINE l ON l.RUN_ID=i.RUN_ID AND l.INVOICE_SOURCE_ORDINAL=i.SOURCE_ORDINAL
-WHERE i.RUN_ID=@run GROUP BY i.ACCOUNT_ID", (id, d, cr) => { var m = Get(id); moves[id] = (m.Item1, m.Item2, m.Item3 + d, m.Item4 + cr, m.Item5, m.Item6); });
-        await Sum(@"SELECT ACCOUNT_ID, SUM(CASE WHEN DEBIT_CREDIT_IND='C' THEN AMOUNT ELSE 0 END), SUM(CASE WHEN DEBIT_CREDIT_IND='D' THEN AMOUNT ELSE 0 END)
-FROM D406_PAYMENT_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID", (id, d, cr) => { var m = Get(id); moves[id] = (m.Item1, m.Item2, m.Item3, m.Item4, m.Item5 + d, m.Item6 + cr); });
-        var movements = moves.ToDictionary(x => x.Key, x => new AccountMovements(x.Value.Rcd, x.Value.Rcc, x.Value.Fcd, x.Value.Fcc, x.Value.Pcd, x.Value.Pcc), StringComparer.Ordinal);
-        return GeneralLedgerAccountsCalculation.Compute(accounts, movements, referenced);
+WHERE i.RUN_ID=@run GROUP BY i.SIDE,i.ACCOUNT_ID,i.PARTY_ID", r => (S(r, 0) == "Purchase" ? purchInv : salesInv).Add(new(S(r, 1), S(r, 2), D(r, 3), D(r, 4))));
+        var custPay = new List<PartnerAmounts>(); var suppPay = new List<PartnerAmounts>(); var payAccounts = new List<string>();
+        await Read(@"SELECT ACCOUNT_ID,CUSTOMER_ID,SUPPLIER_ID,SUM(CASE WHEN DEBIT_CREDIT_IND='C' THEN AMOUNT ELSE 0 END),SUM(CASE WHEN DEBIT_CREDIT_IND='D' THEN AMOUNT ELSE 0 END)
+FROM D406_PAYMENT_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID,CUSTOMER_ID,SUPPLIER_ID", r =>
+        {
+            payAccounts.Add(S(r, 0));
+            custPay.Add(new(S(r, 0), S(r, 1), D(r, 3), D(r, 4)));
+            suppPay.Add(new(S(r, 0), S(r, 2), D(r, 3), D(r, 4)));
+        });
+
+        var referenced = gl.Select(x => x.AccountId).Concat(salesInv.Concat(purchInv).Select(x => x.AccountId)).Concat(payAccounts).ToList();
+        var glaIds = accounts.Select(a => a.AccountId).Concat(referenced).Where(x => x.Length > 0).ToHashSet(StringComparer.Ordinal);
+        var info = new Dictionary<string, (string, string)>(StringComparer.Ordinal);
+        foreach (var a in accounts) info.TryAdd(a.AccountId, (a.Description ?? "", a.StandardAccountId ?? ""));
+        // GeneralLedgerAccounts.FC: set from Customers, then Suppliers (last update wins).
+        var supplierAccounts = suppliers.Select(x => x.AccountId).ToHashSet(StringComparer.Ordinal);
+        var customerAccounts = customers.Select(x => x.AccountId).Where(x => !supplierAccounts.Contains(x)).ToHashSet(StringComparer.Ordinal);
+
+        var cust = PartnerCalculation.Compute(true, customers, customerAccounts, supplierAccounts, gl, salesInv, custPay, glaIds, info);
+        var supp = PartnerCalculation.Compute(false, suppliers, supplierAccounts, customerAccounts, gl, purchInv, suppPay, glaIds, info);
+        var flags = new PartnerAccountFlags(cust.AccountsWithMissingPartner.ToHashSet(StringComparer.Ordinal), supp.AccountsWithMissingPartner.ToHashSet(StringComparer.Ordinal),
+            cust.Rows.Where(r => r.ExplicatieForAccount.Length > 0).Select(r => r.AccountId).ToHashSet(StringComparer.Ordinal),
+            supp.Rows.Where(r => r.ExplicatieForAccount.Length > 0).Select(r => r.AccountId).ToHashSet(StringComparer.Ordinal));
+
+        var moves = new Dictionary<string, AccountMovements>(StringComparer.Ordinal);
+        AccountMovements M(string id) => moves.TryGetValue(id, out var m) ? m : new(0, 0, 0, 0, 0, 0);
+        foreach (var g in gl) { var m = M(g.AccountId); moves[g.AccountId] = m with { Rcd = m.Rcd + g.Rcd, Rcc = m.Rcc + g.Rcc }; }
+        foreach (var g in salesInv.Concat(purchInv)) { var m = M(g.AccountId); moves[g.AccountId] = m with { Fcd = m.Fcd + g.Debit, Fcc = m.Fcc + g.Credit }; }
+        foreach (var g in custPay) { var m = M(g.AccountId); moves[g.AccountId] = m with { Pcd = m.Pcd + g.Debit, Pcc = m.Pcc + g.Credit }; }
+        var gla = GeneralLedgerAccountsCalculation.Compute(accounts, moves, referenced, partners: flags);
+        return new(gla, cust, supp);
     }
 
     private static async Task<(string? FileName, System.Xml.Linq.XDocument? Xml)> DeclarationAsync(FbConnection c, Guid runId, string kind, CancellationToken ct)

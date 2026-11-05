@@ -1,0 +1,101 @@
+@using SAFTValidator.Application.Declarations
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<PartnerPanel> Logger
+
+@* Desktop MasterFiles / Customers and Suppliers: totals per account above, partners below (saft2_declaratie.scx). *@
+<div class="gla-head">
+    <div class="d300-options">
+        <label><input type="checkbox" checked="@_plusuri" @onchange="e=>_plusuri=e.Value is true" /> Numai conturile cu plusuri</label>
+        <label><input type="checkbox" checked="@_diferente" @onchange="e=>_diferente=e.Value is true" /> Numai conturile cu diferente</label>
+    </div>
+    <div class="d300-options">
+        <label><input type="checkbox" checked="@_rulaje" @onchange="e=>_rulaje=e.Value is true" /> @(Customers ? "Numai clientii care au rulaje" : "Numai furnizorii care au rulaje")</label>
+        <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
+    </div>
+    @if (ProblemCount > 0) { <button type="button" class="gla-errors" @onclick="()=>OnlyProblems=true">Erori: @ProblemCount</button> }
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null)
+{
+    <div class="d300-grid gla-grid partner-totals">
+        <table>
+            <thead><tr>@foreach (var c in TotalColumns){<th class="@(c.Money?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in Filter(_result.Totals))
+            {
+                <tr class="@(r.Explicatie.Length>0?"diff":"")">@foreach (var c in TotalColumns){<td class="@(c.Money?"num":"") @(c.Yellow is not null && c.Yellow(r)?"yellow":"")">@c.Value(r)</td>}</tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="d300-grid gla-grid">
+        <table>
+            <thead><tr>@foreach (var c in RowColumns){<th class="@(c.Money?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in VisibleRows)
+            {
+                <tr class="@(r.Explicatie.Length>0?"diff":"")">@foreach (var c in RowColumns){<td class="@(c.Money?"num":"") @(c.Yellow is not null && c.Yellow(r)?"yellow":"")">@c.Value(r)</td>}</tr>
+            }
+            </tbody>
+            <tfoot><tr>@foreach (var c in RowColumns){<td class="@(c.Money?"num":"")">@(c.Caption=="* Name" ? $"Total :{VisibleRows.Count()} inreg." : c.Total is null ? "" : F(VisibleRows.Sum(c.Total)))</td>}</tr></tfoot>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool Customers { get; set; } = true;
+    [Parameter] public bool OnlyProblems { get; set; }
+    private PartnerResult? _result;
+    private string? _error;
+    private bool _busy, _rulaje, _plusuri, _diferente;
+
+    private static readonly System.Globalization.CultureInfo Us = System.Globalization.CultureInfo.InvariantCulture;
+    private static string Thousands(decimal v) => v.ToString("#,##0.00", Us);
+    private static string Plain(decimal v) => v.ToString("0.00", Us);
+    // Footer (gridfooter): no thousands separator, empty sums as "0".
+    private static string F(decimal v) => v == 0 ? "0" : Plain(v);
+
+    private sealed record Col(string Caption, Func<PartnerRow, string> Value, bool Money = false, Func<PartnerRow, decimal>? Total = null, Func<PartnerRow, bool>? Yellow = null);
+    private static Col T(string caption, Func<PartnerRow, string> f) => new(caption, f);
+    private static Col M(string caption, Func<PartnerRow, decimal> f, Func<decimal, string> fmt, bool showZero) =>
+        new(caption, r => f(r) == 0 && !showZero ? "" : fmt(f(r)), true, f, caption is "DCD" or "DCC" ? r => f(r) != 0 : null);
+
+    private static Col[] Money(Func<decimal, string> fmt, params string[] showZero) =>
+    [
+        M("* SID", r => r.Sid, fmt, showZero.Contains("SID")), M("* SIC", r => r.Sic, fmt, showZero.Contains("SIC")),
+        M("RCD", r => r.Rcd, fmt, false), M("RCC", r => r.Rcc, fmt, false),
+        M("* SFD", r => r.Sfd, fmt, showZero.Contains("SFD")), M("* SFC", r => r.Sfc, fmt, showZero.Contains("SFC")),
+        M("DCD", r => r.Dcd, fmt, false), M("DCC", r => r.Dcc, fmt, false), M("NCD", r => r.Ncd, fmt, false), M("NCC", r => r.Ncc, fmt, false),
+        M("PCD", r => r.Pcd, fmt, false), M("PCC", r => r.Pcc, fmt, false), M("FCD", r => r.Fcd, fmt, false), M("FCC", r => r.Fcc, fmt, false),
+    ];
+    // GridCustomersTotals / GridSuppliersTotals: thousands separators, balances always shown.
+    private static readonly Col[] TotalColumns =
+        [T("* AccountID", r => r.AccountId), T("* Description", r => r.Denumire), .. Money(Thousands, "SID", "SIC", "SFD", "SFC"), T("* StandardAccountID", r => r.StandardId)];
+    // GridCustomers / GridSuppliers column order; City, Region, Country and bank fields are not stored by the import yet.
+    private Col[] RowColumns =>
+    [
+        T("* AccountID", r => r.AccountId), T(Customers ? "* CustomerID" : "* SupplierID", r => r.PartyId), T("* Name", r => r.Denumire),
+        .. Money(Plain, "SID"), T("Explicatie", r => r.Explicatie), T("* StandardAccountID", r => r.StandardId),
+        T(Customers ? "* Registration No." : "* RegistrationNo", r => r.RegistrationNumber), T("* City", _ => ""), T("Region", _ => ""), T("* Country", _ => ""),
+        T("IBANNumber", _ => ""), T("BankAccountNumber", _ => ""), T("BankAccountName", _ => ""),
+    ];
+
+    private int ProblemCount => _result?.Rows.Count(r => r.Explicatie.Length > 0) ?? 0;
+    // NumaiPlusuri.Click: the same filter applies to both grids.
+    private IEnumerable<PartnerRow> Filter(IEnumerable<PartnerRow> rows) => rows.Where(r =>
+        (!_rulaje || r.Sid != 0 || r.Sic != 0 || r.Sfd != 0 || r.Sfc != 0) &&
+        (!_plusuri || r.Ncd != 0 || r.Ncc != 0) &&
+        (!_diferente || r.Dcd != 0 || r.Dcc != 0) &&
+        (!OnlyProblems || r.Explicatie.Length > 0));
+    private IEnumerable<PartnerRow> VisibleRows => Filter(_result?.Rows ?? []);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _busy = true; _error = null;
+        try { var all = await Declarations.MasterFilesAsync(RunId, CancellationToken.None); _result = Customers ? all.Customers : all.Suppliers; }
+        catch (Exception ex) { _error = "Partenerii nu au putut fi calculati. Verifica logul API."; Logger.LogError(ex, "Partner calculation failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+}
