@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(src) as z:
         z.extract(n, tmp)
     saft = read(f'{tmp}/dbf/safttva.DBF', f'{tmp}/dbf/safttva.FPT')
     tip = read(f'{tmp}/dbf/TipTva.DBF', f'{tmp}/dbf/TipTva.FPT')
-saft_rows = [{'TaxCode': r['TAXCODE'], 'TTva': r['TTVA'], 'TIncasare': r['TINCASARE'], 'PTva': r['PTVA'],
+saft_rows = [{'TaxCode': r['TAXCODE'], 'TTva': r['TTVA'], 'TIncasare': r['TINCASARE'], 'TInversa': r['TINVERSA'], 'Servicii': r['SERVICII'], 'PTva': r['PTVA'],
               'Denumire': r['DENUMIRE']} for r in saft]
 tip_rows = [{'XId': r['XID'], 'XIdP': r['XIDP'], 'Grupa': r['GRUPA'], 'Denumire': r['DENUMIRE'],
              'HasFormula': bool(r['FORMULA'].strip()), 'DeLa': r['DELA'], 'PanaLa': r['PANALA']} for r in tip]

@@ -1,0 +1,110 @@
+@using SAFTValidator.Application.Declarations
+@using Microsoft.AspNetCore.Components.Forms
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<InvoiceDeclarationPanel> Logger
+
+<div class="d300-toolbar">
+    <div class="d300-options" role="radiogroup" aria-label="Randuri @Kind">
+        <label><input type="radio" name="@($"{Kind}-scope")" checked="@(_scope==1)" @onchange="()=>_scope=1" /> toate</label>
+        <label><input type="radio" name="@($"{Kind}-scope")" checked="@(_scope==2)" @onchange="()=>_scope=2" /> prezente in declaratie</label>
+        <label><input type="radio" name="@($"{Kind}-scope")" checked="@(_scope==3)" @onchange="()=>_scope=3" /> adaugate din SAF-T</label>
+    </div>
+    @if (Kind == "D394")
+    {
+        <label><input type="checkbox" checked="@_excludeN" @onchange="e=>_excludeN=e.Value is true" /> fara N din SAF-T</label>
+    }
+    <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
+    @if (ProblemCount > 0) { <span class="d300-errors">Erori: @ProblemCount</span> }
+    <label class="d300-upload">Incarca @Kind (XML)
+        <InputFile accept=".xml" OnChange="Upload" disabled="@_busy" />
+    </label>
+    <span>@(FileName is { } f ? $"Declaratie: {f}" : $"Nicio declaratie {Kind} incarcata")</span>
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null)
+{
+    <div class="d300-grid">
+        <table>
+            <thead><tr>@foreach (var c in Columns){<th class="@(c.Numeric?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in Visible)
+            {
+                <tr class="@(Explicatie(r).Length>0?"diff":"")">@foreach (var c in Columns){<td class="@(c.Numeric?"num":"")">@c.Value(r)</td>}</tr>
+            }
+            </tbody>
+            <tfoot><tr>@foreach (var c in Columns){<td class="@(c.Numeric?"num":"")">@(c==Columns[0] ? $"Total :{Visible.Count()} inreg." : c.Total?.Invoke(TotalRows) ?? "")</td>}</tr></tfoot>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Kind { get; set; } = "D394";
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private InvoiceDeclarationsResult? _result;
+    private string? _error;
+    private bool _busy, _excludeN;
+    private int _scope = 1;
+
+    private sealed record Col(string Caption, Func<object, string> Value, bool Numeric = false, Func<IEnumerable<object>, string>? Total = null);
+    private static string N(decimal v) => v == 0 ? "" : v.ToString("N2", CultureInfo.GetCultureInfo("ro-RO"));
+    private static Col Money<T>(string caption, Func<T, decimal> f) => new(caption, r => N(f((T)r)), true, rows => N(rows.Cast<T>().Sum(f)));
+    private static Col Text<T>(string caption, Func<T, string> f) => new(caption, r => f((T)r));
+    // Order and captions from desktop GridD394 / GridD390.
+    private static readonly Col[] D394Columns =
+    [
+        Text<D394Row>("Tip", r => r.Tip), Text<D394Row>("Tip_Partener", r => r.TipPartener), Text<D394Row>("Cota", r => r.Cota.ToString("0.##", CultureInfo.InvariantCulture)),
+        Text<D394Row>("Cod", r => r.Cod), Text<D394Row>("Denumire", r => r.Denumire), Text<D394Row>("NrFact", r => r.NrFact == 0 ? "" : r.NrFact.ToString(CultureInfo.InvariantCulture)),
+        Money<D394Row>("Baza", r => r.Baza), Money<D394Row>("TVA", r => r.Tva), Money<D394Row>("Baza2", r => r.Baza2), Money<D394Row>("TVA2", r => r.Tva2),
+        Money<D394Row>("BazaD", r => r.BazaD), Money<D394Row>("TVAD", r => r.TvaD), Text<D394Row>("Tara", r => r.Tara), Text<D394Row>("Judet", r => r.Judet),
+        Text<D394Row>("Tip_Document", r => r.TipDocument), Text<D394Row>("CUIT", r => r.Cuit), Text<D394Row>("Analitic", r => r.Analitic), Text<D394Row>("Explicatie", r => r.Explicatie),
+        Text<D394Row>("CUI", r => r.Cui), Text<D394Row>("Luna", r => r.Luna), Text<D394Row>("An", r => r.An), Text<D394Row>("SAFT", r => r.Saft ? "Da" : ""),
+    ];
+    private static readonly Col[] D390Columns =
+    [
+        Text<D390Row>("Tip", r => r.Tip), Text<D390Row>("Cod", r => r.Cod), Text<D390Row>("Denumire", r => r.Denumire),
+        Money<D390Row>("Baza", r => r.Baza), Money<D390Row>("Baza2", r => r.Baza2), Money<D390Row>("BazaD", r => r.BazaD),
+        Text<D390Row>("Tara", r => r.Tara), Text<D390Row>("Analitic", r => r.Analitic), Text<D390Row>("Explicatie", r => r.Explicatie),
+        Text<D390Row>("CUI", r => r.Cui), Text<D390Row>("Luna", r => r.Luna), Text<D390Row>("An", r => r.An), Text<D390Row>("SAFT", r => r.Saft ? "Da" : ""),
+    ];
+    private Col[] Columns => Kind == "D394" ? D394Columns : D390Columns;
+    private string? FileName => Kind == "D394" ? _result?.D394File : _result?.D390File;
+    private IEnumerable<object> AllRows => _result is null ? [] : Kind == "D394" ? _result.Rows.D394 : _result.Rows.D390;
+    private static string Explicatie(object r) => r is D394Row a ? a.Explicatie : ((D390Row)r).Explicatie;
+    private static bool Saft(object r) => r is D394Row a ? a.Saft : ((D390Row)r).Saft;
+    private int ProblemCount => AllRows.Count(r => Explicatie(r).Length > 0);
+    // Desktop Toate.Click filters.
+    private IEnumerable<object> Visible => AllRows.Where(r =>
+        (!_excludeN || r is not D394Row { ExcludedFromTotals: true }) &&
+        (!OnlyProblems || Explicatie(r).Length > 0) && (_scope == 1 || (_scope == 2 ? !Saft(r) : Saft(r))));
+    // D394Totals excludes Tip "N" rows added from SAF-T; D390Totals sums every row.
+    private IEnumerable<object> TotalRows => AllRows.Where(r => r is not D394Row { ExcludedFromTotals: true });
+
+    protected override async Task OnParametersSetAsync() => await Load();
+
+    private async Task Load()
+    {
+        _busy = true; _error = null;
+        try { _result = await Declarations.InvoiceCorrelationAsync(RunId, CancellationToken.None); }
+        catch (Exception ex) { _error = $"Corelarea {Kind} nu a putut fi calculata. Verifica migrarea 023 si logul API."; Logger.LogError(ex, "{Kind} correlation failed for {RunId}", Kind, RunId); }
+        finally { _busy = false; }
+    }
+
+    private async Task Upload(InputFileChangeEventArgs e)
+    {
+        _busy = true; _error = null;
+        try
+        {
+            await using var stream = e.File.OpenReadStream(D406DeclarationService.MaxBytes);
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer);
+            var kind = await Declarations.SaveAsync(RunId, e.File.Name, buffer.ToArray(), CancellationToken.None);
+            if (kind != Kind) _error = $"Fisierul este {kind}; a fost salvat si apare in pagina {kind}.";
+        }
+        catch (Exception ex) when (ex is InvalidDataException or System.Xml.XmlException or IOException)
+        { _error = ex.Message; _busy = false; return; }
+        catch (Exception ex) { _error = "Declaratia nu a putut fi salvata."; Logger.LogError(ex, "{Kind} upload failed for {RunId}", Kind, RunId); _busy = false; return; }
+        await Load();
+    }
+}

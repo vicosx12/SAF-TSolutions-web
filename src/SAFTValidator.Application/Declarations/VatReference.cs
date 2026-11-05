@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace SAFTValidator.Application.Declarations;
 
-public sealed record SaftTvaCode(string TaxCode, string TTva, bool TIncasare, decimal PTva, string Denumire);
+public sealed record SaftTvaCode(string TaxCode, string TTva, bool TIncasare, decimal PTva, string Denumire, bool TInversa = false, bool Servicii = false);
 public sealed record TipTvaRow(string XId, string XIdP, string Grupa, string Denumire, bool HasFormula, DateOnly? DeLa, DateOnly? PanaLa);
 
 /// <summary>Desktop reference tables dbf/safttva and dbf/TipTva (see tools/vfp-reference).</summary>

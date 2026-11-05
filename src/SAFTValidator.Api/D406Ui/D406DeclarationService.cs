@@ -4,19 +4,20 @@ using SAFTValidator.Application.Declarations;
 namespace SAFTValidator.Api.D406Ui;
 
 public sealed record D300Result(string? FileName, D300Declaration? Declaration, IReadOnlyList<D300Row> Rows);
+public sealed record InvoiceDeclarationsResult(string? D394File, string? D390File, InvoiceCorrelationResult Rows);
 
 public sealed class D406DeclarationService(IConfiguration configuration)
 {
-    public const int MaxBytes = 5 * 1024 * 1024;
+    public const int MaxBytes = 20 * 1024 * 1024;
     private string ConnectionString => Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")
         ?? configuration.GetConnectionString("Default")
         ?? throw new InvalidOperationException("Firebird connection is not configured.");
 
-    /// <summary>Validates like desktop Verificare (same CUI, month inside the D406 period) and replaces the run's D300.</summary>
-    public async Task SaveD300Async(Guid runId, string fileName, byte[] content, CancellationToken ct)
+    /// <summary>Validates like desktop Verificare (same CUI, month inside the D406 period) and replaces the run's declaration of that kind.</summary>
+    public async Task<string> SaveAsync(Guid runId, string fileName, byte[] content, CancellationToken ct)
     {
         if (content.Length == 0 || content.Length > MaxBytes) throw new InvalidDataException("Fisier gol sau prea mare.");
-        var declaration = D300Declaration.Parse(new MemoryStream(content));
+        var declaration = DeclarationXml.Header(DeclarationXml.Load(new MemoryStream(content)));
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         var header = await HeaderAsync(c, runId, ct);
         if (declaration.Cui.Length > 0 && Cui(declaration.Cui) != Cui(header.Cui))
@@ -27,17 +28,56 @@ public sealed class D406DeclarationService(IConfiguration configuration)
         if (start < header.Start || start > header.End)
             throw new InvalidDataException($"Declaratie neluata in calcul: {declaration.Luna}.{declaration.An} nu este in perioada D406.");
         await using var tx = await c.BeginTransactionAsync(ct);
-        await using (var del = new FbCommand("DELETE FROM D406_DECLARATION WHERE RUN_ID=@run AND KIND='D300'", c, tx))
-        { del.Parameters.AddWithValue("@run", runId.ToString()); await del.ExecuteNonQueryAsync(ct); }
-        await using (var ins = new FbCommand("INSERT INTO D406_DECLARATION (ID,RUN_ID,KIND,FILE_NAME,UPLOADED_AT,CONTENT) VALUES (@id,@run,'D300',@name,CURRENT_TIMESTAMP,@content)", c, tx))
+        await using (var del = new FbCommand("DELETE FROM D406_DECLARATION WHERE RUN_ID=@run AND KIND=@kind", c, tx))
+        { del.Parameters.AddWithValue("@run", runId.ToString()); del.Parameters.AddWithValue("@kind", declaration.Kind); await del.ExecuteNonQueryAsync(ct); }
+        await using (var ins = new FbCommand("INSERT INTO D406_DECLARATION (ID,RUN_ID,KIND,FILE_NAME,UPLOADED_AT,CONTENT) VALUES (@id,@run,@kind,@name,CURRENT_TIMESTAMP,@content)", c, tx))
         {
             ins.Parameters.AddWithValue("@id", Guid.NewGuid().ToString());
             ins.Parameters.AddWithValue("@run", runId.ToString());
+            ins.Parameters.AddWithValue("@kind", declaration.Kind);
             ins.Parameters.AddWithValue("@name", Path.GetFileName(fileName));
             ins.Parameters.AddWithValue("@content", content);
             await ins.ExecuteNonQueryAsync(ct);
         }
         await tx.CommitAsync(ct);
+        return declaration.Kind;
+    }
+
+    public async Task<InvoiceDeclarationsResult> InvoiceCorrelationAsync(Guid runId, CancellationToken ct)
+    {
+        await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
+        await HeaderAsync(c, runId, ct);
+        var (f394, x394) = await DeclarationAsync(c, runId, "D394", ct);
+        var (f390, x390) = await DeclarationAsync(c, runId, "D390", ct);
+        var lines = new List<InvoiceLineInput>();
+        await using (var cmd = new FbCommand(@"SELECT i.SIDE,i.PARTY_ID,p.NAME,l.TAX_CODE,l.TAX_PERCENTAGE,l.LINE_AMOUNT,l.TAX_AMOUNT,l.ACCOUNT_ID
+FROM D406_INVOICE_LINE l JOIN D406_INVOICE i ON i.RUN_ID=l.RUN_ID AND i.SOURCE_ORDINAL=l.INVOICE_SOURCE_ORDINAL
+LEFT JOIN D406_PARTY p ON p.RUN_ID=i.RUN_ID AND p.PARTY_ID=i.PARTY_ID AND p.PARTY_KIND=CASE WHEN i.SIDE='Purchase' THEN 'Supplier' ELSE 'Customer' END
+WHERE l.RUN_ID=@run ORDER BY i.SOURCE_ORDINAL,l.SOURCE_ORDINAL", c))
+        {
+            cmd.Parameters.AddWithValue("@run", runId.ToString());
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+            {
+                string? S(int i) => r.IsDBNull(i) ? null : r.GetString(i);
+                decimal? D(int i) => r.IsDBNull(i) ? null : Convert.ToDecimal(r.GetValue(i));
+                lines.Add(new(S(0) == "Purchase", S(1), S(2), S(3), D(4), D(5), D(6), S(7)));
+            }
+        }
+        var h394 = x394 is null ? null : DeclarationXml.Header(x394);
+        var h390 = x390 is null ? null : DeclarationXml.Header(x390);
+        var result = InvoiceCorrelation.Compute(h394, x394 is null ? [] : DeclarationXml.D394(x394), h390, x390 is null ? [] : DeclarationXml.D390(x390), lines, VatReference.Desktop);
+        return new(f394, f390, result);
+    }
+
+    private static async Task<(string? FileName, System.Xml.Linq.XDocument? Xml)> DeclarationAsync(FbConnection c, Guid runId, string kind, CancellationToken ct)
+    {
+        await using var cmd = new FbCommand("SELECT FILE_NAME, CONTENT FROM D406_DECLARATION WHERE RUN_ID=@run AND KIND=@kind", c);
+        cmd.Parameters.AddWithValue("@run", runId.ToString());
+        cmd.Parameters.AddWithValue("@kind", kind);
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return (null, null);
+        return (r.IsDBNull(0) ? null : r.GetString(0), DeclarationXml.Load(new MemoryStream((byte[])r.GetValue(1))));
     }
 
     public async Task<D300Result> D300Async(Guid runId, CancellationToken ct)

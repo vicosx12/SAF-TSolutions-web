@@ -80,7 +80,8 @@
             await using var stream = e.File.OpenReadStream(D406DeclarationService.MaxBytes);
             using var buffer = new MemoryStream();
             await stream.CopyToAsync(buffer);
-            await Declarations.SaveD300Async(RunId, e.File.Name, buffer.ToArray(), CancellationToken.None);
+            var kind = await Declarations.SaveAsync(RunId, e.File.Name, buffer.ToArray(), CancellationToken.None);
+            if (kind != "D300") { _error = $"Fisierul este {kind}; a fost salvat si apare in pagina {kind}."; _busy = false; return; }
         }
         catch (Exception ex) when (ex is InvalidDataException or System.Xml.XmlException or IOException)
         { _error = ex.Message; _busy = false; return; }

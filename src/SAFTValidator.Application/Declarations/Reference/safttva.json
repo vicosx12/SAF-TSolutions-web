@@ -3,6 +3,8 @@
 "TaxCode": "310301",
 "TTva": "01",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari intracomunitare de bunuri, scutite"
 },
@@ -10,6 +12,8 @@
 "TaxCode": "310302",
 "TTva": "02",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Regularizari livrari intracomunitare scutite"
 },
@@ -17,6 +21,8 @@
 "TaxCode": "310303",
 "TTva": "03",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari intracomunitare de bunuri, scutite conform art. 294 alin.(2) lit.b) si c) din Codul Fiscal"
 },
@@ -24,6 +30,8 @@
 "TaxCode": "310304",
 "TTva": "03",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrare de bunuri pentru care locul livrarii este in afara Romaniei (in UE sau non-UE)"
 },
@@ -31,6 +39,8 @@
 "TaxCode": "310305",
 "TTva": "03",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Prestare de servicii pentru care locul prestarii este in afara UE"
 },
@@ -38,6 +48,8 @@
 "TaxCode": "310306",
 "TTva": "03",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Prestari de servicii intracomunitare care beneficiaza de scutire in statul membru in care taxa este datorata"
 },
@@ -45,6 +57,8 @@
 "TaxCode": "310307",
 "TTva": "03.1",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Prestari de servicii intracomunitare care nu beneficiaza de scutire in statul membru in care taxa este datorata (servicii cf reg B2B)"
 },
@@ -52,6 +66,8 @@
 "TaxCode": "310308",
 "TTva": "04",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Regularizari privind prestari de servicii intracomunitare care nu beneficiaza de scutire in statul membru in care taxa este datorata (servicii cf reg B2B)"
 },
@@ -59,6 +75,8 @@
 "TaxCode": "310309",
 "TTva": "09",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Livrari de bunuri si prestari de servicii taxabile cu cota 19%"
 },
@@ -66,6 +84,8 @@
 "TaxCode": "310310",
 "TTva": "10",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Livrari de bunuri si prestari de servicii taxabile cu cota 9%"
 },
@@ -73,6 +93,8 @@
 "TaxCode": "310311",
 "TTva": "11",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Livrari de bunuri si prestari de servicii taxabile cu cota 5%"
 },
@@ -80,6 +102,8 @@
 "TaxCode": "310312",
 "TTva": "13",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari de bunuri si prestari de servicii supuse masurilor de simplificare (taxare inversa)"
 },
@@ -87,6 +111,8 @@
 "TaxCode": "310313",
 "TTva": "14",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari de bunuri scutite cu drept de deducere cf Art. 294 alin (1) lit a) si b) din Codul Fiscal  (Exporturi)"
 },
@@ -94,6 +120,8 @@
 "TaxCode": "310314",
 "TTva": "14",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari de bunuri si / sau prestari de servicii scutite cu drept de deducere, altele decat Exporturile"
 },
@@ -101,6 +129,8 @@
 "TaxCode": "310326",
 "TTva": "15",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari de bunuri si prestari de servicii scutite fara drept de deducere"
 },
@@ -108,6 +138,8 @@
 "TaxCode": "310327",
 "TTva": "15",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari de bunuri si prestari servicii pentru care este evidentiata suma taxei colectate (*)"
 },
@@ -115,6 +147,8 @@
 "TaxCode": "310315",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Regularizari taxa colectata 24%"
 },
@@ -122,6 +156,8 @@
 "TaxCode": "310316",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Regularizari taxa colectata 20%"
 },
@@ -129,6 +165,8 @@
 "TaxCode": "310317",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari taxa colectata 19%"
 },
@@ -136,6 +174,8 @@
 "TaxCode": "310318",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari taxa colectata 9%"
 },
@@ -143,6 +183,8 @@
 "TaxCode": "310319",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari taxa colectata 5%"
 },
@@ -150,6 +192,8 @@
 "TaxCode": "310320",
 "TTva": "17",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Vanzari intracomunitare de bunuri la distanta si prestari de servicii de telecomunicatii, de radiodifuziune si televiziune, precum si servicii furnizate pe cale electronica catre persoane neimpozabile dintr-un alt stat m"
 },
@@ -157,6 +201,8 @@
 "TaxCode": "310328",
 "TTva": "17",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Vanzari intracomunitare de bunuri la distanta si prestari de servicii de telecomunicatii, de radiodifuziune si televiziune, precum si servicii furnizate pe cale electronica catre persoane neimpozabile dintr-un alt stat m"
 },
@@ -164,6 +210,8 @@
 "TaxCode": "310321",
 "TTva": "18",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari privind vanzarile intracomunitare de bunuri la distanta si prestarile de servicii de telecomunicatii, de radiodifuziune si televiziune, precum si servicii furnizate pe cale electronica catre persoane neimpoz"
 },
@@ -171,6 +219,8 @@
 "TaxCode": "310329",
 "TTva": "18",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari privind vanzarile intracomunitare de bunuri la distanta si prestarile de servicii de telecomunicatii, de radiodifuziune si televiziune, precum si servicii furnizate pe cale electronica catre persoane neimpoz"
 },
@@ -178,6 +228,8 @@
 "TaxCode": "310322",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": -1.0,
 "Denumire": "Facturi emise dupa inspectia fiscala"
 },
@@ -185,6 +237,8 @@
 "TaxCode": "310323",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat"
 },
@@ -192,6 +246,8 @@
 "TaxCode": "310330",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat"
 },
@@ -199,6 +255,8 @@
 "TaxCode": "310331",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat"
 },
@@ -206,6 +264,8 @@
 "TaxCode": "310332",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat"
 },
@@ -213,6 +273,8 @@
 "TaxCode": "310333",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat"
 },
@@ -220,6 +282,8 @@
 "TaxCode": "310334",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat"
 },
@@ -227,6 +291,8 @@
 "TaxCode": "310324",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Operatiuni care nu intra in sfera de aplicare a TVA"
 },
@@ -234,6 +300,8 @@
 "TaxCode": "310325",
 "TTva": "--",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari de bunuri / prestari de servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari"
 },
@@ -241,6 +309,8 @@
 "TaxCode": "310335",
 "TTva": "",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Livrari / prestari de catre furnizorii care aplica TVA la incasare 19%"
 },
@@ -248,6 +318,8 @@
 "TaxCode": "310336",
 "TTva": "10",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Livrari / prestari de catre furnizorii care aplica TVA la incasare 9%"
 },
@@ -255,6 +327,8 @@
 "TaxCode": "310337",
 "TTva": "11",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Livrari / prestari de catre furnizorii care aplica TVA la incasare 5%"
 },
@@ -262,6 +336,8 @@
 "TaxCode": "300101",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achiz. intracomunit. de bunuri pentru care cump. este ob. la plata TVA (taxare inversa) 19% altele decat achiz. intracomunit pt. care cump. este obligat la plata TVA (taxare inversa), iar furniz. este inreg. in scopuri d"
 },
@@ -269,6 +345,8 @@
 "TaxCode": "300102",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achiz. intracomunit. de bunuri pentru care cump. este ob. la plata TVA (taxare inversa) 9% altele decat achiz. intracomunit pt. care cump. este obligat la plata TVA (taxare inversa), iar furniz. este inreg. in scopuri de"
 },
@@ -276,6 +354,8 @@
 "TaxCode": "300103",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achiz. intracomunit. de bunuri pentru care cump. este ob. la plata TVA (taxare inversa) 5% altele decat achiz. intracomunit pt. care cump. este obligat la plata TVA (taxare inversa), iar furniz. este inreg. in scopuri de"
 },
@@ -283,6 +363,8 @@
 "TaxCode": "300201",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 19%"
 },
@@ -290,6 +372,8 @@
 "TaxCode": "300202",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 9%"
 },
@@ -297,6 +381,8 @@
 "TaxCode": "300203",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 5%"
 },
@@ -304,6 +390,8 @@
 "TaxCode": "300401",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 19%"
 },
@@ -311,6 +399,8 @@
 "TaxCode": "300402",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 9%"
 },
@@ -318,6 +408,8 @@
 "TaxCode": "300403",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 5%"
 },
@@ -325,6 +417,8 @@
 "TaxCode": "300501",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -332,6 +426,8 @@
 "TaxCode": "300502",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -339,6 +435,8 @@
 "TaxCode": "300503",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plata"
 },
@@ -346,6 +444,8 @@
 "TaxCode": "300601",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Import de bunuri 19% (TVA supusa  masurilor de simplificare)"
 },
@@ -353,6 +453,8 @@
 "TaxCode": "300602",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Import de bunuri 9% (TVA supusa masurilor de simplificare)"
 },
@@ -360,6 +462,8 @@
 "TaxCode": "300603",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Import de bunuri 5% (TVA supusa masurilor de simplificare)"
 },
@@ -367,6 +471,8 @@
 "TaxCode": "300701",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%"
 },
@@ -374,6 +480,8 @@
 "TaxCode": "300702",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -381,6 +489,8 @@
 "TaxCode": "300703",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -388,6 +498,8 @@
 "TaxCode": "300801",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 19%"
 },
@@ -395,6 +507,8 @@
 "TaxCode": "300802",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -402,6 +516,8 @@
 "TaxCode": "300803",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -409,6 +525,8 @@
 "TaxCode": "300901",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 19 %"
 },
@@ -416,6 +534,8 @@
 "TaxCode": "300902",
 "TTva": "12.2",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 9 %"
 },
@@ -423,6 +543,8 @@
 "TaxCode": "300903",
 "TTva": "12.3",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 5 %"
 },
@@ -430,6 +552,8 @@
 "TaxCode": "301101",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 19%, altele decat importurile si cele supuse masurilor de simplificare"
 },
@@ -437,6 +561,8 @@
 "TaxCode": "301102",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -444,6 +570,8 @@
 "TaxCode": "301103",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii, taxabile cu cota de 5% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -451,6 +579,8 @@
 "TaxCode": "301201",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Import de bunuri cota  19%"
 },
@@ -458,6 +588,8 @@
 "TaxCode": "301202",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Import de bunuri cota  9%"
 },
@@ -465,6 +597,8 @@
 "TaxCode": "301203",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Import de bunuri cota  5%"
 },
@@ -472,6 +606,8 @@
 "TaxCode": "308301",
 "TTva": "28",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 8.0,
 "Denumire": "Achizitii de produse si servicii agricole de la furnizori care aplica regimul special pentru agricultori"
 },
@@ -479,6 +615,8 @@
 "TaxCode": "308302",
 "TTva": "30",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri si servicii scutite de taxa  sau neimpozabile altele decat AIC servicii scutite de taxa"
 },
@@ -486,6 +624,8 @@
 "TaxCode": "308303",
 "TTva": "30.1",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Achizitii de servicii intracomunitare scutite de taxa"
 },
@@ -493,6 +633,8 @@
 "TaxCode": "308304",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -500,6 +642,8 @@
 "TaxCode": "308305",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -507,6 +651,8 @@
 "TaxCode": "308306",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -514,6 +660,8 @@
 "TaxCode": "309105",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Regularizari taxa dedusa 24%"
 },
@@ -521,6 +669,8 @@
 "TaxCode": "309104",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Regularizari taxa dedusa 20%"
 },
@@ -528,6 +678,8 @@
 "TaxCode": "309101",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari taxa dedusa 19%"
 },
@@ -535,6 +687,8 @@
 "TaxCode": "309102",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari taxa dedusa 9%"
 },
@@ -542,6 +696,8 @@
 "TaxCode": "309103",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari taxa dedusa 5%"
 },
@@ -549,6 +705,8 @@
 "TaxCode": "307301",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -556,6 +714,8 @@
 "TaxCode": "307314",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -563,6 +723,8 @@
 "TaxCode": "307311",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -570,6 +732,8 @@
 "TaxCode": "307312",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -577,6 +741,8 @@
 "TaxCode": "307313",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -584,6 +750,8 @@
 "TaxCode": "307302",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -591,6 +759,8 @@
 "TaxCode": "307324",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -598,6 +768,8 @@
 "TaxCode": "307321",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -605,6 +777,8 @@
 "TaxCode": "307322",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -612,6 +786,8 @@
 "TaxCode": "307323",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -619,6 +795,8 @@
 "TaxCode": "307303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": -1.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -626,6 +804,8 @@
 "TaxCode": "301301",
 "TTva": "24",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 19%"
 },
@@ -633,6 +813,8 @@
 "TaxCode": "301302",
 "TTva": "25",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 9%"
 },
@@ -640,6 +822,8 @@
 "TaxCode": "301303",
 "TTva": "26",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 5%"
 },
@@ -647,6 +831,8 @@
 "TaxCode": "301304",
 "TTva": "--",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri-servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari"
 },
@@ -654,6 +840,8 @@
 "TaxCode": "306301",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -661,6 +849,8 @@
 "TaxCode": "306311",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -668,6 +858,8 @@
 "TaxCode": "306312",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -675,6 +867,8 @@
 "TaxCode": "306302",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de  mijloacele de transport noi"
 },
@@ -682,6 +876,8 @@
 "TaxCode": "306303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de produsele accizabile"
 },
@@ -689,6 +885,8 @@
 "TaxCode": "306304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -696,6 +894,8 @@
 "TaxCode": "306309",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -703,6 +903,8 @@
 "TaxCode": "306310",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -710,6 +912,8 @@
 "TaxCode": "306306",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -717,6 +921,8 @@
 "TaxCode": "306307",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -724,6 +930,8 @@
 "TaxCode": "306308",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -731,6 +939,8 @@
 "TaxCode": "380005",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Autocolectare TVA 24%"
 },
@@ -738,6 +948,8 @@
 "TaxCode": "380004",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Autocolectare TVA 20%"
 },
@@ -745,6 +957,8 @@
 "TaxCode": "380001",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Autocolectare TVA 19%"
 },
@@ -752,6 +966,8 @@
 "TaxCode": "380002",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Autocolectare TVA 9%"
 },
@@ -759,6 +975,8 @@
 "TaxCode": "380003",
 "TTva": "16",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Autocolectare TVA 5%"
 },
@@ -766,6 +984,8 @@
 "TaxCode": "380101",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "TVA neexigibila 19%(*)"
 },
@@ -773,6 +993,8 @@
 "TaxCode": "380102",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "TVA neexigibila 9% (*)"
 },
@@ -780,6 +1002,8 @@
 "TaxCode": "380103",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "TVA neexigibila 5% (*)"
 },
@@ -787,6 +1011,8 @@
 "TaxCode": "380200",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": -1.0,
 "Denumire": "Nota inchidere TVA (*)"
 },
@@ -794,6 +1020,8 @@
 "TaxCode": "380301",
 "TTva": "09",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Livrari/ prestari pentru care nu exista obligatia emiterii facturii cu cota de 19%, conform Art. 319 aliniat 10 din Cod Fiscal"
 },
@@ -801,6 +1029,8 @@
 "TaxCode": "380302",
 "TTva": "10",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Livrari/ prestari pentru care nu exista obligatia emiterii facturii cu cota de 9% conform Art. 319 aliniat 10 din Cod Fiscal"
 },
@@ -808,6 +1038,8 @@
 "TaxCode": "380303",
 "TTva": "11",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Livrari/ prestari pentru care nu exista obligatia emiterii facturii cu cota de 5% conform Art. 319 aliniat 10 din Cod Fiscal"
 },
@@ -815,6 +1047,8 @@
 "TaxCode": "380304",
 "TTva": "14",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari/ prestari pentru care nu exista obligatia emiterii facturii si nu sunt supuse TVA, conform Art. 319 aliniat 10 din Cod Fiscal"
 },
@@ -822,6 +1056,8 @@
 "TaxCode": "300904",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 20 %"
 },
@@ -829,6 +1065,8 @@
 "TaxCode": "300905",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 24 %"
 },
@@ -836,6 +1074,8 @@
 "TaxCode": "340301",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 19%"
 },
@@ -843,6 +1083,8 @@
 "TaxCode": "340302",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 9%"
 },
@@ -850,6 +1092,8 @@
 "TaxCode": "340303",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 5%"
 },
@@ -857,6 +1101,8 @@
 "TaxCode": "340201",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 19%"
 },
@@ -864,6 +1110,8 @@
 "TaxCode": "340202",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 9%"
 },
@@ -871,6 +1119,8 @@
 "TaxCode": "340203",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 5%"
 },
@@ -878,6 +1128,8 @@
 "TaxCode": "340401",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 19%"
 },
@@ -885,6 +1137,8 @@
 "TaxCode": "340402",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 9%"
 },
@@ -892,6 +1146,8 @@
 "TaxCode": "340403",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 5%"
 },
@@ -899,6 +1155,8 @@
 "TaxCode": "340501",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -906,6 +1164,8 @@
 "TaxCode": "340502",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -913,6 +1173,8 @@
 "TaxCode": "340503",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plata"
 },
@@ -920,6 +1182,8 @@
 "TaxCode": "340601",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Import de bunuri 19% (TVA supusa  masurilor de simplificare)"
 },
@@ -927,6 +1191,8 @@
 "TaxCode": "340602",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Import de bunuri 9% (TVA supusa masurilor de simplificare)"
 },
@@ -934,6 +1200,8 @@
 "TaxCode": "340603",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Import de bunuri 5% (TVA supusa masurilor de simplificare)"
 },
@@ -941,6 +1209,8 @@
 "TaxCode": "340701",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%"
 },
@@ -948,6 +1218,8 @@
 "TaxCode": "340702",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -955,6 +1227,8 @@
 "TaxCode": "340703",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -962,6 +1236,8 @@
 "TaxCode": "340801",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 19%"
 },
@@ -969,6 +1245,8 @@
 "TaxCode": "340802",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -976,6 +1254,8 @@
 "TaxCode": "340803",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -983,6 +1263,8 @@
 "TaxCode": "340905",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 24 %"
 },
@@ -990,6 +1272,8 @@
 "TaxCode": "340904",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 20 %"
 },
@@ -997,6 +1281,8 @@
 "TaxCode": "340901",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 19 %"
 },
@@ -1004,6 +1290,8 @@
 "TaxCode": "340902",
 "TTva": "12.2",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 9 %"
 },
@@ -1011,6 +1299,8 @@
 "TaxCode": "340903",
 "TTva": "12.3",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 5 %"
 },
@@ -1018,6 +1308,8 @@
 "TaxCode": "341101",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 19%, altele decat importurile si cele supuse masurilor de simplificare"
 },
@@ -1025,6 +1317,8 @@
 "TaxCode": "341102",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -1032,6 +1326,8 @@
 "TaxCode": "341103",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii, taxabile cu cota de 5% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -1039,6 +1335,8 @@
 "TaxCode": "341201",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Import de bunuri cota  19%"
 },
@@ -1046,6 +1344,8 @@
 "TaxCode": "341202",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Import de bunuri cota  9%"
 },
@@ -1053,6 +1353,8 @@
 "TaxCode": "341203",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Import de bunuri cota  5%"
 },
@@ -1060,6 +1362,8 @@
 "TaxCode": "348301",
 "TTva": "28",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 8.0,
 "Denumire": "Achizitii de produse si servicii agricole de la furnizori care aplica regimul special pentru agricultori"
 },
@@ -1067,6 +1371,8 @@
 "TaxCode": "348302",
 "TTva": "30",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri si servicii scutite de taxa  sau neimpozabile altele decat AIC servicii scutite de taxa"
 },
@@ -1074,6 +1380,8 @@
 "TaxCode": "348303",
 "TTva": "30.1",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Achizitii de servicii intracomunitare scutite de taxa"
 },
@@ -1081,6 +1389,8 @@
 "TaxCode": "348304",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -1088,6 +1398,8 @@
 "TaxCode": "348305",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -1095,6 +1407,8 @@
 "TaxCode": "348306",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -1102,6 +1416,8 @@
 "TaxCode": "349105",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Regularizari taxa dedusa 24%"
 },
@@ -1109,6 +1425,8 @@
 "TaxCode": "349104",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Regularizari taxa dedusa 20%"
 },
@@ -1116,6 +1434,8 @@
 "TaxCode": "349101",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari taxa dedusa 19%"
 },
@@ -1123,6 +1443,8 @@
 "TaxCode": "349102",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari taxa dedusa 9%"
 },
@@ -1130,6 +1452,8 @@
 "TaxCode": "349103",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari taxa dedusa 5%"
 },
@@ -1137,6 +1461,8 @@
 "TaxCode": "347301",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1144,6 +1470,8 @@
 "TaxCode": "347314",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1151,6 +1479,8 @@
 "TaxCode": "347311",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1158,6 +1488,8 @@
 "TaxCode": "347312",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1165,6 +1497,8 @@
 "TaxCode": "347313",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1172,6 +1506,8 @@
 "TaxCode": "347302",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1179,6 +1515,8 @@
 "TaxCode": "347324",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1186,6 +1524,8 @@
 "TaxCode": "347321",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1193,6 +1533,8 @@
 "TaxCode": "347322",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1200,6 +1542,8 @@
 "TaxCode": "347323",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1207,6 +1551,8 @@
 "TaxCode": "347303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": -1.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -1214,6 +1560,8 @@
 "TaxCode": "341301",
 "TTva": "24",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 19%"
 },
@@ -1221,6 +1569,8 @@
 "TaxCode": "341302",
 "TTva": "25",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 9%"
 },
@@ -1228,6 +1578,8 @@
 "TaxCode": "341303",
 "TTva": "26",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 5%"
 },
@@ -1235,6 +1587,8 @@
 "TaxCode": "341304",
 "TTva": "--",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari"
 },
@@ -1242,6 +1596,8 @@
 "TaxCode": "346301",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -1249,6 +1605,8 @@
 "TaxCode": "346311",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -1256,6 +1614,8 @@
 "TaxCode": "346312",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -1263,6 +1623,8 @@
 "TaxCode": "346302",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de  mijloacele de transport noi"
 },
@@ -1270,6 +1632,8 @@
 "TaxCode": "346303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de produsele accizabile"
 },
@@ -1277,6 +1641,8 @@
 "TaxCode": "346304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -1284,6 +1650,8 @@
 "TaxCode": "346309",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -1291,6 +1659,8 @@
 "TaxCode": "346310",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -1298,6 +1668,8 @@
 "TaxCode": "346306",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -1305,6 +1677,8 @@
 "TaxCode": "346307",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -1312,6 +1686,8 @@
 "TaxCode": "346308",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -1319,6 +1695,8 @@
 "TaxCode": "390301",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 19%"
 },
@@ -1326,6 +1704,8 @@
 "TaxCode": "390302",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 9%"
 },
@@ -1333,6 +1713,8 @@
 "TaxCode": "390303",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 5%"
 },
@@ -1340,6 +1722,8 @@
 "TaxCode": "390201",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 19%"
 },
@@ -1347,6 +1731,8 @@
 "TaxCode": "390202",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 9%"
 },
@@ -1354,6 +1740,8 @@
 "TaxCode": "390203",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 5%"
 },
@@ -1361,6 +1749,8 @@
 "TaxCode": "390401",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 19%"
 },
@@ -1368,6 +1758,8 @@
 "TaxCode": "390402",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 9%"
 },
@@ -1375,6 +1767,8 @@
 "TaxCode": "390403",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 5%"
 },
@@ -1382,6 +1776,8 @@
 "TaxCode": "390501",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -1389,6 +1785,8 @@
 "TaxCode": "390502",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -1396,6 +1794,8 @@
 "TaxCode": "390503",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plata"
 },
@@ -1403,6 +1803,8 @@
 "TaxCode": "390601",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Import de bunuri 19% (TVA supusa  masurilor de simplificare)"
 },
@@ -1410,6 +1812,8 @@
 "TaxCode": "390602",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Import de bunuri 9% (TVA supusa masurilor de simplificare)"
 },
@@ -1417,6 +1821,8 @@
 "TaxCode": "390603",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Import de bunuri 5% (TVA supusa masurilor de simplificare)"
 },
@@ -1424,6 +1830,8 @@
 "TaxCode": "390701",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%"
 },
@@ -1431,6 +1839,8 @@
 "TaxCode": "390702",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -1438,6 +1848,8 @@
 "TaxCode": "390703",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -1445,6 +1857,8 @@
 "TaxCode": "390801",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 19%"
 },
@@ -1452,6 +1866,8 @@
 "TaxCode": "390802",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -1459,6 +1875,8 @@
 "TaxCode": "390803",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -1466,6 +1884,8 @@
 "TaxCode": "390905",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 24 %"
 },
@@ -1473,6 +1893,8 @@
 "TaxCode": "390904",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 20 %"
 },
@@ -1480,6 +1902,8 @@
 "TaxCode": "390901",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 19 %"
 },
@@ -1487,6 +1911,8 @@
 "TaxCode": "390902",
 "TTva": "12.2",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 9 %"
 },
@@ -1494,6 +1920,8 @@
 "TaxCode": "390903",
 "TTva": "12.3",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 5 %"
 },
@@ -1501,6 +1929,8 @@
 "TaxCode": "391101",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 19%, altele decat importurile si cele supuse masurilor de simplificare"
 },
@@ -1508,6 +1938,8 @@
 "TaxCode": "391102",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -1515,6 +1947,8 @@
 "TaxCode": "391103",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii, taxabile cu cota de 5% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -1522,6 +1956,8 @@
 "TaxCode": "391201",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Import de bunuri cota  19%"
 },
@@ -1529,6 +1965,8 @@
 "TaxCode": "391202",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Import de bunuri cota  9%"
 },
@@ -1536,6 +1974,8 @@
 "TaxCode": "391203",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Import de bunuri cota  5%"
 },
@@ -1543,6 +1983,8 @@
 "TaxCode": "398301",
 "TTva": "28",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 8.0,
 "Denumire": "Achizitii de produse si servicii agricole de la furnizori care aplica regimul special pentru agricultori"
 },
@@ -1550,6 +1992,8 @@
 "TaxCode": "398302",
 "TTva": "30",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri si servicii scutite de taxa  sau neimpozabile altele decat AIC servicii scutite de taxa"
 },
@@ -1557,6 +2001,8 @@
 "TaxCode": "398303",
 "TTva": "30.1",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Achizitii de servicii intracomunitare scutite de taxa"
 },
@@ -1564,6 +2010,8 @@
 "TaxCode": "398304",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -1571,6 +2019,8 @@
 "TaxCode": "398305",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -1578,6 +2028,8 @@
 "TaxCode": "398306",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -1585,6 +2037,8 @@
 "TaxCode": "399105",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Regularizari taxa dedusa 24%"
 },
@@ -1592,6 +2046,8 @@
 "TaxCode": "399104",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Regularizari taxa dedusa 20%"
 },
@@ -1599,6 +2055,8 @@
 "TaxCode": "399101",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari taxa dedusa 19%"
 },
@@ -1606,6 +2064,8 @@
 "TaxCode": "399102",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari taxa dedusa 9%"
 },
@@ -1613,6 +2073,8 @@
 "TaxCode": "399103",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari taxa dedusa 5%"
 },
@@ -1620,6 +2082,8 @@
 "TaxCode": "397301",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1627,6 +2091,8 @@
 "TaxCode": "397314",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1634,6 +2100,8 @@
 "TaxCode": "397311",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1641,6 +2109,8 @@
 "TaxCode": "397312",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1648,6 +2118,8 @@
 "TaxCode": "397313",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -1655,6 +2127,8 @@
 "TaxCode": "397302",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1662,6 +2136,8 @@
 "TaxCode": "397324",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1669,6 +2145,8 @@
 "TaxCode": "397321",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1676,6 +2154,8 @@
 "TaxCode": "397322",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1683,6 +2163,8 @@
 "TaxCode": "397323",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -1690,6 +2172,8 @@
 "TaxCode": "397303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": -1.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -1697,6 +2181,8 @@
 "TaxCode": "391301",
 "TTva": "24",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 19%"
 },
@@ -1704,6 +2190,8 @@
 "TaxCode": "391302",
 "TTva": "25",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 9%"
 },
@@ -1711,6 +2199,8 @@
 "TaxCode": "391303",
 "TTva": "26",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 5%"
 },
@@ -1718,6 +2208,8 @@
 "TaxCode": "391304",
 "TTva": "--",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari"
 },
@@ -1725,6 +2217,8 @@
 "TaxCode": "396301",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -1732,6 +2226,8 @@
 "TaxCode": "396311",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -1739,6 +2235,8 @@
 "TaxCode": "396312",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -1746,6 +2244,8 @@
 "TaxCode": "396302",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de  mijloacele de transport noi"
 },
@@ -1753,6 +2253,8 @@
 "TaxCode": "396303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de produsele accizabile"
 },
@@ -1760,6 +2262,8 @@
 "TaxCode": "396304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -1767,6 +2271,8 @@
 "TaxCode": "396309",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -1774,6 +2280,8 @@
 "TaxCode": "396310",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -1781,6 +2289,8 @@
 "TaxCode": "396306",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -1788,6 +2298,8 @@
 "TaxCode": "396307",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -1795,6 +2307,8 @@
 "TaxCode": "396308",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -1802,6 +2316,8 @@
 "TaxCode": "350101",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 19%"
 },
@@ -1809,6 +2325,8 @@
 "TaxCode": "350102",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 9%"
 },
@@ -1816,6 +2334,8 @@
 "TaxCode": "350103",
 "TTva": "05",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intracomunitare de bunuri de la un furnizor neinregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 5%"
 },
@@ -1823,6 +2343,8 @@
 "TaxCode": "350201",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 19%"
 },
@@ -1830,6 +2352,8 @@
 "TaxCode": "350202",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 9%"
 },
@@ -1837,6 +2361,8 @@
 "TaxCode": "350203",
 "TTva": "05.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intracomunitara de bunuri de la un furnizor inregistrat in scopuri de TVA in statul membru din care a avut loc livrarea intracomunitara 5%"
 },
@@ -1844,6 +2370,8 @@
 "TaxCode": "350401",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 19%"
 },
@@ -1851,6 +2379,8 @@
 "TaxCode": "350402",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 9%"
 },
@@ -1858,6 +2388,8 @@
 "TaxCode": "350403",
 "TTva": "06",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitiile intracomunitare de bunuri 5%"
 },
@@ -1865,6 +2397,8 @@
 "TaxCode": "350501",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -1872,6 +2406,8 @@
 "TaxCode": "350502",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plat"
 },
@@ -1879,6 +2415,8 @@
 "TaxCode": "350503",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B),  pentru care care beneficiarul din Romania este obligat la plata"
 },
@@ -1886,6 +2424,8 @@
 "TaxCode": "350601",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Import de bunuri 19% (TVA supusa  masurilor de simplificare)"
 },
@@ -1893,6 +2433,8 @@
 "TaxCode": "350602",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Import de bunuri 9% (TVA supusa masurilor de simplificare)"
 },
@@ -1900,6 +2442,8 @@
 "TaxCode": "350603",
 "TTva": "07",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Import de bunuri 5% (TVA supusa masurilor de simplificare)"
 },
@@ -1907,6 +2451,8 @@
 "TaxCode": "350701",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%"
 },
@@ -1914,6 +2460,8 @@
 "TaxCode": "350702",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -1921,6 +2469,8 @@
 "TaxCode": "350703",
 "TTva": "07.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -1928,6 +2478,8 @@
 "TaxCode": "350801",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 19.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 19%"
 },
@@ -1935,6 +2487,8 @@
 "TaxCode": "350802",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 9.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 9%"
 },
@@ -1942,6 +2496,8 @@
 "TaxCode": "350803",
 "TTva": "08",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": true,
 "PTva": 5.0,
 "Denumire": "Regularizari privind achizitii de servicii intracomunitare  (AIC de servicii cf reg B2B) 5%"
 },
@@ -1949,6 +2505,8 @@
 "TaxCode": "350905",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 24 %"
 },
@@ -1956,6 +2514,8 @@
 "TaxCode": "350904",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 20 %"
 },
@@ -1963,6 +2523,8 @@
 "TaxCode": "350901",
 "TTva": "12.1",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 19 %"
 },
@@ -1970,6 +2532,8 @@
 "TaxCode": "350902",
 "TTva": "12.2",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 9 %"
 },
@@ -1977,6 +2541,8 @@
 "TaxCode": "350903",
 "TTva": "12.3",
 "TIncasare": false,
+"TInversa": true,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii supuse masurilor de simplificare taxabile cu cota de 5 %"
 },
@@ -1984,6 +2550,8 @@
 "TaxCode": "351101",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 19%, altele decat importurile si cele supuse masurilor de simplificare"
 },
@@ -1991,6 +2559,8 @@
 "TaxCode": "351102",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de bunuri si servicii taxabile cu cota de 9% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -1998,6 +2568,8 @@
 "TaxCode": "351103",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de bunuri si servicii, taxabile cu cota de 5% altele decat importurile si  cele supuse masurilor de simplificare"
 },
@@ -2005,6 +2577,8 @@
 "TaxCode": "351201",
 "TTva": "24",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Import de bunuri cota  19%"
 },
@@ -2012,6 +2586,8 @@
 "TaxCode": "351202",
 "TTva": "25",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Import de bunuri cota  9%"
 },
@@ -2019,6 +2595,8 @@
 "TaxCode": "351203",
 "TTva": "26",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Import de bunuri cota  5%"
 },
@@ -2026,6 +2604,8 @@
 "TaxCode": "358301",
 "TTva": "28",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 8.0,
 "Denumire": "Achizitii de produse si servicii agricole de la furnizori care aplica regimul special pentru agricultori"
 },
@@ -2033,6 +2613,8 @@
 "TaxCode": "358302",
 "TTva": "30",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri si servicii scutite de taxa  sau neimpozabile altele decat AIC servicii scutite de taxa"
 },
@@ -2040,6 +2622,8 @@
 "TaxCode": "358303",
 "TTva": "30.1",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": true,
 "PTva": 0.0,
 "Denumire": "Achizitii de servicii intracomunitare scutite de taxa"
 },
@@ -2047,6 +2631,8 @@
 "TaxCode": "358304",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -2054,6 +2640,8 @@
 "TaxCode": "358305",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -2061,6 +2649,8 @@
 "TaxCode": "358306",
 "TTva": "33",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "TVA efectiv restituita cumparatorilor straini, inclusiv comisionul unitatilor autorizate"
 },
@@ -2068,6 +2658,8 @@
 "TaxCode": "359105",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Regularizari taxa dedusa 24%"
 },
@@ -2075,6 +2667,8 @@
 "TaxCode": "359104",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Regularizari taxa dedusa 20%"
 },
@@ -2082,6 +2676,8 @@
 "TaxCode": "359101",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Regularizari taxa dedusa 19%"
 },
@@ -2089,6 +2685,8 @@
 "TaxCode": "359102",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Regularizari taxa dedusa 9%"
 },
@@ -2096,6 +2694,8 @@
 "TaxCode": "359103",
 "TTva": "34",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Regularizari taxa dedusa 5%"
 },
@@ -2103,6 +2703,8 @@
 "TaxCode": "357301",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -2110,6 +2712,8 @@
 "TaxCode": "357314",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -2117,6 +2721,8 @@
 "TaxCode": "357311",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -2124,6 +2730,8 @@
 "TaxCode": "357312",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -2131,6 +2739,8 @@
 "TaxCode": "357313",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari conform pro-rata"
 },
@@ -2138,6 +2748,8 @@
 "TaxCode": "357302",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 24.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -2145,6 +2757,8 @@
 "TaxCode": "357324",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 20.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -2152,6 +2766,8 @@
 "TaxCode": "357321",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -2159,6 +2775,8 @@
 "TaxCode": "357322",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -2166,6 +2784,8 @@
 "TaxCode": "357323",
 "TTva": "35",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Ajustari de taxa"
 },
@@ -2173,6 +2793,8 @@
 "TaxCode": "357303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": -1.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2180,6 +2802,8 @@
 "TaxCode": "351301",
 "TTva": "24",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 19%"
 },
@@ -2187,6 +2811,8 @@
 "TaxCode": "351302",
 "TTva": "25",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 9%"
 },
@@ -2194,6 +2820,8 @@
 "TaxCode": "351303",
 "TTva": "26",
 "TIncasare": true,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de la furnizori care aplica TVA la incasare 5%"
 },
@@ -2201,6 +2829,8 @@
 "TaxCode": "351304",
 "TTva": "--",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari"
 },
@@ -2208,6 +2838,8 @@
 "TaxCode": "356301",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -2215,6 +2847,8 @@
 "TaxCode": "356311",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -2222,6 +2856,8 @@
 "TaxCode": "356312",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile"
 },
@@ -2229,6 +2865,8 @@
 "TaxCode": "356302",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de  mijloacele de transport noi"
 },
@@ -2236,6 +2874,8 @@
 "TaxCode": "356303",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii intra-comunitare de produsele accizabile"
 },
@@ -2243,6 +2883,8 @@
 "TaxCode": "356304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -2250,6 +2892,8 @@
 "TaxCode": "356309",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -2257,6 +2901,8 @@
 "TaxCode": "356310",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Operatiuni prevazute la art.307 alin. (3), (5) si (6) din Codul fiscal"
 },
@@ -2264,6 +2910,8 @@
 "TaxCode": "356306",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 19.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -2271,6 +2919,8 @@
 "TaxCode": "356307",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -2278,6 +2928,8 @@
 "TaxCode": "356308",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Achizitii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal"
 },
@@ -2285,6 +2937,8 @@
 "TaxCode": "307304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2292,6 +2946,8 @@
 "TaxCode": "307305",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2299,6 +2955,8 @@
 "TaxCode": "327304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2306,6 +2964,8 @@
 "TaxCode": "327305",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2313,6 +2973,8 @@
 "TaxCode": "337304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2320,6 +2982,8 @@
 "TaxCode": "337305",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2327,6 +2991,8 @@
 "TaxCode": "347304",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 9.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2334,6 +3000,8 @@
 "TaxCode": "347305",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 5.0,
 "Denumire": "Facturi primite dupa inspectia fiscala"
 },
@@ -2341,6 +3009,8 @@
 "TaxCode": "310340",
 "TTva": "",
 "TIncasare": false,
+"TInversa": false,
+"Servicii": false,
 "PTva": 0.0,
 "Denumire": "Livrari de bunuri expediate/ transportate din RO sau servicii prestate din RO"
 }
