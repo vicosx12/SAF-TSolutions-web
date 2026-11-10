@@ -139,9 +139,10 @@ public class D406StreamingParserTests
             "<Assets><Asset><AssetID>A1</AssetID><Supplier><SupplierName>Furn</SupplierName></Supplier><Valuations><Valuation><AssetValuationType>F</AssetValuationType></Valuation><Valuation><AssetValuationType>T</AssetValuationType></Valuation></Valuations></Asset></Assets>" +
             "</MasterFiles></AuditFile>";
         await new D406StreamingParser(sink).ParseAsync(Guid.NewGuid(), StreamOf(xml), TestContext.Current.CancellationToken);
+        sink.Master.RemoveAll(m => m.Kind == "HeaderExtra"); // company name kept for Setari, not a master file
 
         Assert.Equal(new[] { "TaxCodeDetails", "TaxCodeDetails", "AnalysisTypeTableEntry", "Owner", "Asset" }, sink.Master.Select(m => m.Kind));
-        Assert.Equal(new[] { 1L, 2, 3, 4, 5 }, sink.Master.Select(m => m.SourceOrdinal));
+        Assert.Equal(new[] { 2L, 3, 4, 5, 6 }, sink.Master.Select(m => m.SourceOrdinal));
         var details = sink.Master[0].Fields.ToDictionary(f => f.Key, f => f.Value);
         Assert.Equal(("300", "310309", "1"), (details["TaxType"], details["TaxCode"], details["BaseRate"]));
         var asset = sink.Master[4].Fields.ToDictionary(f => f.Key, f => f.Value);
