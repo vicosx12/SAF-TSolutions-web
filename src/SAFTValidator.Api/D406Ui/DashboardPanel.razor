@@ -87,9 +87,9 @@
             else if (_tab == "decl")
             {
                 <label class="dash-drop @(_uploading ? "busy" : "")">
-                    <InputFile multiple accept=".xml" OnChange="Upload" disabled="@_uploading" />
-                    <b>Incarca declaratii XML</b>
-                    <span>D300, D390, D394, D112 (declaratieUnica), D100, D207 · se pot selecta mai multe fisiere odata</span>
+                    <InputFile multiple accept=".xml,.pdf" OnChange="Upload" disabled="@_uploading" />
+                    <b>Incarca declaratii (PDF ANAF sau XML)</b>
+                    <span>D300, D390, D394, D112 (declaratieUnica), D100, D207 · PDF-urile semnate ANAF sunt citite direct · se pot selecta mai multe fisiere odata</span>
                     <small>Se verifica CUI-ul si luna, ca in desktop: D112 este acceptata si pentru luna anterioara.</small>
                 </label>
                 @if (_uploading){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}

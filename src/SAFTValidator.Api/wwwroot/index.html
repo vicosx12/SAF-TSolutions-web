@@ -19,9 +19,9 @@
   <section aria-labelledby="import-title">
     <h2 id="import-title">Import fișier XML</h2>
     <form id="import-form">
-      <label for="d406-file">Fișier XML D406</label>
-      <input id="d406-file" name="file" type="file" accept=".xml,application/xml,text/xml" required aria-describedby="file-help">
-      <p id="file-help">Format XML, maximum 500 MB.</p>
+      <label for="d406-file">Fișier XML D406 și, opțional, declarațiile (PDF ANAF sau XML)</label>
+      <input id="d406-file" name="file" type="file" multiple accept=".xml,.pdf,application/xml,text/xml,application/pdf" required aria-describedby="file-help">
+      <p id="file-help">Selectați din folderul lunii fișierul D406 (XML, maximum 500 MB) împreună cu D300, D390, D394, D112… (PDF-urile semnate ANAF sunt citite direct).</p>
       <button id="import-button" type="submit">Importă fișierul</button>
     </form>
     <p id="import-status" role="status" aria-live="polite"></p>
@@ -50,15 +50,13 @@
       error.hidden = true;
       error.textContent = '';
       status.textContent = '';
-      const file = fileInput.files[0];
+      const files = Array.from(fileInput.files);
+      const xmlFiles = files.filter(f => f.name.toLowerCase().endsWith('.xml'));
+      // The D406 file is the XML named D406_*; otherwise the largest XML (declarations are small).
+      const file = xmlFiles.find(f => /^d406/i.test(f.name)) ?? xmlFiles.sort((a, b) => b.size - a.size)[0];
+      const declarations = files.filter(f => f !== file);
       if (!file) {
-        error.textContent = 'Selectați un fișier XML pentru import.';
-        error.hidden = false;
-        fileInput.focus();
-        return;
-      }
-      if (!file.name.toLowerCase().endsWith('.xml')) {
-        error.textContent = 'Fișierul trebuie să aibă extensia .xml.';
+        error.textContent = 'Selectați fișierul XML D406 pentru import.';
         error.hidden = false;
         fileInput.focus();
         return;
@@ -70,14 +68,15 @@
         return;
       }
 
-      const data = new FormData(form);
+      const data = new FormData();
+      data.set('file', file);
       importButton.disabled = true;
       fileInput.disabled = true;
       log.textContent = '';
       const start = performance.now();
       let last = '';
       const writeLog = (message) => { log.textContent += `${((performance.now()-start)/1000).toFixed(3)} : ${message}\n`; log.scrollTop = log.scrollHeight; };
-      writeLog('Încărcare fișier');
+      writeLog('Încărcare fișier ' + file.name);
       const runId = crypto.randomUUID();
       data.set('runId', runId);
       status.textContent = 'Importul este în curs. Se încarcă fișierul…';
@@ -107,7 +106,20 @@
         if (!result.runId || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(result.runId)) {
           throw new Error('Importul a răspuns cu un rezultat neașteptat. Încercați din nou.');
         }
-        writeLog('Import reușit. Se deschid paginile SAF-T.');
+        writeLog('Import reușit.');
+        if (declarations.length > 0) {
+          writeLog(`SAFT_Import_Declaratii : ${declarations.length} fișiere`);
+          const decl = new FormData();
+          declarations.forEach(f => decl.append('files', f));
+          try {
+            const r = await fetch('/api/d406-ui/' + result.runId + '/declarations', { method: 'POST', body: decl });
+            const items = r.ok ? await r.json() : [];
+            if (!r.ok) writeLog('Declarațiile nu au putut fi încărcate (HTTP ' + r.status + '). Le puteți încărca din dashboard.');
+            for (const x of items) writeLog(x.ok ? `declaratie preluata : ${x.kind} ${x.luna}.${x.an} (${x.records} înregistrări) — ${x.file}` : `declaratie neluata : ${x.file} — ${x.error}`);
+          } catch { writeLog('Declarațiile nu au putut fi încărcate. Le puteți încărca din dashboard.'); }
+        }
+        writeLog('Se deschid paginile SAF-T.');
+        await new Promise(r => setTimeout(r, declarations.length > 0 ? 1500 : 0));
         status.textContent = 'Import reușit. Se deschid paginile SAF-T…';
         window.location.assign('/d406/' + encodeURIComponent(result.runId));
       } catch (e) {

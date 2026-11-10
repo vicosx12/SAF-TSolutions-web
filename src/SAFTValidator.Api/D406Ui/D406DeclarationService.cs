@@ -29,6 +29,8 @@ public sealed class D406DeclarationService(IConfiguration configuration)
     public async Task<DeclarationSaved> SaveDeclarationAsync(Guid runId, string fileName, byte[] content, CancellationToken ct)
     {
         if (content.Length == 0 || content.Length > MaxBytes) throw new InvalidDataException("Fisier gol sau prea mare.");
+        // ANAF PDFs carry the declaration XML; the extracted XML is what gets stored.
+        if (DeclarationPdf.IsPdf(content)) content = DeclarationPdf.ExtractXml(content);
         var doc = DeclarationXml.Load(new MemoryStream(content));
         var declaration = DeclarationXml.Header(doc);
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);

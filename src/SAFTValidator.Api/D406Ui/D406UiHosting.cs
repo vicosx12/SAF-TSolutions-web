@@ -29,6 +29,26 @@ public static class D406UiHosting
         });
         app.UseAntiforgery();
         app.MapRazorComponents<D406App>().AddInteractiveServerRenderMode();
+        // Declarations selected together with the D406 file on the import page (PDF ANAF or XML).
+        app.MapPost("/api/d406-ui/{runId:guid}/declarations",async Task<IResult> (Guid runId,HttpRequest request,D406DeclarationService declarations,CancellationToken ct)=>{
+            if(!request.HasFormContentType) return Results.BadRequest(new{error="multipart/form-data required"});
+            var form=await request.ReadFormAsync(ct);
+            var results=new List<object>();
+            foreach(var file in form.Files.Take(20))
+            {
+                try
+                {
+                    if(file.Length==0||file.Length>D406DeclarationService.MaxBytes) throw new InvalidDataException("Fisier gol sau prea mare.");
+                    using var buffer=new MemoryStream();
+                    await file.CopyToAsync(buffer,ct);
+                    var saved=await declarations.SaveDeclarationAsync(runId,file.FileName,buffer.ToArray(),ct);
+                    results.Add(new{file=file.FileName,ok=true,kind=saved.Kind,luna=saved.Luna,an=saved.An,records=saved.Records});
+                }
+                catch(Exception ex) when(ex is InvalidDataException or System.Xml.XmlException or InvalidOperationException)
+                { results.Add(new{file=file.FileName,ok=false,error=ex.Message}); }
+            }
+            return Results.Ok(results);
+        }).DisableAntiforgery();
         app.MapGet("/api/d406-ui/{runId:guid}/{tab}",async Task<IResult> (Guid runId,string tab,int? skip,int? take,string? search,string? sort,bool? desc,long? parent,D406ReadService reader,CancellationToken ct)=>{
             try{
                 var page=await reader.ReadAsync(new(runId,tab,skip??0,take??50,search??"",sort??"",desc??false,parent),ct);

@@ -11,8 +11,8 @@
     </div>
     <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
     @if (ProblemCount > 0) { <span class="d300-errors">Erori: @ProblemCount</span> }
-    <label class="d300-upload">Incarca D300 (XML)
-        <InputFile accept=".xml" OnChange="Upload" disabled="@_busy" />
+    <label class="d300-upload">Incarca D300 (PDF/XML)
+        <InputFile accept=".xml,.pdf" OnChange="Upload" disabled="@_busy" />
     </label>
     <span>@(_result?.FileName is { } f ? $"Declaratie: {f}" : "Nicio declaratie D300 incarcata")</span>
 </div>
