@@ -516,7 +516,9 @@ WHERE t.RUN_ID=@run", c))
         _schemaReady = true;
     }
 
-    private static string Cui(string value) => value.Trim().ToUpperInvariant().Replace("RO", "");
+    // D406 RegistrationNumber carries the "00" type prefix (009602646) and may have "RO"; declarations use the bare CUI (9602646).
+    // The desktop compares against the header TaxRegistrationNumber, which is the bare CUI as well.
+    internal static string Cui(string value) => new string(value.Where(char.IsAsciiDigit).ToArray()).TrimStart('0');
 
     private static async Task<(string Cui, DateOnly Start, DateOnly End)> HeaderAsync(FbConnection c, Guid runId, CancellationToken ct)
     {
