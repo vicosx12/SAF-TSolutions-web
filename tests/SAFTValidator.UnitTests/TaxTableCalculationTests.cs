@@ -27,6 +27,7 @@ public class TaxTableCalculationTests
         // Current desktop safttva maps the 19% codes to the 2025 D300 rows 24.1 / 09.1.
         var t24 = r.Totals.Single(t => t.TTva == "24.1" && !t.Tvai);
         Assert.Equal((1000m, 50.49m, 949.51m, 0m, 210m, 10.60m), (t24.Rcd, t24.Rcc, t24.Sfd, t24.Sfc, t24.Rcdt, t24.Rcct));
+        Assert.StartsWith("Achizitii de bunuri si servicii taxabile", t24.Description);
         Assert.True(r.Totals.Single(t => t.TTva == "24.1" && t.Tvai).Rcd == 100);
         var t09 = r.Totals.Single(t => t.TTva == "09.1");
         Assert.Equal((2000m, 2000m, 420m), (t09.Rcc, t09.Sfc, t09.Rcct));

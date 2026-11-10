@@ -1,7 +1,7 @@
 [
 {
 "TaxType": "000",
-"Denumire2": "Cod utilizat doar in cazurile prezentate mai jos:\n\n- Pentru tranzactiile raportate in sectiunea GeneralLedgerEntries care nu sunt relevante\npentru raportarea de taxe si impozite se va raporta TaxType 000 si TaxCode 00000",
+"Denumire2": "Cod utilizat doar in cazurile prezentate mai jos:\n\n- Pentru tranzactiile raportate in sectiunea GeneralLedgerEntries care nu sunt relevante\npentru raportarea de taxe si impozite se va raporta TaxType 000 si TaxCode 000000.\n\n- Pentru operati",
 "Denumire": "Cod utilizat doar in cazurile prezentate mai jos:\n\n- Pentru tranzactiile raportate in sectiunea GeneralLedgerEntries care nu sunt relevante\npentru raportarea de taxe si impozite se va raporta TaxType 000 si TaxCode 00000"
 },
 {
@@ -21,7 +21,7 @@
 },
 {
 "TaxType": "103",
-"Denumire2": "Impozit pe profit /plati anticipate in contul impozitului pe profit anual datorat /datorate de persoane juridice române, altele decât cele de la pct.1, precum si de persoanele juridice cu sediul social in România, infiin",
+"Denumire2": "Impozit pe profit /plati anticipate in contul impozitului pe profit anual datorat /datorate de persoane juridice române, altele decât cele de la pct.1, precum si de persoanele juridice cu sediul social in România, infiintate potrivit legisl",
 "Denumire": "Impozit pe profit /plati anticipate in contul impozitului pe profit anual datorat /datorate de persoane juridice române, altele decât cele de la pct.1, precum si de persoanele juridice cu sediul social in România, infiin"
 },
 {
@@ -31,7 +31,7 @@
 },
 {
 "TaxType": "105",
-"Denumire2": "Impozit pe profit datorat de persoane juridice straine, altele decât cele de la pct.1 sau plati anticipate in contul impozitului pe profit anual, datorate de catre persoanele juridice straine care desfasoara activitate p",
+"Denumire2": "Impozit pe profit datorat de persoane juridice straine, altele decât cele de la pct.1 sau plati anticipate in contul impozitului pe profit anual, datorate de catre persoanele juridice straine care desfasoara activitate prin intermediul unui",
 "Denumire": "Impozit pe profit datorat de persoane juridice straine, altele decât cele de la pct.1 sau plati anticipate in contul impozitului pe profit anual, datorate de catre persoanele juridice straine care desfasoara activitate p"
 },
 {
@@ -291,12 +291,12 @@
 },
 {
 "TaxType": "251",
-"Denumire2": "Accize pentru berea/baza de bere din amestecul cu bauturi nealcoolice, la care ponderea gradelor Plato provenite din malt, cereale maltificabile si/sau nemaltificabile este mai mica de 30% din numarul total de grade Plat",
+"Denumire2": "Accize pentru berea/baza de bere din amestecul cu bauturi nealcoolice, la care ponderea gradelor Plato provenite din malt, cereale maltificabile si/sau nemaltificabile este mai mica de 30% din numarul total de grade Plato",
 "Denumire": "Accize pentru berea/baza de bere din amestecul cu bauturi nealcoolice, la care ponderea gradelor Plato provenite din malt, cereale maltificabile si/sau nemaltificabile este mai mica de 30% din numarul total de grade Plat"
 },
 {
 "TaxType": "252",
-"Denumire2": "Accize pentru bauturile fermentate, altele decât bere si vinuri, la care ponderea de alcool absolut (100%) provenita din fermentarea exclusiva a fructelor, sucurilor de fructe si sucurilor concentrate de fructe este mai",
+"Denumire2": "Accize pentru bauturile fermentate, altele decât bere si vinuri, la care ponderea de alcool absolut (100%) provenita din fermentarea exclusiva a fructelor, sucurilor de fructe si sucurilor concentrate de fructe este mai mica de 50%",
 "Denumire": "Accize pentru bauturile fermentate, altele decât bere si vinuri, la care ponderea de alcool absolut (100%) provenita din fermentarea exclusiva a fructelor, sucurilor de fructe si sucurilor concentrate de fructe este mai"
 },
 {
@@ -531,7 +531,7 @@
 },
 {
 "TaxType": "438",
-"Denumire2": "Contributia de asigurari sociale de sanatate, datorata pentru persoanele care se afla in concediu medical, conform Legii nr.95/2006 privind reforma in domeniul sanatatii, cu modificarile si completarile ulterioare si alt",
+"Denumire2": "Contributia de asigurari sociale de sanatate, datorata pentru persoanele care se afla in concediu medical, conform Legii nr.95/2006 privind reforma in domeniul sanatatii, cu modificarile si completarile ulterioare si alte deduceri conform l",
 "Denumire": "Contributia de asigurari sociale de sanatate, datorata pentru persoanele care se afla in concediu medical, conform Legii nr.95/2006 privind reforma in domeniul sanatatii, cu modificarile si completarile ulterioare si alt"
 },
 {
@@ -556,22 +556,22 @@
 },
 {
 "TaxType": "443",
-"Denumire2": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala suportata din fondul de asigurare pentru accidente de munca si boli",
+"Denumire2": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala suportata din fondul de asigurare pentru accidente de munca si boli profesionale",
 "Denumire": "Contributia pentru concedii si indemnizatii datorate de persoanele aflate in incapacitate de munca din cauza de accident de munca sau boala profesionala suportata din fondul de asigurare pentru accidente de munca si boli"
 },
 {
 "TaxType": "444",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata pentru persoanele care fac parte dintr-o familie care are dreptul la ajutor social, potrivit Legii nr. 416/2001 privind venitul minim garantat, cu modificarile si com",
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata pentru persoanele care fac parte dintr-o familie care are dreptul la ajutor social, potrivit Legii nr. 416/2001 privind venitul minim garantat, cu modificarile si completarile ulterioare",
 "Denumire": "Contributia de asigurari sociale de sanatate datorata pentru persoanele care fac parte dintr-o familie care are dreptul la ajutor social, potrivit Legii nr. 416/2001 privind venitul minim garantat, cu modificarile si com"
 },
 {
 "TaxType": "445",
-"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele, cetateni straini, aflate in centrele de cazare in vederea returnarii ori expulzarii, precum si pentru persoanele, cetateni straini, victime ale traficului d",
+"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele, cetateni straini, aflate in centrele de cazare in vederea returnarii ori expulzarii, precum si pentru persoanele, cetateni straini, victime ale traficului de persoane, care se ",
 "Denumire": "Contributia individuala de sanatate datorata pentru persoanele, cetateni straini, aflate in centrele de cazare in vederea returnarii ori expulzarii, precum si pentru persoanele, cetateni straini, victime ale traficului d"
 },
 {
 "TaxType": "446",
-"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele care se afla in executarea masurilor prevazute la art.105, 113, 114 din Codul penal, precum si pentru persoanele care se afla in perioada de amânare sau intr",
+"Denumire2": "Contributia individuala de sanatate datorata pentru persoanele care se afla in executarea masurilor prevazute la art.105, 113, 114 din Codul penal, precum si pentru persoanele care se afla in perioada de amânare sau intrerupere a executarii",
 "Denumire": "Contributia individuala de sanatate datorata pentru persoanele care se afla in executarea masurilor prevazute la art.105, 113, 114 din Codul penal, precum si pentru persoanele care se afla in perioada de amânare sau intr"
 },
 {
@@ -581,7 +581,7 @@
 },
 {
 "TaxType": "448",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata de angajator pentru persoanele care se afla in concediu medical pentru incapacitate de munca, urmare unui accident de munca sau boala profesionala suportata din FAAMB",
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata de angajator pentru persoanele care se afla in concediu medical pentru incapacitate de munca, urmare unui accident de munca sau boala profesionala suportata din FAAMBP, conform Legii nr.",
 "Denumire": "Contributia de asigurari sociale de sanatate datorata de angajator pentru persoanele care se afla in concediu medical pentru incapacitate de munca, urmare unui accident de munca sau boala profesionala suportata din FAAMB"
 },
 {
@@ -596,12 +596,12 @@
 },
 {
 "TaxType": "451",
-"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala",
+"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala ",
 "Denumire": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din drepturi de proprietate intelectuala"
 },
 {
 "TaxType": "452",
-"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor",
+"Denumire2": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent",
 "Denumire": "Contributia individuala de asigurari sociale datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor"
 },
 {
@@ -636,7 +636,7 @@
 },
 {
 "TaxType": "462",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a c",
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a contractelor de agent",
 "Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri din activitati desfasurate in baza contractelor/conventiilor civile incheiate potrivit Codului civil, precum si a c"
 },
 {
@@ -646,17 +646,17 @@
 },
 {
 "TaxType": "464",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venitul obtinut dintr-o asociere cu o  microintreprindere, potrivit titlului IV^1 din Codul Fiscal, care nu genereaza o pers",
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venitul obtinut dintr-o asociere cu o  microintreprindere, potrivit titlului IV^1 din Codul Fiscal, care nu genereaza o persoana juridica",
 "Denumire": "Contributia individuala de asigurari sociale de sanatate datorata de persoanele care realizeaza venitul obtinut dintr-o asociere cu o  microintreprindere, potrivit titlului IV^1 din Codul Fiscal, care nu genereaza o pers"
 },
 {
 "TaxType": "465",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din asocierile fara personalitate juridica prevazute la ar",
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din asocierile fara personalitate juridica prevazute la art. 13 lit. e) din Co",
 "Denumire": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din asocierile fara personalitate juridica prevazute la ar"
 },
 {
 "TaxType": "466",
-"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din activitatile agricole prevazute la art. 71 lit. d) din",
+"Denumire2": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din activitatile agricole prevazute la art. 71 lit. d) din Codul Fiscal",
 "Denumire": "Contributia individuala de asigurari sociale de sanatate  datorata de  persoanele care realizeaza venituri, in regim de retinere la sursa a impozitului pe venit, din activitatile agricole prevazute la art. 71 lit. d) din"
 },
 {
@@ -686,7 +686,7 @@
 },
 {
 "TaxType": "472",
-"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute din asocierea cu o persoana juridica, contribuabil, potrivit Legii nr. 170/2016 privind impozitul specific, cu modific",
+"Denumire2": "Contributia de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute din asocierea cu o persoana juridica, contribuabil, potrivit Legii nr. 170/2016 privind impozitul specific, cu modificarile si completaril",
 "Denumire": "Contributia de asigurari sociale de sanatate datorata de persoanele care realizeaza venituri obtinute din asocierea cu o persoana juridica, contribuabil, potrivit Legii nr. 170/2016 privind impozitul specific, cu modific"
 },
 {
@@ -726,12 +726,12 @@
 },
 {
 "TaxType": "483",
-"Denumire2": "Contributia de asigurari sociale, datorata de catre persoanele fizice care au calitatea de angajati sau pentru care exista obligatia platii contributiei de asigurari sociale, potrivit legii si care isi desfasoara activit",
+"Denumire2": "Contributia de asigurari sociale, datorata de catre persoanele fizice care au calitatea de angajati sau pentru care exista obligatia platii contributiei de asigurari sociale, potrivit legii si care isi desfasoara activitatea in domeniul con",
 "Denumire": "Contributia de asigurari sociale, datorata de catre persoanele fizice care au calitatea de angajati sau pentru care exista obligatia platii contributiei de asigurari sociale, potrivit legii si care isi desfasoara activit"
 },
 {
 "TaxType": "484",
-"Denumire2": "Contributia asiguratorie pentru munca, datorata de catre persoanele fizice si juridice care au calitatea de angajatori si care desfasoara activitatea in domeniul constructiilor conform art. 60 pct. 5 din Legea nr.227/201",
+"Denumire2": "Contributia asiguratorie pentru munca, datorata de catre persoanele fizice si juridice care au calitatea de angajatori si care desfasoara activitatea in domeniul constructiilor conform art. 60 pct. 5 din Legea nr.227/2015 privind Codul fisc",
 "Denumire": "Contributia asiguratorie pentru munca, datorata de catre persoanele fizice si juridice care au calitatea de angajatori si care desfasoara activitatea in domeniul constructiilor conform art. 60 pct. 5 din Legea nr.227/201"
 },
 {
@@ -961,7 +961,7 @@
 },
 {
 "TaxType": "617",
-"Denumire2": "Impozit pe castingul din operatiuni de vanzare - cumparare de valute la termen, pe baza de contract, precum si din alte operatiuni de acest gen, altele decat cele cu instrumente financiare tranzactionate pe piete autoriz",
+"Denumire2": "Impozit pe castingul din operatiuni de vanzare - cumparare de valute la termen, pe baza de contract, precum si din alte operatiuni de acest gen, altele decat cele cu instrumente financiare tranzactionate pe piete autorizate si supravegheate",
 "Denumire": "Impozit pe castingul din operatiuni de vanzare - cumparare de valute la termen, pe baza de contract, precum si din alte operatiuni de acest gen, altele decat cele cu instrumente financiare tranzactionate pe piete autoriz"
 },
 {
@@ -1006,7 +1006,7 @@
 },
 {
 "TaxType": "626",
-"Denumire2": "Plati anticipate ale impozitului pentru unele venituri din activitati independente, precum si pentru venituri din alte surse prevazute la art. 114 alin.(2) lit. k ^ 1) din Legea 227/2015, cu modificarile si completarile",
+"Denumire2": "Plati anticipate ale impozitului pentru unele venituri din activitati independente, precum si pentru venituri din alte surse prevazute la art. 114 alin.(2) lit. k ^ 1) din Legea 227/2015, cu modificarile si completarile ulterioare",
 "Denumire": "Plati anticipate ale impozitului pentru unele venituri din activitati independente, precum si pentru venituri din alte surse prevazute la art. 114 alin.(2) lit. k ^ 1) din Legea 227/2015, cu modificarile si completarile"
 },
 {
