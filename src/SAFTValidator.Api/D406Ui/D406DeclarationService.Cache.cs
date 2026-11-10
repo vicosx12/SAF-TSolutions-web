@@ -18,7 +18,9 @@ public sealed partial class D406DeclarationService
     {
         if (!Cache.ContainsKey((runId, kind)) && Cache.Keys.Select(k => k.Run).Distinct().Count() >= MaxCachedRuns)
             foreach (var run in Cache.Keys.Select(k => k.Run).Where(r => r != runId).Distinct().ToList()) Invalidate(run);
-        var entry = Cache.GetOrAdd((runId, kind), _ => new Lazy<Task<object>>(async () => (object)(await compute())!));
+        // Task.Run detaches the shared computation from the Blazor circuit that started it: if that circuit closes (refresh,
+        // navigation) its dispatcher stops and every other caller awaiting the cached task would hang forever.
+        var entry = Cache.GetOrAdd((runId, kind), _ => new Lazy<Task<object>>(() => Task.Run(async () => (object)(await compute().ConfigureAwait(false))!)));
         try { return (T)await entry.Value; }
         catch
         {
