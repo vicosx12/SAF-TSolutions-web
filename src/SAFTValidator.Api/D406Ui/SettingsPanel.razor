@@ -1,0 +1,86 @@
+@inject D406DeclarationService Declarations
+@inject IJSRuntime JS
+@inject Microsoft.Extensions.Logging.ILogger<SettingsPanel> Logger
+
+@* Desktop page Setari. Font and colours apply to the web grids (kept in the browser); the processing switches belong to the
+   desktop import engine and are shown as the web applies them. *@
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_data is not null)
+{
+    <div class="settings">
+        <div>
+            <div class="row" style="align-items:flex-start">
+                <span><a href="/" class="mud-button">XML &gt;</a></span>
+                <textarea readonly rows="4" style="width:420px">@_data.FileName</textarea>
+            </div>
+            <div class="row" style="margin-top:24px"><span>Name</span><input readonly style="width:420px" value="@_data.Name" /></div>
+            <div class="row"><span>Period</span><input readonly value="@_data.Start.ToString("dd.MM.yyyy")" /><input readonly value="@_data.End.ToString("dd.MM.yyyy")" />
+                <span style="margin-left:40px">Type</span><input readonly value="@_data.Type" /></div>
+
+            <div class="opts">
+                <div>
+                    <label><input type="checkbox" disabled /> Send the report</label>
+                    <label><input type="checkbox" disabled /> TVA problems</label>
+                    <label><input type="checkbox" disabled /> TaxBase</label>
+                    <label><input type="checkbox" disabled /> Total/Sintetice</label>
+                    <label style="margin-top:24px"><input type="checkbox" disabled /> <b style="color:#1a7f37">DOM/SAX (auto)</b></label>
+                </div>
+                <div>
+                    <div class="row"><span style="width:200px">TotalChecks</span><input readonly style="width:40px" /></div>
+                    <div class="row"><span style="width:200px">TotalSegmentsInsequence</span><input readonly style="width:40px;text-align:right" value="@_data.TotalSegments" /></div>
+                    <div class="row"><span style="width:200px">SegmentIndex</span><input readonly style="width:40px;text-align:right" value="@_data.SegmentIndex" /></div>
+                    <label style="margin-top:24px"><input type="checkbox" disabled /> not nsSAFT</label>
+                    <label><input type="checkbox" disabled /> not Console</label>
+                </div>
+                <div style="padding-top:150px">
+                    <label><input type="checkbox" disabled /> try Fast</label>
+                    <label><input type="checkbox" disabled /> Keep XML</label>
+                </div>
+            </div>
+            <p class="note">Optiunile de mai sus tin de motorul de import desktop (DOM/SAX, nsSAFT, consola, XML pastrat). Web-ul importa intotdeauna in flux,
+                cu valorile implicite ale desktopului pentru TaxBase si TVA problems; grilele web se incarca virtual, deci Show RecNo nu se aplica.</p>
+        </div>
+        <div>
+            <div class="row">
+                <select @bind="_font" @bind:after="Apply">
+                    @foreach (var f in Fonts){<option value="@f">@f</option>}
+                </select>
+                <select @bind="_size" @bind:after="Apply">
+                    @foreach (var s in Sizes){<option value="@s">@s</option>}
+                </select>
+            </div>
+            <div class="colors">
+                <h4>Culori</h4>
+                <label>Fundal Diferente <input type="color" @bind="_diff" @bind:after="Apply" /></label>
+                <label>Fundal erori <input type="color" @bind="_err" @bind:after="Apply" /></label>
+                <label>Fundal coloane ANAF <input type="color" @bind="_anaf" @bind:after="Apply" /></label>
+            </div>
+            <button type="button" style="margin-top:60px;padding:16px 28px" @onclick="Reset">Implicit</button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    private SettingsData? _data;
+    private string? _error;
+    private string _font = "Segoe UI", _size = "12", _diff = "#fffbd6", _err = "#ffe1e1", _anaf = "#f2f2f2";
+    private static readonly string[] Fonts = ["Segoe UI", "MS Sans Serif", "Arial", "Tahoma", "Verdana", "Calibri", "Courier New"];
+    private static readonly string[] Sizes = ["8", "9", "10", "11", "12", "13", "14"];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        try { _data = await Declarations.SettingsAsync(RunId, CancellationToken.None); }
+        catch (Exception ex) { _error = "Setarile nu au putut fi citite. Verifica logul API."; Logger.LogError(ex, "Settings failed for {RunId}", RunId); }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (!first) return;
+        var saved = await JS.InvokeAsync<string[]?>("d406Settings.get");
+        if (saved is { Length: 5 }) { (_font, _size, _diff, _err, _anaf) = (saved[0], saved[1], saved[2], saved[3], saved[4]); StateHasChanged(); }
+    }
+
+    private async Task Apply() => await JS.InvokeVoidAsync("d406Settings.set", new[] { _font, _size, _diff, _err, _anaf });
+    private async Task Reset() { (_font, _size, _diff, _err, _anaf) = ("Segoe UI", "12", "#fffbd6", "#ffe1e1", "#f2f2f2"); await Apply(); }
+}

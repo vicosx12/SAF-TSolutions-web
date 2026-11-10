@@ -12,7 +12,7 @@ public sealed class D406StreamingParser(ID406ImportSink sink, Action<string,D406
    while(await r.ReadAsync()){
     ct.ThrowIfCancellationRequested();if(r.NodeType!=XmlNodeType.Element)continue;var n=r.LocalName;
     if(n=="AuditFile"&&r.NamespaceURI!=ExpectedNs)throw new InvalidDataException($"Namespace D406 neaÈ™teptat: {r.NamespaceURI}");
-    if(n=="Header"){var x=await ReadElementAsync(r,ct);await sink.BeginAsync(runId,Header(x),ct);continue;}
+    if(n=="Header"){var x=await ReadElementAsync(r,ct);await sink.BeginAsync(runId,Header(x),ct);await sink.WriteMasterRecordAsync(runId,Extra(++masterOrdinal,"HeaderExtra",0,x,X(x,"Company"),"Name"),ct);continue;}
     if(n is "SalesInvoices" or "PurchaseInvoices"){section=n;invoiceSide=n=="SalesInvoices"?"Sales":"Purchase";continue;}
     if(n=="Payments"){section=n;continue;}
     if(n=="GeneralLedgerEntries"){section=n;continue;}
