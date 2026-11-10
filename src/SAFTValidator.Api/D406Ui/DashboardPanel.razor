@@ -1,0 +1,185 @@
+@using Microsoft.AspNetCore.Components.Forms
+@inject D406DeclarationService Declarations
+@inject NavigationManager Navigation
+@inject Microsoft.Extensions.Logging.ILogger<DashboardPanel> Logger
+
+@* Desktop D406 page (saft2_declaratie.scx Pagini.D406): sections with Inregistrari / Linii / Erori, Log / Help, declarations. *@
+@if (_busy && _data is null)
+{
+    <div class="dash-loading"><MudProgressCircular Indeterminate="true" Color="Color.Primary" /> <span>Se calculeaza dashboard-ul (conturi, parteneri, GLE, corelari)...</span></div>
+}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_data is { } d)
+{
+    var imp = d.Import;
+    <section class="dash-hero">
+        <div>
+            <div class="dash-eyebrow">Declaratia informativa D406 · SAF-T</div>
+            <h2>@(imp.FileName.Length > 0 ? imp.FileName : "Import D406")</h2>
+            <div class="dash-meta">
+                <span>CUI <b>@imp.RegistrationNo</b></span><span>Perioada <b>@imp.PeriodStart – @imp.PeriodEnd</b></span>
+                <span>Moneda <b>@imp.Currency</b></span>@if (imp.Software.Length > 0){<span>Software <b>@imp.Software</b></span>}
+            </div>
+        </div>
+        <div class="dash-status @(imp.Error.Length > 0 ? "bad" : "ok")">
+            <span class="dot"></span>@(imp.Error.Length > 0 ? "Import esuat" : imp.Status)
+            @if (imp.Completed is { } done)
+            {
+                <small>extragerea datelor a fost efectuata in @((done - imp.Started).TotalSeconds.ToString("0.000", Us)) secunde</small>
+            }
+        </div>
+    </section>
+
+    <section class="dash-kpis">
+        <div class="kpi"><span>Inregistrari</span><b>@Fmt(d.Modules.Where(m => m.Group != "Correlations").Sum(m => m.Records ?? 0))</b><small>@d.Modules.Count(m => m.Group != "Correlations" && m.Records > 0) sectiuni D406 cu date</small></div>
+        <div class="kpi"><span>Linii</span><b>@Fmt(d.Modules.Sum(m => m.Lines ?? 0))</b><small>GLE, facturi, plati</small></div>
+        <div class="kpi @(TotalErrors > 0 ? "warn" : "good")"><span>Inregistrari cu probleme</span><b>@Fmt(TotalErrors)</b><small>@d.Modules.Count(m => m.Errors > 0) sectiuni afectate</small></div>
+        <div class="kpi"><span>Declaratii incarcate</span><b>@d.Declarations.Count</b><small>@(d.Declarations.Count == 0 ? "incarca D300, D390, D394, D112..." : string.Join(", ", d.Declarations.Select(x => x.Kind)))</small></div>
+        @if (d.GleTotals is { } g)
+        {
+            var diff = g.Xml is null ? (decimal?)null : g.Xml.TotalDebit - g.Calculated.TotalDebit + (g.Xml.TotalCredit - g.Calculated.TotalCredit);
+            <div class="kpi @(diff is null ? "" : diff == 0 ? "good" : "warn")"><span>GLE Debit / Credit</span><b>@Plain(g.Calculated.TotalDebit)</b>
+                <small>@(g.Xml is null ? "totaluri XML neimportate" : diff == 0 ? "identic cu totalurile din XML" : $"diferenta fata de XML: {Plain(diff!.Value)}")</small></div>
+        }
+    </section>
+
+    <div class="dash-main">
+        <section class="dash-card dash-sections">
+            <table>
+                <thead><tr><th></th><th class="num">Inregistrari</th><th class="num">Linii</th><th class="num">Erori</th></tr></thead>
+                @foreach (var group in d.Modules.GroupBy(m => m.Group))
+                {
+                    <tbody>
+                        <tr class="dash-group"><td colspan="4">@group.Key</td></tr>
+                        @foreach (var m in group)
+                        {
+                            <tr class="@(m.Records is null or 0 ? "empty" : "")">
+                                <td>@if (m.Link is not null){<a href="@Url(m.Link, false)">@m.Name</a>}else{<span>@m.Name</span>}</td>
+                                <td class="num">@(m.Failure is not null ? "!" : m.Records is null ? "" : Fmt(m.Records.Value))</td>
+                                <td class="num">@(m.Lines is null ? "" : "/ " + Fmt(m.Lines.Value))</td>
+                                <td class="num">
+                                    @if (m.Failure is not null) { <span class="err-chip fail" title="@m.Failure">calcul esuat</span> }
+                                    else if (m.Errors > 0 && m.Link is not null) { <a class="err-chip" href="@Url(m.Link, true)" title="Deschide pagina cu „Numai probleme”">(@Fmt(m.Errors.Value))</a> }
+                                    else if (m.Errors is null && m.Records > 0) { <span class="todo" title="Verificarea desktop pentru aceasta sectiune nu este inca portata">—</span> }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+        </section>
+
+        <section class="dash-card dash-side">
+            <div class="dash-tabs">
+                <button type="button" class="@(_tab == "log" ? "active" : "")" @onclick="@(() => _tab = "log")">Log</button>
+                <button type="button" class="@(_tab == "decl" ? "active" : "")" @onclick="@(() => _tab = "decl")">Declaratii</button>
+                <button type="button" class="@(_tab == "help" ? "active" : "")" @onclick="@(() => _tab = "help")">Help</button>
+            </div>
+            @if (_tab == "log")
+            {
+                <div class="dash-console">
+                    @foreach (var e in d.Log)
+                    {
+                        <div><span class="t">@e.At.ToString("HH:mm:ss", Us)</span> <span class="s">@e.Source :</span> @e.Message</div>
+                    }
+                </div>
+            }
+            else if (_tab == "decl")
+            {
+                <label class="dash-drop @(_uploading ? "busy" : "")">
+                    <InputFile multiple accept=".xml" OnChange="Upload" disabled="@_uploading" />
+                    <b>Incarca declaratii XML</b>
+                    <span>D300, D390, D394, D112 (declaratieUnica), D100, D207 · se pot selecta mai multe fisiere odata</span>
+                    <small>Se verifica CUI-ul si luna, ca in desktop: D112 este acceptata si pentru luna anterioara.</small>
+                </label>
+                @if (_uploading){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+                @foreach (var u in _uploads)
+                {
+                    <div class="upload-row @(u.Ok ? "ok" : "bad")"><b>@u.File</b><span>@u.Message</span></div>
+                }
+                <table class="dash-decl">
+                    <thead><tr><th>Tip</th><th>Fisier</th><th>Luna</th><th class="num">Inregistrari</th><th>Incarcat</th></tr></thead>
+                    <tbody>
+                    @foreach (var x in d.Declarations)
+                    {
+                        <tr><td><b>@x.Kind</b></td><td>@x.FileName</td><td>@x.Luna.@x.An</td><td class="num">@x.Records</td><td>@x.UploadedAt.ToString("yyyy-MM-dd HH:mm", Us)</td></tr>
+                    }
+                    @if (d.Declarations.Count == 0) { <tr><td colspan="5" class="muted">Nicio declaratie incarcata.</td></tr> }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <dl class="dash-help">
+                    @foreach (var (flag, text) in Codes) { <dt>@flag</dt><dd>@text</dd> }
+                </dl>
+            }
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    private DashboardData? _data;
+    private string? _error;
+    private bool _busy, _uploading;
+    private string _tab = "log";
+    private readonly List<(string File, bool Ok, string Message)> _uploads = [];
+
+    private static readonly System.Globalization.CultureInfo Us = System.Globalization.CultureInfo.InvariantCulture;
+    private static string Fmt(long v) => v.ToString("#,##0", Us);
+    private static string Plain(decimal v) => v.ToString("#,##0.00", Us);
+    private long TotalErrors => _data?.Modules.Sum(m => (long)(m.Errors ?? 0)) ?? 0;
+    private string Url(string link, bool problems) => $"/d406/{RunId}?{link}{(problems ? "&problems=true" : "")}";
+
+    // Explicatie codes set by the ported desktop checks (saft_import_prelucrare/calcule/declaratii, moneda_post).
+    private static readonly (string, string)[] Codes =
+    [
+        ("#Cont", "Contul este folosit in tranzactii, facturi sau plati, dar lipseste din GeneralLedgerAccounts."),
+        ("#Clasa8", "Cont din clasele 8–9 cu rulaje."),
+        ("#DCD / #DCC", "Soldul initial + rulajele nu dau soldul final (debit / credit), dupa tipul contului din planul de conturi."),
+        ("#Customer / #Supplier", "Partener folosit in GeneralLedgerEntries pe un cont de clienti / furnizori, dar lipsa din MasterFiles."),
+        ("#Analitice", "Contul are parteneri lipsa din MasterFiles."),
+        ("#Customers / #Suppliers", "Contul are clienti / furnizori cu probleme."),
+        ("#Dubluri", "Acelasi partener apare de mai multe ori pe acelasi cont."),
+        ("#Tax", "Cod de taxa folosit in GeneralLedgerEntries, dar lipsa din TaxTable."),
+        ("#Baza", "GLE: baza diferita de suma liniei cu peste 1 leu. Corelari: baza din declaratie diferita de SAF-T."),
+        ("#TVA", "GLE: TVA raportat diferit de baza x cota. Corelari: TVA din declaratie diferit de SAF-T."),
+        ("#B=T", "Suma liniei este egala cu TVA-ul."),
+        ("#D390", "Operatiune intracomunitara gasita in D390 dupa prefixul inversat al partenerului (01↔05, 02↔06)."),
+        ("#Curs", "Moneda diferita de moneda declaratiei, fara curs de schimb."),
+        ("#VAC / #VAc / #VaC", "Valoarea in valuta este egala cu suma in lei / are semn opus sumei."),
+    ];
+
+    protected override async Task OnParametersSetAsync() => await Load();
+
+    private async Task Load()
+    {
+        _busy = true; _error = null;
+        try { _data = await Declarations.DashboardAsync(RunId, CancellationToken.None); }
+        catch (Exception ex) { _error = "Dashboard-ul nu a putut fi incarcat. Verifica RunId si logul API."; Logger.LogError(ex, "Dashboard failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+
+    private async Task Upload(InputFileChangeEventArgs e)
+    {
+        _uploading = true; _uploads.Clear();
+        foreach (var file in e.GetMultipleFiles(20))
+        {
+            try
+            {
+                await using var stream = file.OpenReadStream(D406DeclarationService.MaxBytes);
+                using var buffer = new MemoryStream();
+                await stream.CopyToAsync(buffer);
+                var saved = await Declarations.SaveDeclarationAsync(RunId, file.Name, buffer.ToArray(), CancellationToken.None);
+                _uploads.Add((file.Name, true, $"{saved.Kind} {saved.Luna}.{saved.An} · CUI {saved.Cui}={saved.D406Cui} · {saved.Records} inregistrari{(saved.Kind == "D112A" ? " · luna anterioara" : "")}"));
+            }
+            catch (Exception ex) when (ex is InvalidDataException or System.Xml.XmlException or IOException)
+            { _uploads.Add((file.Name, false, ex.Message)); }
+            catch (Exception ex)
+            { _uploads.Add((file.Name, false, "Declaratia nu a putut fi salvata.")); Logger.LogError(ex, "Declaration upload failed for {RunId}", RunId); }
+        }
+        _uploading = false;
+        await Load();
+    }
+}

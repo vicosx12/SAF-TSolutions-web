@@ -23,11 +23,24 @@ public static class DeclarationXml
         var kind = root.Name.LocalName switch
         {
             "declaratie300" => "D300", "declaratie394" => "D394", "declaratie390" => "D390",
+            "declaratieUnica" => "D112", "declaratie100" => "D100", "declaratie207" => "D207",
             var other => throw new InvalidDataException($"Declaratie nesuportata: {other}."),
         };
         string A(string name) => Attr(root, name);
-        var luna = int.TryParse(A("luna"), out var m) ? m.ToString("00", CultureInfo.InvariantCulture) : "";
-        return new(kind, A("cui"), luna, A("an"));
+        // Verificare: D112 uses luna_r/an_r and the first cif="..." in the file; the others luna/an/cui on the root.
+        var d112 = kind == "D112";
+        var luna = int.TryParse(A(d112 ? "luna_r" : "luna"), out var m) ? m.ToString("00", CultureInfo.InvariantCulture) : "";
+        var cui = d112 ? doc.Descendants().SelectMany(e => e.Attributes()).FirstOrDefault(a => a.Name.LocalName == "cif")?.Value.Trim() ?? "" : A("cui");
+        return new(kind, cui, luna, A(d112 ? "an_r" : "an"));
+    }
+
+    /// <summary>Rows the desktop loads per declaration (D394 op1, D390 operatie, D112 angajatorA, D100 obligatie, D207 benef).</summary>
+    public static int RecordCount(XDocument doc, string kind)
+    {
+        var tag = kind switch { "D394" => "op1", "D390" => "operatie", "D112" or "D112A" => "angajatorA", "D100" => "obligatie", "D207" => "benef", _ => null };
+        // D300 is one declaration (root attributes), shown as one record.
+        if (kind == "D300") return 1;
+        return tag is null ? 0 : doc.Descendants().Count(e => e.Name.LocalName == tag);
     }
 
     public static IReadOnlyList<D394Op1> D394(XDocument doc) =>

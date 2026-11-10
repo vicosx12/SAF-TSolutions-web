@@ -17,41 +17,6 @@
         <MudTextField T="string" Label="Deschide alt RunId" @bind-Value="_runInput" />
         <MudButton OnClick="OpenRun" Disabled="_busy">Deschide</MudButton>
     </MudPaper>
-    @if (ActivePage.Top.Caption == "D406")
-    {
-    <MudPaper Class="pa-3 my-3">
-        <MudText Typo="Typo.h6">Sumar date importate</MudText>
-        <MudText Typo="Typo.body2">Numărări din înregistrările persistate pentru acest RunId; erorile de import și corelările fiscale nu sunt disponibile în această vizualizare.</MudText>
-        @if (_countsBusy)
-        {
-            <MudProgressLinear Indeterminate="true" />
-        }
-        else if (_counts is not null)
-        {
-            <div class="d406-nav">
-                @foreach (var group in D406Catalog.All.GroupBy(x => x.Group))
-                {
-                    <div class="d406-group"><strong>@group.Key</strong>
-                    @foreach (var item in group)
-                    {
-                        <MudButton Variant="Variant.Text" Color="Color.Primary"
-                                   Href="@($"/d406/{RunId}?tab={item.Key}")">
-                            @item.Label: @_counts.GetValueOrDefault(item.Key) rânduri
-                        </MudButton>
-                    }
-                    </div>
-                }
-            </div>
-        }
-        else if (!string.IsNullOrEmpty(_countsError))
-        {
-            <MudText Color="Color.Error">Sumarul nu a putut fi încărcat.</MudText>
-        }
-        <MudAlert Severity="Severity.Info" Dense="true" Class="mt-2">
-            Numărul de linii este disponibil în modulele cu grid-uri de detalii. Verificarea corelărilor și erorile aferente nu sunt implementate.
-        </MudAlert>
-    </MudPaper>
-    }
     <nav class="d406-tabs" aria-label="Pagini SAF-T">
         @foreach (var top in D406DesktopLayout.Top)
         {
@@ -78,6 +43,10 @@
     else if (Section is null && Spec.Key == "accounts")
     {
         <GlaPanel RunId="RunId" OnlyProblems="@(Problems)" />
+    }
+    else if (Section is null && Spec.Key == "header")
+    {
+        <DashboardPanel RunId="RunId" />
     }
     else if (Section is null && Spec.Key is "transactions" or "gl-lines" or "gl-tax")
     {
@@ -208,9 +177,6 @@
     private (DesktopPage Top, DesktopPage? Sub) ActivePage => D406DesktopLayout.Active(Spec.Key, Origin, Section);
     private D406Page _page=new([],[],0);
     private RunContext? _context;
-    private IReadOnlyDictionary<string,long>? _counts;
-    private bool _countsBusy;
-    private string? _countsError;
     private D406Row? _selected;
     private string _runInput="",_searchInput="";
     private string? _error;
@@ -218,7 +184,7 @@
     private long _version;
     private CancellationTokenSource? _cts;
     private HashSet<string> _hidden=[];
-    private GridSpec Spec=>D406Catalog.All.FirstOrDefault(x=>x.Key==Tab)??D406Catalog.Get("accounts");
+    private GridSpec Spec=>D406Catalog.All.FirstOrDefault(x=>x.Key==Tab)??D406Catalog.Get("header");
     private int SafeSkip=>Math.Clamp(Skip,0,100000000);
     private int SafeTake=>new[]{25,50,100,250,500}.Contains(Take)?Take:50;
     private IReadOnlyList<DisplayColumn> VisibleColumns => View=="desktop" && DesktopProjection.Length>0
@@ -234,16 +200,12 @@
         _detailVersion++;_detailCts?.Cancel();_detailCts?.Dispose();_detailCts=null;_detailBusy=false;ClearDetailPages();
         _cts?.Cancel();_cts?.Dispose();_cts=new();var token=_cts.Token;
         _busy=true;_error=null;_selected=null;_page=new([],[],0);
-        _countsBusy=true;_countsError=null;_counts=null;
         _runInput=RunId.ToString();_searchInput=SearchText??"";
         _hidden=(Hidden??"").Split(',',StringSplitOptions.RemoveEmptyEntries).ToHashSet();
         try
         {
             var context=await Reader.ContextAsync(RunId,token);
-            try { var counts=await Reader.ModuleCountsAsync(RunId,token); if(version==_version) _counts=counts; }
-            catch(OperationCanceledException){throw;}
-            catch(Exception ex){ if(version==_version){_countsError="Sumarul indisponibil.";Logger.LogError(ex,"D406 summary read failed for {RunId}",RunId);} }
-            if(Section is not null || Spec.Key is "accounts" or "customers" or "suppliers" or "tax" or "uom" or "products" or "transactions" or "gl-lines" or "gl-tax"){if(version==_version)_context=context;return;}
+            if(Section is not null || Spec.Key is "accounts" or "customers" or "suppliers" or "tax" or "uom" or "products" or "transactions" or "gl-lines" or "gl-tax" or "header"){if(version==_version)_context=context;return;}
             var page=await Reader.ReadAsync(new(RunId,Spec.Key,SafeSkip,SafeTake,SearchText??"",Sort??"",Desc,Parent),token);
             if(version!=_version)return;
             _context=context;_page=page;
@@ -255,9 +217,9 @@
         catch(OperationCanceledException){}
         catch(Exception ex)
         {
-            if(version==_version){_context=null;_countsError="Sumarul indisponibil.";_error="Citirea a esuat. Verifica RunId, filtrele si logul API.";Logger.LogError(ex,"D406 UI read failed for {RunId}",RunId);}
+            if(version==_version){_context=null;_error="Citirea a esuat. Verifica RunId, filtrele si logul API.";Logger.LogError(ex,"D406 UI read failed for {RunId}",RunId);}
         }
-        finally{if(version==_version){_busy=false;_countsBusy=false;}}
+        finally{if(version==_version){_busy=false;}}
     }
     private void Go(string? tab=null,int? skip=null,int? take=null,string? search=null,string? sort=null,bool? desc=null,
                     long? parent=null,bool clearParent=false,string? selected=null,bool clearSelected=false,string? hidden=null,bool reset=false)
@@ -268,7 +230,7 @@
             ["search"]=reset?"":search??SearchText??"",["sort"]=reset?"":sort??Sort??"",["desc"]=reset?false:desc??Desc,
             ["parent"]=reset||clearParent?null:parent??Parent,
             ["selected"]=reset||clearSelected?null:selected??Selected,
-            ["hidden"]=hidden??Hidden??"",["view"]=View??"raw",["origin"]=reset?null:Origin,["section"]=null
+            ["hidden"]=hidden??Hidden??"",["view"]=View??"raw",["origin"]=reset?null:Origin,["section"]=null,["problems"]=null
         };
         Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(values));
     }
@@ -282,7 +244,7 @@
         if(key is not null){SwitchTab(key);return;}
         var section=target is null?top.Caption:target.Path(top);
         Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(new Dictionary<string,object?>{
-            ["tab"]=Spec.Key,["section"]=section,["skip"]=0,["search"]="",["sort"]="",["desc"]=false,["parent"]=null,["selected"]=null,["hidden"]="",["origin"]=null}));
+            ["tab"]=Spec.Key,["section"]=section,["skip"]=0,["search"]="",["sort"]="",["desc"]=false,["parent"]=null,["selected"]=null,["hidden"]="",["origin"]=null,["problems"]=null}));
     }
     private void ToggleView()=>Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("view",View=="desktop"?"raw":"desktop"));
     private void Search()=>Go(skip:0,search:_searchInput,clearSelected:true);
@@ -310,7 +272,7 @@
     private IReadOnlyDictionary<string,decimal> _glFileTotals=EmptyTotals;
     private IReadOnlyList<DisplayColumn> GlColumns=>DesktopDetailColumns(_glPage,"GridGeneralLedgerEntriesLines");
     private IReadOnlyList<DisplayColumn> TaxColumns=>DesktopDetailColumns(_taxPage,"GridGeneralLedgerEntriesLinesTax");
-    private string GlFooterLabel=>$"Total :{_counts?.GetValueOrDefault("transactions") ?? 0} inreg.";
+    private string GlFooterLabel=>$"Total :{_page.Total} inreg.";
     // Same column order and captions as the VFP grid; unmapped desktop columns render empty.
     private IReadOnlyList<DisplayColumn> DesktopDetailColumns(D406Page page,string grid)=>
         View!="raw" && DesktopColumns.All.TryGetValue(grid,out var cols)
@@ -382,6 +344,6 @@
         Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(values));
     }
     private void OpenRun()
-    {if(Guid.TryParse(_runInput,out var id))Navigation.NavigateTo($"/d406/{id}?tab=accounts&take=50");else _error="RunId invalid.";}
+    {if(Guid.TryParse(_runInput,out var id))Navigation.NavigateTo($"/d406/{id}?tab=header");else _error="RunId invalid.";}
     public void Dispose(){++_version;_cts?.Cancel();_cts?.Dispose();}
 }

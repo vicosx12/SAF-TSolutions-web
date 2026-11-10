@@ -60,7 +60,7 @@ public sealed class GleTax
     public string AccountId { get; init; } = "";
     public string Description { get; set; } = "";
     public string Dc { get; init; } = "";
-    public decimal Amount { get; init; }
+    public decimal Amount { get; set; }
     public string TaxType { get; init; } = "";
     public string TaxCode { get; init; } = "";
     public decimal TaxPercentage { get; set; }
@@ -134,11 +134,17 @@ public static class GeneralLedgerEntriesCalculation
                     // !llTaxBase: an empty TaxBase is replaced by TaxBase2 after the differences are computed.
                     TaxBase = i.TaxBase == 0 && taxBase2 != 0 ? taxBase2 : i.TaxBase,
                 };
+                // PROCEDURE D300 (Vicos 06.07.2023) negates Amount and TaxBase of 609/767 discounts with negative VAT.
+                if (code is not null && code.TTva.Trim().Length > 0 && !code.TIncasare && !tax.AccountId.StartsWith("4428", StringComparison.Ordinal)
+                    && (tax.AccountId.StartsWith("609", StringComparison.Ordinal) || tax.AccountId.StartsWith("767", StringComparison.Ordinal)) && tax.TaxAmount < 0)
+                {
+                    tax.Amount = -tax.Amount; tax.TaxBase = -tax.TaxBase;
+                }
                 if (code is not null) tax.Description = code.Denumire;
                 if (wht.TryGetValue(tax.TaxCode, out var w)) tax.Description = w.Denumire;
                 if (tax.Description.Length == 0 && tt.TryGetValue(tax.TaxType, out var t)) tax.Description = t.Denumire;
                 // Tax rows never receive CurrencyCode/CurrencyAmount/ExchangeRate on the desktop.
-                tax.Explicatie = CurrencyFlags("", 0, amount, 0, defaultCurrency) + CurrencyFlags("", 0, amount, 0, defaultCurrency);
+                tax.Explicatie = CurrencyFlags("", 0, tax.Amount, 0, defaultCurrency) + CurrencyFlags("", 0, tax.Amount, 0, defaultCurrency);
                 line.Taxes.Add(tax);
             }
             line.TaxAmount = infos.Count == 0 ? 0 : infos[^1].TaxAmount;

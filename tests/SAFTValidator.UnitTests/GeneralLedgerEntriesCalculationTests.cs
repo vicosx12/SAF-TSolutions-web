@@ -68,3 +68,40 @@ public class GeneralLedgerEntriesCalculationTests
         Assert.Equal("#Customer", r.Transactions[0].Explicatie);
     }
 }
+
+public class GleDiscountAndDeclarationTests
+{
+    [Fact]
+    public void Discount_on_767_matches_desktop_screenshot()
+    {
+        // GL_Entries_Lines_Tax.png: 853439, account 767, C 50.49 RON, 21% without TaxBase, TaxAmount -10.60.
+        // The screenshot uses 301104, missing from the archived safttva.dbf (2023); 301101 has the same tTVA/flags.
+        var none = new HashSet<(string, string)>();
+        var r = GeneralLedgerEntriesCalculation.Compute(
+            [new(2232, "853439 - Intrari", "", 9, 2026, null, null, null, "009602646", "009602646")],
+            [new(1, 2232, "853439 - Intrari", "853439", "767", "00447220", "00447220", "Discount BIRO-MEDIA", 0, 50.49m, "RON", 50.49m, 1m)],
+            [new(1, "300", "301101", 21m, 0, -10.60m)], null, "RON", new HashSet<string> { "767" },
+            new(new Dictionary<string, string>(), new Dictionary<string, string>(), none, none, none, none), VatReference.Desktop);
+
+        var line = r.Transactions[0].Lines[0];
+        Assert.Equal(("C", 50.49m, 50.49m, -10.60m, "#TVA"), (line.Dc, line.Amount, line.TaxBase, line.TaxAmount, line.Explicatie));
+        var tax = line.Taxes[0];
+        Assert.Equal((-50.49m, -50.49m, -10.60m, 50.49m, 10.60m, -50.49m, -21.20m),
+            (tax.Amount, tax.TaxBase, tax.TaxAmount, tax.TaxBase2, tax.TaxAmount2, tax.TaxBaseD, tax.TaxAmountD));
+        Assert.StartsWith("#Curs#VaC", tax.Explicatie);
+        Assert.Equal("#TVA", r.Transactions[0].Explicatie);
+    }
+
+    [Theory]
+    [InlineData("<declaratieUnica luna_r=\"9\" an_r=\"2026\"><angajator cif=\"9602646\"/><angajatorA A_codOblig=\"602\"/><angajatorA A_codOblig=\"412\"/></declaratieUnica>", "D112", "9602646", 2)]
+    [InlineData("<declaratie100 luna=\"9\" an=\"2026\" cui=\"9602646\"><obligatie cod_oblig=\"1\"/></declaratie100>", "D100", "9602646", 1)]
+    [InlineData("<declaratie207 luna=\"12\" an=\"2025\" cui=\"9602646\"><benef/><benef/><benef/></declaratie207>", "D207", "9602646", 3)]
+    public void Other_declarations_are_recognised(string xml, string kind, string cui, int records)
+    {
+        var doc = DeclarationXml.Load(new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xml)));
+        var h = DeclarationXml.Header(doc);
+        Assert.Equal((kind, cui), (h.Kind, h.Cui));
+        Assert.NotEqual("", h.Luna);
+        Assert.Equal(records, DeclarationXml.RecordCount(doc, kind));
+    }
+}

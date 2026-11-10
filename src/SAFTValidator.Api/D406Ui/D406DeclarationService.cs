@@ -4,6 +4,15 @@ using SAFTValidator.Application.Declarations;
 namespace SAFTValidator.Api.D406Ui;
 
 public sealed record D300Result(string? FileName, D300Declaration? Declaration, IReadOnlyList<D300Row> Rows);
+public sealed record DashboardModule(string Group, string Name, long? Records, long? Lines, int? Errors, string? Link, string? Failure = null);
+public sealed record DashboardDeclaration(string Kind, string FileName, DateTime UploadedAt, string Cui, string Luna, string An, int Records);
+public sealed record DashboardLogEntry(DateTime At, string Source, string Message);
+public sealed record DashboardImport(string FileName, string Sha, long FileSize, string Status, string Stage, DateTime Started, DateTime? Completed, string Error,
+    string RegistrationNo, string Currency, string PeriodStart, string PeriodEnd, string Software, string AuditVersion);
+public sealed record DashboardGleTotals(GleXmlTotals? Xml, GleXmlTotals Calculated);
+public sealed record DashboardData(DashboardImport Import, IReadOnlyList<DashboardModule> Modules, IReadOnlyList<DashboardDeclaration> Declarations,
+    IReadOnlyList<DashboardLogEntry> Log, DashboardGleTotals? GleTotals);
+public sealed record DeclarationSaved(string Kind, string Cui, string D406Cui, string Luna, string An, int Records);
 public sealed record MasterFilesResult(IReadOnlyList<GlaRow> Accounts, PartnerResult Customers, PartnerResult Suppliers);
 public sealed record InvoiceDeclarationsResult(string? D394File, string? D390File, InvoiceCorrelationResult Rows);
 
@@ -15,10 +24,13 @@ public sealed class D406DeclarationService(IConfiguration configuration)
         ?? throw new InvalidOperationException("Firebird connection is not configured.");
 
     /// <summary>Validates like desktop Verificare (same CUI, month inside the D406 period) and replaces the run's declaration of that kind.</summary>
-    public async Task<string> SaveAsync(Guid runId, string fileName, byte[] content, CancellationToken ct)
+    public async Task<string> SaveAsync(Guid runId, string fileName, byte[] content, CancellationToken ct) => (await SaveDeclarationAsync(runId, fileName, content, ct)).Kind;
+
+    public async Task<DeclarationSaved> SaveDeclarationAsync(Guid runId, string fileName, byte[] content, CancellationToken ct)
     {
         if (content.Length == 0 || content.Length > MaxBytes) throw new InvalidDataException("Fisier gol sau prea mare.");
-        var declaration = DeclarationXml.Header(DeclarationXml.Load(new MemoryStream(content)));
+        var doc = DeclarationXml.Load(new MemoryStream(content));
+        var declaration = DeclarationXml.Header(doc);
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         var header = await HeaderAsync(c, runId, ct);
         if (declaration.Cui.Length > 0 && Cui(declaration.Cui) != Cui(header.Cui))
@@ -26,22 +38,27 @@ public sealed class D406DeclarationService(IConfiguration configuration)
         if (!int.TryParse(declaration.Luna, out var month) || !int.TryParse(declaration.An, out var year))
             throw new InvalidDataException("Declaratia nu are luna/an.");
         var start = new DateOnly(year, month, 1);
+        var kind = declaration.Kind;
         if (start < header.Start || start > header.End)
-            throw new InvalidDataException($"Declaratie neluata in calcul: {declaration.Luna}.{declaration.An} nu este in perioada D406.");
+        {
+            // Desktop accepts the D112 of the previous month as well (llAnterioara); it is kept next to the current one.
+            if (kind == "D112" && start == header.Start.AddMonths(-1)) kind = "D112A";
+            else throw new InvalidDataException($"Declaratie neluata in calcul: {declaration.Luna}.{declaration.An} nu este in perioada D406.");
+        }
         await using var tx = await c.BeginTransactionAsync(ct);
         await using (var del = new FbCommand("DELETE FROM D406_DECLARATION WHERE RUN_ID=@run AND KIND=@kind", c, tx))
-        { del.Parameters.AddWithValue("@run", runId.ToString()); del.Parameters.AddWithValue("@kind", declaration.Kind); await del.ExecuteNonQueryAsync(ct); }
+        { del.Parameters.AddWithValue("@run", runId.ToString()); del.Parameters.AddWithValue("@kind", kind); await del.ExecuteNonQueryAsync(ct); }
         await using (var ins = new FbCommand("INSERT INTO D406_DECLARATION (ID,RUN_ID,KIND,FILE_NAME,UPLOADED_AT,CONTENT) VALUES (@id,@run,@kind,@name,CURRENT_TIMESTAMP,@content)", c, tx))
         {
             ins.Parameters.AddWithValue("@id", Guid.NewGuid().ToString());
             ins.Parameters.AddWithValue("@run", runId.ToString());
-            ins.Parameters.AddWithValue("@kind", declaration.Kind);
+            ins.Parameters.AddWithValue("@kind", kind);
             ins.Parameters.AddWithValue("@name", Path.GetFileName(fileName));
             ins.Parameters.AddWithValue("@content", content);
             await ins.ExecuteNonQueryAsync(ct);
         }
         await tx.CommitAsync(ct);
-        return declaration.Kind;
+        return new(kind, declaration.Cui, header.Cui, declaration.Luna, declaration.An, DeclarationXml.RecordCount(doc, kind));
     }
 
     public async Task<InvoiceDeclarationsResult> InvoiceCorrelationAsync(Guid runId, CancellationToken ct)
@@ -163,9 +180,11 @@ FROM D406_GL_TAX_INFORMATION t JOIN D406_GL_LINE l ON l.RUN_ID=t.RUN_ID AND l.SO
     }
 
     /// <summary>Desktop GeneralLedgerEntries page: transactions, lines and tax rows computed like saft_import_prelucrare.prg.</summary>
-    public async Task<GleResult> GeneralLedgerEntriesAsync(Guid runId, CancellationToken ct)
+    public async Task<GleResult> GeneralLedgerEntriesAsync(Guid runId, CancellationToken ct) =>
+        await GeneralLedgerEntriesAsync(runId, await MasterFilesAsync(runId, ct), ct);
+
+    private async Task<GleResult> GeneralLedgerEntriesAsync(Guid runId, MasterFilesResult master, CancellationToken ct)
     {
-        var master = await MasterFilesAsync(runId, ct);
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         await SAFTValidator.Infrastructure.D406.D406SchemaInstaller.EnsureGleColumnsAsync(c, ct);
         var run = runId.ToString();
@@ -217,6 +236,143 @@ WHERE RUN_ID=@run ORDER BY GL_LINE_SOURCE_ORDINAL,TAX_INFORMATION_ORDINAL", r =>
         var accounts = master.Accounts.Where(a => !a.LipsaCont).Select(a => a.AccountId).ToHashSet(StringComparer.Ordinal);
         return GeneralLedgerEntriesCalculation.Compute(transactions, lines, taxes, xml, currency, accounts, partners, VatReference.Desktop);
     }
+
+    /// <summary>
+    /// Desktop D406 dashboard (__completez_* in saft2_declaratie.scx): RECCOUNT of each processed cursor, header/line counts and
+    /// rows with a non-empty Explicatie. Errors stay null where the desktop check is not ported yet.
+    /// </summary>
+    public async Task<DashboardData> DashboardAsync(Guid runId, CancellationToken ct)
+    {
+        var run = runId.ToString();
+        var modules = new List<DashboardModule>();
+        var log = new List<DashboardLogEntry>();
+        var declarations = new List<DashboardDeclaration>();
+        var failures = new Dictionary<string, string>(StringComparer.Ordinal);
+        DashboardImport? import = null;
+        await using (var c = new FbConnection(ConnectionString))
+        {
+            await c.OpenAsync(ct);
+            await EnsureSchemaAsync(c, ct);
+            await SAFTValidator.Infrastructure.D406.D406SchemaInstaller.EnsureMasterRecordTableAsync(c, ct);
+            await using (var cmd = new FbCommand(@"SELECT i.*, h.REGISTRATION_NO AS H_REG, h.CURRENCY_CODE AS H_CUR, h.PERIOD_START AS H_PS, h.PERIOD_START_YEAR AS H_PSY,
+h.PERIOD_END AS H_PE, h.PERIOD_END_YEAR AS H_PEY, h.SOFTWARE_ID AS H_SW, h.SOFTWARE_VERSION AS H_SWV, h.AUDIT_VERSION AS H_AV
+FROM D406_IMPORT i LEFT JOIN D406_HEADER h ON h.RUN_ID=i.RUN_ID WHERE i.RUN_ID=@run", c))
+            {
+                cmd.Parameters.AddWithValue("@run", run);
+                await using var r = await cmd.ExecuteReaderAsync(ct);
+                if (!await r.ReadAsync(ct)) throw new InvalidOperationException("RunId not found.");
+                var row = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+                for (var i = 0; i < r.FieldCount; i++) row[r.GetName(i).Trim()] = r.IsDBNull(i) ? null : r.GetValue(i);
+                string Txt(string k) => Convert.ToString(row.GetValueOrDefault(k), System.Globalization.CultureInfo.InvariantCulture)?.Trim() ?? "";
+                long Num(string k) => row.GetValueOrDefault(k) is { } v ? Convert.ToInt64(v) : 0;
+                DateTime? When(string k) => row.GetValueOrDefault(k) is { } v ? Convert.ToDateTime(v) : null;
+                import = new(Txt("FILE_NAME"), Txt("FILE_SHA256"), Num("FILE_SIZE"), Txt("STATUS"), Txt("STAGE"), When("STARTED_AT") ?? DateTime.MinValue, When("COMPLETED_AT"),
+                    Txt("ERROR_TEXT"), Txt("H_REG"), Txt("H_CUR"), $"{Txt("H_PS")}/{Txt("H_PSY")}", $"{Txt("H_PE")}/{Txt("H_PEY")}", $"{Txt("H_SW")} {Txt("H_SWV")}".Trim(), Txt("H_AV"));
+                log.Add(new(import.Started, "SAFT_Import", $"se proceseaza: {import.FileName} ({import.FileSize:N0} octeti, SHA-256 {(import.Sha.Length > 12 ? import.Sha[..12] : import.Sha)}...)"));
+                log.Add(new(import.Started, "Header", $"RegistrationNumber: {import.RegistrationNo} · Perioada {import.PeriodStart} – {import.PeriodEnd} · Moneda {import.Currency} · {import.Software}"));
+                foreach (var (col, tag) in new[] { ("ACCOUNTS_COUNT", "Account"), ("CUSTOMERS_COUNT", "Customer"), ("SUPPLIERS_COUNT", "Supplier"), ("TAX_CODES_COUNT", "TaxTableEntry"),
+                    ("UOMS_COUNT", "UOMTableEntry"), ("PRODUCTS_COUNT", "Product"), ("TRANSACTIONS_COUNT", "Transaction"), ("TRANSACTION_LINES_COUNT", "TransactionLine"),
+                    ("SALES_INVOICES_COUNT", "SalesInvoice"), ("PURCHASE_INVOICES_COUNT", "PurchaseInvoice"), ("INVOICE_LINES_COUNT", "InvoiceLine"),
+                    ("PAYMENTS_COUNT", "Payment"), ("PAYMENT_LINES_COUNT", "PaymentLine") })
+                    if (row.ContainsKey(col)) log.Add(new(import.Started, "XML", $"<{tag}>[{Num(col):N0}]"));
+                if (import.Completed is { } done)
+                    log.Add(new(done, "SAFT_Import", import.Error.Length > 0 ? $"esuat: {import.Error}" : $"finalizat ({import.Status}) in {(done - import.Started).TotalSeconds:0.000} secunde"));
+            }
+
+            async Task<Dictionary<string, long>> Counts(string sql)
+            {
+                var result = new Dictionary<string, long>(StringComparer.Ordinal);
+                await using var cmd = new FbCommand(sql, c);
+                cmd.Parameters.AddWithValue("@run", run);
+                await using var r = await cmd.ExecuteReaderAsync(ct);
+                while (await r.ReadAsync(ct)) result[r.GetString(0).Trim()] = Convert.ToInt64(r.GetValue(1));
+                return result;
+            }
+            var raw = await Counts(@"SELECT 'UOM', COUNT(*) FROM D406_UOM WHERE RUN_ID=@run
+UNION ALL SELECT 'PRODUCT', COUNT(*) FROM D406_PRODUCT WHERE RUN_ID=@run
+UNION ALL SELECT 'INV_'||SIDE, COUNT(*) FROM D406_INVOICE WHERE RUN_ID=@run GROUP BY SIDE
+UNION ALL SELECT 'LINE_'||SIDE, COUNT(*) FROM D406_INVOICE_LINE WHERE RUN_ID=@run GROUP BY SIDE
+UNION ALL SELECT 'PAYMENT_LINE', COUNT(*) FROM D406_PAYMENT_LINE WHERE RUN_ID=@run");
+            var master = await Counts("SELECT KIND, COUNT(*) FROM D406_MASTER_RECORD WHERE RUN_ID=@run GROUP BY KIND");
+            long? R(Dictionary<string, long> d, string k) => d.GetValueOrDefault(k);
+            modules.Add(new("MasterFiles", "UOMTable", R(raw, "UOM"), null, 0, "tab=uom"));
+            modules.Add(new("MasterFiles", "AnalysisTypeTable", R(master, "AnalysisTypeTableEntry"), null, 0, "tab=accounts&section=MasterFiles%2FAnalysisTypeTable"));
+            modules.Add(new("MasterFiles", "MovementTypeTable", R(master, "MovementTypeTableEntry"), null, 0, "tab=accounts&section=MasterFiles%2FMovementTypeTable"));
+            modules.Add(new("MasterFiles", "Products", R(raw, "PRODUCT"), null, 0, "tab=products"));
+            modules.Add(new("MasterFiles", "PhysicalStock", R(master, "PhysicalStockEntry"), null, 0, "tab=accounts&section=MasterFiles%2FPhysicalStock"));
+            modules.Add(new("MasterFiles", "Owners", R(master, "Owner"), null, 0, "tab=accounts&section=MasterFiles%2FOwners"));
+            modules.Add(new("MasterFiles", "Assets", R(master, "Asset"), null, 0, "tab=accounts&section=MasterFiles%2FAssets"));
+            modules.Add(new("SourceDocuments", "SalesInvoices", R(raw, "INV_Sales"), R(raw, "LINE_Sales"), null, "tab=sales"));
+            modules.Add(new("SourceDocuments", "PurchaseInvoices", R(raw, "INV_Purchase"), R(raw, "LINE_Purchase"), null, "tab=purchases"));
+            // Desktop shows payment lines in both columns (cntAntet.lblPayments = CateLinii).
+            modules.Add(new("SourceDocuments", "Payments", R(raw, "PAYMENT_LINE"), R(raw, "PAYMENT_LINE"), null, "tab=payments"));
+            modules.Add(new("SourceDocuments", "MovementOfGoods", null, null, null, null));
+            modules.Add(new("SourceDocuments", "AssetTransactions", null, null, null, null));
+
+            await using (var cmd = new FbCommand("SELECT KIND, FILE_NAME, UPLOADED_AT, CONTENT FROM D406_DECLARATION WHERE RUN_ID=@run ORDER BY UPLOADED_AT", c))
+            {
+                cmd.Parameters.AddWithValue("@run", run);
+                await using var r = await cmd.ExecuteReaderAsync(ct);
+                while (await r.ReadAsync(ct))
+                {
+                    var kind = r.GetString(0).Trim();
+                    var when = Convert.ToDateTime(r.GetValue(2));
+                    try
+                    {
+                        var doc = DeclarationXml.Load(new MemoryStream((byte[])r.GetValue(3)));
+                        var h = DeclarationXml.Header(doc);
+                        var n = DeclarationXml.RecordCount(doc, kind);
+                        declarations.Add(new(kind, r.IsDBNull(1) ? "" : r.GetString(1), when, h.Cui, h.Luna, h.An, n));
+                        log.Add(new(when, "SAFT_Import_Declaratii", $"declaratie preluata : {doc.Root!.Name.LocalName} > {h.Cui}={import?.RegistrationNo}{(kind == "D112A" ? " > luna anterioara" : "")} ({h.Luna}.{h.An}, {n} inregistrari)"));
+                    }
+                    catch (Exception ex) when (ex is System.Xml.XmlException or InvalidDataException)
+                    {
+                        log.Add(new(when, "SAFT_Import_Declaratii", $"{kind}: fisier ilizibil ({ex.Message})"));
+                    }
+                }
+            }
+        }
+
+        // Each calculated module is isolated so one failure does not hide the rest of the dashboard.
+        async Task<T?> Try<T>(string name, Func<Task<T>> f) where T : class
+        {
+            try { return await f(); }
+            catch (Exception ex) { failures[name] = ex.Message; return null; }
+        }
+        var files = await Try("MasterFiles", () => MasterFilesAsync(runId, ct));
+        if (files is not null)
+        {
+            modules.Insert(0, new("MasterFiles", "GeneralLedgerAccounts", files.Accounts.Count, null, files.Accounts.Count(a => a.Explicatie.Length > 0), "tab=accounts"));
+            modules.Insert(1, new("MasterFiles", "Customers", files.Customers.Rows.Count, null, files.Customers.Rows.Count(x => x.Explicatie.Length > 0), "tab=customers"));
+            modules.Insert(2, new("MasterFiles", "Suppliers", files.Suppliers.Rows.Count, null, files.Suppliers.Rows.Count(x => x.Explicatie.Length > 0), "tab=suppliers"));
+        }
+        var tax = await Try("TaxTable", () => TaxTableAsync(runId, ct));
+        modules.Insert(files is null ? 0 : 3, new("MasterFiles", "TaxTable", tax?.Detail.Count, null, tax?.Detail.Count(x => x.Explicatie.Length > 0), "tab=tax"));
+        var gle = files is null ? null : await Try("GeneralLedgerEntries", () => GeneralLedgerEntriesAsync(runId, files, ct));
+        modules.Add(new("GeneralLedgerEntries", "GeneralLedgerEntries", gle?.Transactions.Count, gle?.Transactions.Sum(t => (long)t.Lines.Count),
+            gle?.Transactions.Count(t => t.Explicatie.Length > 0), "tab=transactions"));
+
+        var invoices = await Try("D394", () => InvoiceCorrelationAsync(runId, ct));
+        var d300 = await Try("D300", () => D300Async(runId, ct));
+        modules.Add(new("Correlations", "D394", invoices?.Rows.D394.Count, null, invoices?.Rows.D394.Count(r => r.Explicatie.Length > 0), "tab=accounts&section=Correlations%2FD394"));
+        modules.Add(new("Correlations", "D390", invoices?.Rows.D390.Count, null, invoices?.Rows.D390.Count(r => r.Explicatie.Length > 0), "tab=accounts&section=Correlations%2FD390"));
+        modules.Add(new("Correlations", "D300", d300?.Rows.Count, null, d300?.Rows.Count(r => r.Explicatie.Length > 0), "tab=accounts&section=Correlations%2FD300"));
+        foreach (var kind in new[] { "D207", "D100", "D112" })
+        {
+            var loaded = declarations.Where(d => d.Kind == kind || (kind == "D112" && d.Kind == "D112A")).ToList();
+            modules.Add(new("Correlations", kind, loaded.Count == 0 ? null : loaded.Sum(d => (long)d.Records), null, null, null));
+        }
+        foreach (var (name, message) in failures) log.Add(new(DateTime.Now, "Calcul", $"{name}: {message}"));
+        return new(import!, modules.Select(m => m with { Failure = failures.GetValueOrDefault(FailureKey(m)) }).ToList(), declarations.ToList(),
+            log.OrderBy(l => l.At).Reverse().ToList(), gle is null ? null : new(gle.XmlTotals, gle.Calculated));
+    }
+
+    private static string FailureKey(DashboardModule m) => m.Name switch
+    {
+        "GeneralLedgerAccounts" or "Customers" or "Suppliers" => "MasterFiles",
+        "D390" => "D394",
+        _ => m.Name,
+    };
 
     public async Task<IReadOnlyList<GlaRow>> GeneralLedgerAccountsAsync(Guid runId, CancellationToken ct) => (await MasterFilesAsync(runId, ct)).Accounts;
 
