@@ -26,6 +26,11 @@ public static class D406SchemaInstaller
   check.Parameters.AddWithValue("@t",table);check.Parameters.AddWithValue("@c",column);
   if(Convert.ToInt32(await check.ExecuteScalarAsync(ct))>0)return;
   try{await using var alter=new FbCommand($"ALTER TABLE {table} ADD {column} {type}",c);await alter.ExecuteNonQueryAsync(ct);}
-  catch(FbException ex) when(ex.Message.Contains("already exists",StringComparison.OrdinalIgnoreCase)||ex.Message.Contains("unsuccessful metadata update",StringComparison.OrdinalIgnoreCase)){}
+  catch(FbException ex) when(ex.Message.Contains("already exists",StringComparison.OrdinalIgnoreCase)||ex.Message.Contains("unsuccessful metadata update",StringComparison.OrdinalIgnoreCase))
+  {
+   // "Object in use" also reports "unsuccessful metadata update": fail here with the fix instead of "Column unknown" later.
+   if(Convert.ToInt32(await check.ExecuteScalarAsync(ct))==0)
+    throw new InvalidOperationException($"Coloana {table}.{column} lipseste si nu a putut fi adaugata automat ({ex.Message.Trim()}). Opriti celelalte conexiuni la baza (alte aplicatii/IBExpert) sau rulati database/025_d406_gle_columns.sql, apoi reporniti aplicatia.",ex);
+  }
  }
 }

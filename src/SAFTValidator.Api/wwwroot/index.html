@@ -99,6 +99,7 @@
         let result = {};
         try { result = await response.json(); } catch { /* Răspunsul poate să nu fie JSON. */ }
         if (!response.ok) {
+          if (result.detail || result.error) writeLog('Detalii server: ' + (result.detail || result.error));
           throw new Error(response.status === 400
             ? 'Fișierul nu a putut fi acceptat. Verificați formatul și dimensiunea.'
             : 'Importul nu a reușit. Verificați fișierul și încercați din nou.');
