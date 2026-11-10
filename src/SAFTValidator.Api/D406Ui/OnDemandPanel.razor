@@ -1,0 +1,53 @@
+@* Desktop SourceDocuments / MovementOfGoods ("se completeaza la Cerere") and AssetTransactions ("se completeaza Anual").
+   The importer does not read these sections yet, so the grids keep the desktop layout without rows. *@
+@if (Page == "MovementOfGoods")
+{
+    <div class="gle-head">
+        <div class="gle-totals">
+            <label>* NumberOfEntries</label><span class="gle-boxes"><input readonly /></span>
+            <label>* TotalCantitateIntrata</label><span class="gle-boxes"><input readonly /></span>
+            <label>* TotalCantitateIesita</label><span class="gle-boxes"><input readonly /></span>
+        </div>
+        <div class="gle-filters"><label><input type="checkbox" disabled /> Numai probleme</label></div>
+        <span class="on-demand">*se completeaza la Cerere</span>
+    </div>
+    <div class="d300-grid gla-grid gle-payments">
+        <table>
+            <thead><tr>@foreach (var c in MovementColumns){<th class="@(c.Num?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody></tbody>
+            <tfoot><tr><td>Total :0 inreg.</td>@for (var i = 1; i < MovementColumns.Length; i++){<td></td>}</tr></tfoot>
+        </table>
+    </div>
+}
+else
+{
+    <div class="gle-head">
+        <div class="gle-filters"><label><input type="checkbox" disabled /> Numai articole cu date incomplete</label></div>
+        <span class="on-demand">*se completeaza Anual</span>
+    </div>
+    <div class="d300-grid gla-grid gle-payments">
+        <table>
+            <thead><tr>@foreach (var c in AssetColumns){<th class="@(c.Num?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody></tbody>
+            <tfoot><tr>@foreach (var c in AssetColumns){<td class="@(c.Num?"num":"")">@(c.Caption == "* Description" ? "Total :0 inreg." : c.Num ? "0.00" : "")</td>}</tr></tfoot>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Page { get; set; } = "MovementOfGoods";
+    private sealed record Col(string Caption, bool Num = false);
+    // Captions and order from the ICAS SAF-T screens.
+    private static readonly Col[] MovementColumns =
+    [
+        new("* MovementReference"), new("* MovementDate"), new("* MovementType"), new("* DocumentType"), new("* DocumentNumber"), new("* LineNumber"),
+        new("* AccountID"), new("* CustomerID"), new("* SupplierID"), new("* ProductCode"), new("* Quantity", true), new("* UnitOfMeasure"),
+        new("* UOMToUOMPhysicalStockConversion", true), new("* MovementSubtype"), new("Erori"), new("Explicatie"), new("Nr. crt.", true),
+    ];
+    private static readonly Col[] AssetColumns =
+    [
+        new("Nr. crt."), new("* Asset Transaction ID"), new("* AssetID"), new("Denumire"), new("* AssetTransactionType"), new("* Description"),
+        new("* Asset Transaction Date"), new("* TransactionID"), new("* Asset Valuation Type"), new("* Acquisition And Production Costs On Transaction", true),
+        new("* Book Value On Transaction", true), new("* Asset Transaction Amount", true), new("* Erori"),
+    ];
+}

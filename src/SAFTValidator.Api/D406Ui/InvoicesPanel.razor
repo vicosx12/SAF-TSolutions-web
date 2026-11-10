@@ -43,6 +43,8 @@
                     </tr>
                 </Virtualize>
             </tbody>
+            <tfoot><tr><td>Total :@_visible.Count inreg.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                <td class="num">@N(_visible.Sum(i => i.NetTotal))</td><td class="num">@N(_visible.Sum(i => i.GrossTotal))</td><td></td><td></td><td></td><td></td></tr></tfoot>
         </table>
     </div>
     <div class="d300-grid gla-grid gle-lines">
@@ -63,6 +65,9 @@
                 </tr>
             }
             </tbody>
+            @{ var lines = _invoice?.Lines ?? []; }
+            <tfoot><tr><td>Total :@lines.Count inreg.</td><td></td><td></td><td></td><td></td><td></td>
+                <td class="num">@N(lines.Sum(l => l.Amount))</td><td></td><td></td><td></td><td class="num">@N(lines.Sum(l => l.TaxAmount))</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
         </table>
     </div>
 }

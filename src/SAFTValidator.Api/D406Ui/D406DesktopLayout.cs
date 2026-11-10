@@ -77,6 +77,7 @@ public static class D406DesktopLayout
     [
         "MasterFiles/AnalysisTypeTable", "MasterFiles/MovementTypeTable", "MasterFiles/PhysicalStock", "MasterFiles/Owners", "MasterFiles/Assets",
         "Correlations/D394", "Correlations/D390", "Correlations/D300", "Correlations/D112",
+        "SourceDocuments/MovementOfGoods", "SourceDocuments/AssetTransactions",
     ];
 
     public static bool IsKnownSection(string section) =>

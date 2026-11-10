@@ -36,6 +36,8 @@
                     </tr>
                 </Virtualize>
             </tbody>
+            <tfoot><tr><td>Total :@_visible.Count inreg.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                <td class="num">@N(_visible.Sum(p => p.Amount))</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
         </table>
     </div>
 }

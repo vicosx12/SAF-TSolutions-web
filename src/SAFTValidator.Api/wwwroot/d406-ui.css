@@ -35,3 +35,4 @@ body{margin:0;background:#f2f5f8;font-family:'Segoe UI',Arial,sans-serif}.d406-s
 .dash-decl{width:calc(100% - 24px);margin:8px 12px 12px;border-collapse:collapse;font-size:13px}.dash-decl th,.dash-decl td{padding:5px 8px;border-bottom:1px solid #eef2f6;text-align:left}.dash-decl .num{text-align:right}.dash-decl .muted{color:#9aa8b5}
 .dash-help{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:14px 18px;margin:0;font-size:13px}.dash-help dt{font-weight:700;color:#c62828;white-space:nowrap}.dash-help dd{margin:0;color:#334e68}
 .decl-totals{border-collapse:collapse;font-size:12px;margin:6px 0}.decl-totals th,.decl-totals td{padding:2px 6px}.decl-totals td{border:1px solid #9aa;min-width:90px;text-align:right}.decl-totals .diffcell{background:#fffbe0}
+.on-demand{color:#7b7bff;font-weight:700;margin-left:auto}

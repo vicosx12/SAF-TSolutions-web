@@ -36,6 +36,10 @@
     {
         <D300Panel RunId="RunId" OnlyProblems="@(Problems)" />
     }
+    else if (Section is "SourceDocuments/MovementOfGoods" or "SourceDocuments/AssetTransactions")
+    {
+        <OnDemandPanel @key="Section" Page="@Section[16..]" />
+    }
     else if (Section == "Correlations/D112")
     {
         <D112Panel RunId="RunId" OnlyProblems="@(Problems)" />
