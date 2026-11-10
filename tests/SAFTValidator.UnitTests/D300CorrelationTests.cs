@@ -72,7 +72,7 @@ public class D300CorrelationTests
     [Fact]
     public void Opening_balance_4424_fills_row_42_and_formula_rows_skip_differences()
     {
-        var rows = D300Correlation.Compute(Decl("R38_2=\"500\" R17_2=\"7\""), Period, [],
+        var rows = D300Correlation.Compute(Decl("R38_2=\"500\" R17_2=\"7\""), new DateOnly(2025, 7, 1), [], // rows 42/43 from 4424/4423 exist only on the pre-August-2025 form
             [new GlAccountBalance("4424", 500.4m, 0)], VatReference.Desktop);
         Assert.Equal(500m, Row(rows, "42").Tva2);
         Assert.Equal("", Row(rows, "42").Explicatie);
