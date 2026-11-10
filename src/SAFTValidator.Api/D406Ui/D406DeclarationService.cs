@@ -60,10 +60,11 @@ public sealed partial class D406DeclarationService(IConfiguration configuration)
             await ins.ExecuteNonQueryAsync(ct);
         }
         await tx.CommitAsync(ct);
+        Invalidate(runId);
         return new(kind, declaration.Cui, header.Cui, declaration.Luna, declaration.An, DeclarationXml.RecordCount(doc, kind));
     }
 
-    public async Task<InvoiceDeclarationsResult> InvoiceCorrelationAsync(Guid runId, CancellationToken ct)
+    private async Task<InvoiceDeclarationsResult> InvoiceCorrelationUncachedAsync(Guid runId, CancellationToken ct)
     {
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         await HeaderAsync(c, runId, ct);
@@ -147,7 +148,7 @@ WHERE l.RUN_ID=@run ORDER BY i.SOURCE_ORDINAL,l.SOURCE_ORDINAL", c))
         return rows;
     }
 
-    public async Task<TaxTableResult> TaxTableAsync(Guid runId, CancellationToken ct)
+    private async Task<TaxTableResult> TaxTableUncachedAsync(Guid runId, CancellationToken ct)
     {
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         var run = runId.ToString();
@@ -183,7 +184,7 @@ FROM D406_GL_TAX_INFORMATION t JOIN D406_GL_LINE l ON l.RUN_ID=t.RUN_ID AND l.SO
     }
 
     /// <summary>Desktop GeneralLedgerEntries page: transactions, lines and tax rows computed like saft_import_prelucrare.prg.</summary>
-    public async Task<GleResult> GeneralLedgerEntriesAsync(Guid runId, CancellationToken ct) =>
+    private async Task<GleResult> GeneralLedgerEntriesUncachedAsync(Guid runId, CancellationToken ct) =>
         await GeneralLedgerEntriesAsync(runId, await MasterFilesAsync(runId, ct), ct);
 
     private async Task<GleResult> GeneralLedgerEntriesAsync(Guid runId, MasterFilesResult master, CancellationToken ct)
@@ -380,7 +381,7 @@ UNION ALL SELECT 'PAYMENT_LINE', COUNT(*) FROM D406_PAYMENT_LINE WHERE RUN_ID=@r
     public async Task<IReadOnlyList<GlaRow>> GeneralLedgerAccountsAsync(Guid runId, CancellationToken ct) => (await MasterFilesAsync(runId, ct)).Accounts;
 
     /// <summary>GeneralLedgerAccounts, Customers and Suppliers computed together, as the desktop import does.</summary>
-    public async Task<MasterFilesResult> MasterFilesAsync(Guid runId, CancellationToken ct)
+    private async Task<MasterFilesResult> MasterFilesUncachedAsync(Guid runId, CancellationToken ct)
     {
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         var run = runId.ToString();
@@ -455,7 +456,7 @@ FROM D406_PAYMENT_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID,CUSTOMER_ID,SUPPLIE
         return (r.IsDBNull(0) ? null : r.GetString(0), DeclarationXml.Load(new MemoryStream((byte[])r.GetValue(1))));
     }
 
-    public async Task<D300Result> D300Async(Guid runId, CancellationToken ct)
+    private async Task<D300Result> D300UncachedAsync(Guid runId, CancellationToken ct)
     {
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         var header = await HeaderAsync(c, runId, ct);

@@ -56,6 +56,14 @@
     {
         <GlePanel RunId="RunId" OnlyProblems="@(Problems)" />
     }
+    else if (Section is null && Spec.Key is "sales" or "purchases" or "invoice-lines")
+    {
+        <InvoicesPanel @key="@Spec.Key" Side="@(Spec.Key == "invoice-lines" ? (Origin ?? "sales") : Spec.Key)" RunId="RunId" OnlyProblems="@(Problems)" />
+    }
+    else if (Section is null && Spec.Key is "payments" or "payment-lines")
+    {
+        <PaymentsPanel RunId="RunId" OnlyProblems="@(Problems)" />
+    }
     else if (Section is null && Spec.Key == "tax")
     {
         <TaxTablePanel RunId="RunId" OnlyProblems="@(Problems)" />
@@ -209,7 +217,7 @@
         try
         {
             var context=await Reader.ContextAsync(RunId,token);
-            if(Section is not null || Spec.Key is "accounts" or "customers" or "suppliers" or "tax" or "uom" or "products" or "transactions" or "gl-lines" or "gl-tax" or "header"){if(version==_version)_context=context;return;}
+            if(Section is not null || Spec.Key is "accounts" or "customers" or "suppliers" or "tax" or "uom" or "products" or "transactions" or "gl-lines" or "gl-tax" or "header" or "sales" or "purchases" or "invoice-lines" or "payments" or "payment-lines"){if(version==_version)_context=context;return;}
             var page=await Reader.ReadAsync(new(RunId,Spec.Key,SafeSkip,SafeTake,SearchText??"",Sort??"",Desc,Parent),token);
             if(version!=_version)return;
             _context=context;_page=page;

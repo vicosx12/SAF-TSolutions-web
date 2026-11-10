@@ -5,7 +5,7 @@ namespace SAFTValidator.Application.Declarations;
 
 public sealed record SaftTvaCode(string TaxCode, string TTva, bool TIncasare, decimal PTva, string Denumire, bool TInversa = false, bool Servicii = false, bool TvaNeEx = false, string Denumire2 = "");
 public sealed record SaftTtRow(string TaxType, string Denumire2, string Denumire = "");
-public sealed record SaftWhtRow(string TaxCode, string Denumire2, decimal Procent, string Denumire = "");
+public sealed record SaftWhtRow(string TaxCode, string Denumire2, decimal Procent, string Denumire = "", string TaxType = "");
 public sealed record TipTvaRow(string XId, string XIdP, string Grupa, string Denumire, bool HasFormula, DateOnly? DeLa, DateOnly? PanaLa);
 
 /// <summary>Desktop reference tables dbf/safttva and dbf/TipTva (see tools/vfp-reference).</summary>

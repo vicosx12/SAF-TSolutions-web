@@ -1,0 +1,71 @@
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<PaymentsPanel> Logger
+
+@* Desktop SourceDocuments / Payments: XML vs calculated totals and one grid of payment lines. *@
+<div class="gle-head">
+    <div class="gle-totals">
+        <label>* NumberOfEntries</label>@Box(_result?.Xml?.NumberOfEntries, _result?.Calculated.NumberOfEntries ?? 0, v => v.ToString("0", Us))
+        <label>* TotalDebit</label>@Box(_result?.Xml?.TotalDebit, _result?.Calculated.TotalDebit ?? 0, Plain)
+        <label>* TotalCredit</label>@Box(_result?.Xml?.TotalCredit, _result?.Calculated.TotalCredit ?? 0, Plain)
+    </div>
+    <div class="gle-filters">
+        <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>{ OnlyProblems = e.Value is true; ApplyFilter(); }" /> Numai speciale</label>
+    </div>
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null)
+{
+    <div class="d300-grid gla-grid gle-payments">
+        <table>
+            <thead><tr>
+                <th>* AccountID</th><th>* PaymentRefNo</th><th>* TransactionDate</th><th>* Description</th><th>* PaymentMethod</th><th>Name</th><th>Analitic</th>
+                <th>* D / C</th><th class="num">* Amount</th><th>* CustomerID</th><th>* SupplierID</th><th>Explicatie</th><th class="num">* CurrencyAmount</th>
+                <th>* TaxType</th><th>* TaxCode</th><th class="num">TaxPercentage</th><th>TaxPointDate</th><th class="num">* TaxAmount</th><th class="num">* TaxBase</th>
+                <th>* CurrencyCode</th><th class="num">ExchangeRate</th><th class="num">* GrossTotal</th><th class="num">* NetTotal</th><th class="num">ID</th>
+            </tr></thead>
+            <tbody>
+                <Virtualize Items="_visible" Context="p" ItemSize="21" SpacerElement="tr" OverscanCount="20">
+                    <tr class="@((p.Explicatie.Length > 0 ? "diff" : "") + (p == _selected ? " d406-selected" : ""))" @onclick="() => _selected = p">
+                        <td>@p.AccountId</td><td>@p.PaymentRefNo</td><td>@(p.TransactionDate?.ToString("yyyy-MM-dd", Us))</td><td>@p.Description</td><td>@p.PaymentMethod</td>
+                        <td>@p.Name</td><td>@p.Analitic</td><td>@p.Dc</td><td class="num">@N(p.Amount)</td><td>@p.CustomerId</td><td>@p.SupplierId</td><td>@p.Explicatie</td>
+                        <td class="num">@(p.CurrencyAmount == 0 ? "" : N(p.CurrencyAmount))</td><td>@p.TaxType</td><td>@p.TaxCode</td><td class="num">@Plain(p.TaxPercentage)</td>
+                        <td>@p.TaxPointDate</td><td class="num">@(p.TaxAmount == 0 ? "" : N(p.TaxAmount))</td><td class="num">@(p.TaxBase == 0 ? "" : N(p.TaxBase))</td>
+                        <td>@p.CurrencyCode</td><td class="num">@(p.ExchangeRate == 0 ? "" : p.ExchangeRate.ToString("0.0000", Us))</td><td></td><td></td><td class="num">@p.Id</td>
+                    </tr>
+                </Virtualize>
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private SourcePayments? _result;
+    private List<SourcePayment> _visible = [];
+    private SourcePayment? _selected;
+    private string? _error;
+    private bool _busy;
+
+    private static readonly System.Globalization.CultureInfo Us = System.Globalization.CultureInfo.InvariantCulture;
+    private static string Plain(decimal v) => v.ToString("0.00", Us);
+    private static string N(decimal v) => v.ToString("#,##0.00", Us);
+
+    private RenderFragment Box(decimal? xml, decimal calc, Func<decimal, string> fmt) => @<span class="gle-boxes">
+        <input readonly value="@(xml is null ? "" : fmt(xml.Value))" /><input readonly value="@fmt(calc)" />
+        @if (xml is not null && xml.Value - calc != 0) { <input class="diff" readonly value="@fmt(xml.Value - calc)" /> }
+    </span>;
+
+    // NumaiSpeciale.Click: SET FILTER TO !EMPTY(Payments.Explicatie).
+    private void ApplyFilter() => _visible = (_result?.Payments ?? []).Where(p => !OnlyProblems || p.Explicatie.Length > 0).ToList();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _busy = true; _error = null;
+        try { _result = await Declarations.PaymentsAsync(RunId, CancellationToken.None); ApplyFilter(); }
+        catch (Exception ex) { _error = "Platile nu au putut fi incarcate. Verifica logul API."; Logger.LogError(ex, "Payments failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+}

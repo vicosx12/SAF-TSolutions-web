@@ -1,0 +1,114 @@
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<InvoicesPanel> Logger
+
+@* Desktop SourceDocuments / SalesInvoices and PurchaseInvoices: XML vs calculated totals, invoices, lines of the selected invoice. *@
+<div class="gle-head">
+    <div class="gle-totals">
+        <label>* NumberOfEntries</label>@Box(_result?.Xml?.NumberOfEntries, _result?.Calculated.NumberOfEntries ?? 0, Count)
+        <label>* TotalDebit</label>@Box(_result?.Xml?.TotalDebit, _result?.Calculated.TotalDebit ?? 0, Plain)
+        <label>* TotalCredit</label>@Box(_result?.Xml?.TotalCredit, _result?.Calculated.TotalCredit ?? 0, Plain)
+    </div>
+    <div class="d300-options" role="radiogroup">
+        <label><input type="radio" name="@($"{Side}-dc")" checked="@(_dc == "")" @onchange='()=>SetFilter(() => _dc = "")' /> toate</label>
+        <label><input type="radio" name="@($"{Side}-dc")" checked="@(_dc == "D")" @onchange='()=>SetFilter(() => _dc = "D")' /> debite</label>
+        <label><input type="radio" name="@($"{Side}-dc")" checked="@(_dc == "C")" @onchange='()=>SetFilter(() => _dc = "C")' /> credite</label>
+    </div>
+    <div class="gle-filters">
+        <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>SetFilter(() => OnlyProblems = e.Value is true)" /> Numai probleme</label>
+    </div>
+    @if (ProblemCount > 0) { <button type="button" class="gla-errors" @onclick="()=>SetFilter(() => OnlyProblems = true)">(@ProblemCount)</button> }
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null)
+{
+    @if (_result.Xml is null)
+    {
+        <MudText Typo="Typo.caption">Totalurile din XML, adresa partenerului si UOM/curs pe linii se preiau doar la importurile facute dupa aceasta versiune; reimporta fisierul pentru ele.</MudText>
+    }
+    <div class="d300-grid gla-grid gle-tx">
+        <table>
+            <thead><tr>
+                <th>* InvoiceNo</th><th>* InvoiceDate</th><th>* InvoiceType</th><th>* AccountID</th><th>* StandardID</th><th>Partener</th><th>* Country</th>
+                <th>* City</th><th>Region</th><th>StreetName</th><th>Number</th><th class="num">* NetTotal</th><th class="num">* GrossTotal</th>
+                <th>* Customer ID</th><th>* SupplierID</th><th>Explicatie</th><th>* SelfBillingInd</th>
+            </tr></thead>
+            <tbody>
+                <Virtualize Items="_visible" Context="i" ItemSize="21" SpacerElement="tr" OverscanCount="20">
+                    <tr class="@RowClass(i.Explicatie, i == _invoice)" @onclick="() => _invoice = i">
+                        <td>@i.InvoiceNo</td><td>@Date(i.InvoiceDate)</td><td>@i.InvoiceType</td><td>@i.AccountId</td><td>@i.StandardId</td><td>@i.Partener</td>
+                        <td>@i.Country</td><td>@i.City</td><td>@i.Region</td><td>@i.StreetName</td><td>@i.Number</td>
+                        <td class="num">@N(i.NetTotal)</td><td class="num">@N(i.GrossTotal)</td><td>@i.CustomerId</td><td>@i.SupplierId</td><td>@i.Explicatie</td><td>@i.SelfBilling</td>
+                    </tr>
+                </Virtualize>
+            </tbody>
+        </table>
+    </div>
+    <div class="d300-grid gla-grid gle-lines">
+        <table>
+            <thead><tr>
+                <th>* AccountID</th><th>ProductCode</th><th>Description</th><th>* InvoiceUOM</th><th class="num">* Quantity</th><th class="num">* UnitPrice</th>
+                <th class="num">* Amount</th><th>* TaxCode</th><th>* TaxType</th><th class="num">TaxPercentage</th><th class="num">* TaxAmount</th><th>* D / C</th>
+                <th>GoodsServicesID</th><th>ProductDescription</th><th class="num">ExchangeRate</th><th>* StandardAccountID</th><th>Explicatie</th>
+            </tr></thead>
+            <tbody>
+            @foreach (var l in _invoice?.Lines ?? [])
+            {
+                <tr class="@RowClass(l.Explicatie, false)">
+                    <td>@l.AccountId</td><td>@l.ProductCode</td><td>@l.Description</td><td>@l.InvoiceUom</td><td class="num">@l.Quantity.ToString("0.000", Us)</td>
+                    <td class="num">@l.UnitPrice.ToString("0.00", Us)</td><td class="num">@Plain(l.Amount)</td><td>@l.TaxCode</td><td>@l.TaxType</td>
+                    <td class="num">@Plain(l.TaxPercentage)</td><td class="num">@Plain(l.TaxAmount)</td><td>@l.Dc</td><td>@l.GoodsServicesId</td><td>@l.ProductDescription</td>
+                    <td class="num">@Rate(l.ExchangeRate)</td><td>@l.StandardAccountId</td><td>@l.Explicatie</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Side { get; set; } = "sales";
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private SourceInvoices? _result;
+    private List<SourceInvoice> _visible = [];
+    private SourceInvoice? _invoice;
+    private string? _error;
+    private bool _busy;
+    private string _dc = "";
+
+    private static readonly System.Globalization.CultureInfo Us = System.Globalization.CultureInfo.InvariantCulture;
+    private static string Plain(decimal v) => v.ToString("0.00", Us);
+    private static string N(decimal v) => v.ToString("#,##0.00", Us);
+    private static string Count(decimal v) => v.ToString("0", Us);
+    private static string Rate(decimal v) => v == 0 ? "" : v.ToString("0.0000", Us);
+    private static string Date(DateOnly? d) => d?.ToString("yyyy-MM-dd", Us) ?? "";
+    private static string RowClass(string explicatie, bool selected) => (explicatie.Length > 0 ? "diff" : "") + (selected ? " d406-selected" : "");
+
+    private RenderFragment Box(decimal? xml, decimal calc, Func<decimal, string> fmt) => @<span class="gle-boxes">
+        <input readonly value="@(xml is null ? "" : fmt(xml.Value))" /><input readonly value="@fmt(calc)" />
+        @if (xml is not null && xml.Value - calc != 0) { <input class="diff" readonly value="@fmt(xml.Value - calc)" /> }
+    </span>;
+
+    private int ProblemCount => _result?.Invoices.Count(i => i.Explicatie.Length > 0) ?? 0;
+    private void SetFilter(Action change) { change(); ApplyFilter(); }
+    // Option.Click: !EMPTY(Explicatie) and the D/C of the related (first) line.
+    private void ApplyFilter()
+    {
+        _visible = (_result?.Invoices ?? []).Where(i => (!OnlyProblems || i.Explicatie.Length > 0) && (_dc == "" || i.Lines.FirstOrDefault()?.Dc == _dc)).ToList();
+        if (_invoice is null || !_visible.Contains(_invoice)) _invoice = _visible.FirstOrDefault();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _busy = true; _error = null;
+        try
+        {
+            _result = Side == "purchases" ? await Declarations.PurchaseInvoicesAsync(RunId, CancellationToken.None) : await Declarations.SalesInvoicesAsync(RunId, CancellationToken.None);
+            _invoice = null; ApplyFilter();
+        }
+        catch (Exception ex) { _error = "Facturile nu au putut fi incarcate. Verifica logul API."; Logger.LogError(ex, "{Side} failed for {RunId}", Side, RunId); }
+        finally { _busy = false; }
+    }
+}

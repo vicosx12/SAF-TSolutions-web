@@ -14,7 +14,7 @@ public sealed partial class D406DeclarationService
     /// Desktop D112 page (saft_import_declaratii.prg): angajatorA rows of the current (D112) and previous-month (D112A) declarations,
     /// matched with GL tax lines on 4xx accounts and payment lines by TaxType. 421 is skipped; prefixes match as with SET EXACT OFF.
     /// </summary>
-    public async Task<D112Result> D112Async(Guid runId, CancellationToken ct)
+    private async Task<D112Result> D112UncachedAsync(Guid runId, CancellationToken ct)
     {
         await using var c = new FbConnection(ConnectionString); await c.OpenAsync(ct);
         await EnsureSchemaAsync(c, ct);
