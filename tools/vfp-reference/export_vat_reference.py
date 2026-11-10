@@ -16,6 +16,8 @@ def extract(names, tmp):
     if dbf_dir:
         files = {os.path.basename(f).lower(): f for f in glob.glob(os.path.join(dbf_dir, '*'))}
         for n in names:
+            # Tables without memo fields ship without an FPT.
+            if n.lower().endswith('.fpt') and os.path.basename(n).lower() not in files: continue
             shutil.copy(files[os.path.basename(n).lower()], f'{tmp}/{n}')
     else:
         with zipfile.ZipFile(src) as z:
@@ -47,7 +49,7 @@ print(len(plan_rows))
 # SaftTT / SaftWHT: TaxTable descriptions (saft_import_calcule.prg 552-555). Description is C(240) on the desktop.
 with tempfile.TemporaryDirectory() as tmp:
     extract(['dbf/safttt.DBF', 'dbf/safttt.FPT', 'dbf/saftwht.DBF', 'dbf/saftwht.FPT'], tmp)
-    tt = read(f'{tmp}/dbf/safttt.DBF', f'{tmp}/dbf/safttt.FPT')
+    tt = read(f'{tmp}/dbf/safttt.DBF', f'{tmp}/dbf/safttt.FPT' if os.path.exists(f'{tmp}/dbf/safttt.FPT') else None)
     wht = read(f'{tmp}/dbf/saftwht.DBF', f'{tmp}/dbf/saftwht.FPT')
 with open(f'{out}/safttt.json', 'w', encoding='utf-8') as f:
     json.dump([{'TaxType': r['TAXTYPE'].strip(), 'Denumire2': r['DENUMIRE2'][:240], 'Denumire': r['DENUMIRE'].strip()} for r in tt], f, ensure_ascii=False, indent=0)

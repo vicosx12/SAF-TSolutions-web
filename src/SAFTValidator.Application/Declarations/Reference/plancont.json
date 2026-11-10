@@ -120,28 +120,12 @@
 "Denumire": "Rezerve legale"
 },
 {
-"Cont": "1062",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Rezerve pt. actiuni proprii"
-},
-{
 "Cont": "1063",
 "Csa": 3,
 "Apb": 2,
 "Implicit": true,
 "Scua": false,
 "Denumire": "Rezerve statutare sau contractuale"
-},
-{
-"Cont": "1065",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Rezerve repr. surp. real. din rezerv. reevaluare"
 },
 {
 "Cont": "1068",
@@ -246,54 +230,6 @@
 "Implicit": true,
 "Scua": false,
 "Denumire": "Repartizarea profitului"
-},
-{
-"Cont": "13",
-"Csa": 1,
-"Apb": 0,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Subventii pentru investitii"
-},
-{
-"Cont": "131",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Subventii pentru investitii"
-},
-{
-"Cont": "132",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Imprumuturi nerambursabile - sub. pt. investitii"
-},
-{
-"Cont": "133",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Donatii pt. investitii"
-},
-{
-"Cont": "134",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Plusuri de inv. de natura imob."
-},
-{
-"Cont": "138",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte sume primite cu caracter de subv. pt. invest."
 },
 {
 "Cont": "15",
@@ -704,14 +640,6 @@
 "Denumire": "Mijloace de transport"
 },
 {
-"Cont": "2134",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Animale si plantatii"
-},
-{
 "Cont": "214",
 "Csa": 2,
 "Apb": 1,
@@ -734,30 +662,6 @@
 "Implicit": true,
 "Scua": false,
 "Denumire": "Imobilizari corporale in curs de executie"
-},
-{
-"Cont": "232",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Avansuri ptr imob corporale"
-},
-{
-"Cont": "233",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Imobilizari necorporal in curs"
-},
-{
-"Cont": "234",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Avans ptr imobiliz necorporale"
 },
 {
 "Cont": "26",
@@ -1024,14 +928,6 @@
 "Denumire": "Ajustari pentru deprecierea concesiunilor, brevetelor, licentelor, marcilor comerciale, drepturilor si activelor similare"
 },
 {
-"Cont": "2907",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Ajustari pentru deprecierea imobilizarilor necorporale cu durata de viata utila nedeterminata"
-},
-{
 "Cont": "2908",
 "Csa": 3,
 "Apb": 2,
@@ -1094,14 +990,6 @@
 "Implicit": true,
 "Scua": false,
 "Denumire": "Ajustari pentru deprecierea imobilizarilor corporale in curs de executie"
-},
-{
-"Cont": "2932",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Ajustari pt.deprec.imob.curs de exec. necorpora"
 },
 {
 "Cont": "296",
@@ -2640,14 +2528,6 @@
 "Denumire": "Acreditive in lei"
 },
 {
-"Cont": "5412",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Acreditive in devize"
-},
-{
 "Cont": "542",
 "Csa": 2,
 "Apb": 1,
@@ -3176,14 +3056,6 @@
 "Denumire": "Cheltuiei exceptionale"
 },
 {
-"Cont": "671",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Chelt. calamitati ev. extra."
-},
-{
 "Cont": "68",
 "Csa": 1,
 "Apb": 1,
@@ -3592,14 +3464,6 @@
 "Denumire": "Venituri din operatiunile cu titluri si alte instrumente financiare"
 },
 {
-"Cont": "763",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din operatiunile cu instrumente derivate"
-},
-{
 "Cont": "764",
 "Csa": 2,
 "Apb": 2,
@@ -3662,14 +3526,6 @@
 "Implicit": true,
 "Scua": false,
 "Denumire": "Venituri exceptionale"
-},
-{
-"Cont": "771",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venit subv.ev.extra & altele"
 },
 {
 "Cont": "78",
@@ -3880,14 +3736,6 @@
 "Denumire": "Certificate verzi"
 },
 {
-"Cont": "8045",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Amor.af.gr. de neutil. a mf."
-},
-{
 "Cont": "805",
 "Csa": 2,
 "Apb": 3,
@@ -4064,14 +3912,6 @@
 "Denumire": "Contributia de asigurari sociale"
 },
 {
-"Cont": "4373",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Contrib. angajator la FG pt plata creantelor salar"
-},
-{
 "Cont": "6455",
 "Csa": 3,
 "Apb": 1,
@@ -4086,14 +3926,6 @@
 "Implicit": true,
 "Scua": false,
 "Denumire": "Cheltuieli privind contributia unitatii la fondurile de pensii facultative"
-},
-{
-"Cont": "6454",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Chelt cu accidente de munca si boli profesionale"
 },
 {
 "Cont": "378",
@@ -4184,22 +4016,6 @@
 "Denumire": "Reduceri comerciale primite"
 },
 {
-"Cont": "4428.A",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "TVA neexigibila (achizitii)"
-},
-{
-"Cont": "4428.V",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "TVA neexigibila (vanzari)"
-},
-{
 "Cont": "7651",
 "Csa": 3,
 "Apb": 2,
@@ -4214,14 +4030,6 @@
 "Implicit": true,
 "Scua": false,
 "Denumire": "Diferente nefavorabile de curs valutar legate de elementele monetare exprimate in valuta"
-},
-{
-"Cont": "8038.TVA",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "TVA taxare inversa LIVRARI"
 },
 {
 "Cont": "1017",
@@ -4976,30 +4784,6 @@
 "Denumire": "Creante preluate prin cesionare"
 },
 {
-"Cont": "4428.M",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "TVA neexigibila (marfuri)"
-},
-{
-"Cont": "4428.ZA",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "TVA neexigibila (achizitii - avize)"
-},
-{
-"Cont": "4428.ZV",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "TVA neexigibila (vanzari - avize)"
-},
-{
 "Cont": "466",
 "Csa": 2,
 "Apb": 3,
@@ -5096,308 +4880,12 @@
 "Denumire": "Venituri din lichidarea operatiunilor de fiducie"
 },
 {
-"Cont": "102",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Elemente asimilate capitalului"
-},
-{
-"Cont": "1023",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Patrimoniul privat"
-},
-{
-"Cont": "1026",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Patrimoniul public"
-},
-{
-"Cont": "1027",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Capital subscris reprezentand datorii financiare"
-},
-{
-"Cont": "1028",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Ajustari ale capitalului social/patrimoniului regiei"
-},
-{
-"Cont": "1032",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Componenta de capitaluri proprii a instrumentelor financiare compuse"
-},
-{
-"Cont": "1034",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Impozit pe profit curent si impozit pe profit amanat recunoscute pe seama capitalurilor proprii"
-},
-{
-"Cont": "1035",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Diferente din modificarea valorii juste a activelor financiare disponibile in vederea vanzarii"
-},
-{
-"Cont": "1036",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Diferente de curs valutar aferente activelor financiare nemonetare, in valuta, clasificate in categoria celor disponibile in vederea vanzarii"
-},
-{
-"Cont": "1037",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Diferente privind instrumentele de acoperire a fluxurilor de trezorerie (partea eficienta)"
-},
-{
-"Cont": "1048",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte prime de capital"
-},
-{
-"Cont": "1051",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Rezerve din reevaluarea imobilizarilor necorporale"
-},
-{
-"Cont": "1052",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Rezerve din reevaluarea imobilizarilor corporale"
-},
-{
-"Cont": "1071",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Diferente de curs valutar din conversia unei operatiuni din strainatate cuprinse in consolidare"
-},
-{
-"Cont": "1072",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Diferente de curs valutar din conversia situatiilor financiare anuale individuale intr-o moneda de prezentare diferita de moneda functionala"
-},
-{
-"Cont": "1177",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Rezultatul reportat provenit din trecerea la aplicarea IFRS, mai putin IAS 29"
-},
-{
-"Cont": "1178",
-"Csa": 3,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Rezultatul reportat provenit din utilizarea, la data trecerii la aplicarea IFRS, a valorii juste drept cost presupus"
-},
-{
-"Cont": "118",
-"Csa": 2,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Rezultatul reportat provenit din adoptarea pentru prima data a IAS 29"
-},
-{
-"Cont": "2151",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Investitii imobiliare evaluate la valoarea justa"
-},
-{
-"Cont": "2152",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Investitii imobiliare evaluate la cost"
-},
-{
-"Cont": "218",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Plante productive"
-},
-{
-"Cont": "2351",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Investitii imobiliare in curs de executie evaluate la valoarea justa"
-},
-{
-"Cont": "2352",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Investitii imobiliare in curs de executie evaluate la cost"
-},
-{
-"Cont": "241",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Active biologice productive"
-},
-{
-"Cont": "2411",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Active biologice productive evaluate la valoarea justa"
-},
-{
-"Cont": "2412",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Active biologice productive evaluate la cost"
-},
-{
-"Cont": "2611",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri contabilizate la cost"
-},
-{
-"Cont": "2612",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri evaluate la valoarea justa prin profit sau pierdere"
-},
-{
-"Cont": "2613",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri disponibile in vederea vanzarii"
-},
-{
-"Cont": "2621",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri contabilizate la cost"
-},
-{
-"Cont": "2622",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri evaluate la valoarea justa prin profit sau pierdere"
-},
-{
-"Cont": "2623",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri disponibile in vederea vanzarii"
-},
-{
-"Cont": "2631",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri contabilizate la cost"
-},
-{
-"Cont": "2632",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri evaluate la valoarea justa prin profit sau pierdere"
-},
-{
-"Cont": "2633",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Titluri disponibile in vederea vanzarii"
-},
-{
 "Cont": "2818",
 "Csa": 3,
 "Apb": 2,
 "Implicit": true,
 "Scua": false,
 "Denumire": "Amortizarea plantelor productive"
-},
-{
-"Cont": "284",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Amortizarea activelor biologice productive evaluate la cost"
-},
-{
-"Cont": "2918",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Ajustari pentru deprecierea plantelor productive"
 },
 {
 "Cont": "294",
@@ -5408,532 +4896,12 @@
 "Denumire": "Ajustari pentru deprecierea activelor biologice productive evaluate la cost"
 },
 {
-"Cont": "311",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Active imobilizate detinute in vederea vanzarii"
-},
-{
-"Cont": "3611",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Active biologice de natura stocurilor evaluate la valoarea justa"
-},
-{
-"Cont": "3612",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Active biologice de natura stocurilor evaluate la cost"
-},
-{
-"Cont": "406",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Datorii din operatiuni de leasing financiar"
-},
-{
-"Cont": "422",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte beneficii datorate angajatilor, cu exceptia beneficiilor pe termen scurt"
-},
-{
-"Cont": "4221",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Beneficii postangajare"
-},
-{
-"Cont": "4222",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte beneficii pe termen lung"
-},
-{
-"Cont": "4223",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Beneficii pentru terminarea contractului de munca"
-},
-{
 "Cont": "4318",
 "Csa": 3,
 "Apb": 2,
 "Implicit": true,
 "Scua": false,
 "Denumire": "Alte contributii pentru asigurarile sociale de sanatate"
-},
-{
-"Cont": "4412",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Impozitul pe venit amanat"
-},
-{
-"Cont": "465",
-"Csa": 2,
-"Apb": 3,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Operatiuni cu instrumente derivate"
-},
-{
-"Cont": "4651",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Datorii din operatiuni cu instrumente derivate"
-},
-{
-"Cont": "4652",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Creante din operatiuni cu instrumente derivate"
-},
-{
-"Cont": "653",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli legate de activele imobilizate (sau grupurile destinate cedarii) detinute in vederea vanzarii"
-},
-{
-"Cont": "6531",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi din evaluarea activelor detinute in vederea vanzarii"
-},
-{
-"Cont": "6532",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli cu cedarea activelor detinute in vederea vanzarii"
-},
-{
-"Cont": "6551",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli din reevaluarea imobilizarilor necorporale"
-},
-{
-"Cont": "6552",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli din reevaluarea imobilizarilor corporale"
-},
-{
-"Cont": "656",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli privind investitiile imobiliare"
-},
-{
-"Cont": "6561",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi din evaluarea la valoarea justa a investitiilor imobiliare"
-},
-{
-"Cont": "6562",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli cu cedarea investitiilor imobiliare"
-},
-{
-"Cont": "657",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli privind activele biologice"
-},
-{
-"Cont": "6571",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi din evaluarea la valoarea justa a activelor biologice productive"
-},
-{
-"Cont": "6572",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi din evaluarea la valoarea justa a activelor biologice de natura stocurilor"
-},
-{
-"Cont": "6573",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli cu cedarea activelor biologice productive"
-},
-{
-"Cont": "6585",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli din evaluarea la valoarea justa a datoriilor decontate in cadrul unei tranzactii cu plata pe baza de actiuni cu decontare in numerar"
-},
-{
-"Cont": "661",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli privind operatiunile cu titluri si alte instrumente financiare"
-},
-{
-"Cont": "6611",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi aferente activelor si datoriilor financiare detinute in vederea tranzactionarii"
-},
-{
-"Cont": "6612",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi aferente activelor si datoriilor financiare desemnate ca fiind evaluate la valoarea justa prin profit sau pierdere"
-},
-{
-"Cont": "6613",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi aferente activelor financiare disponibile in vederea vanzarii"
-},
-{
-"Cont": "6618",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte cheltuieli"
-},
-{
-"Cont": "662",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli privind operatiunile cu instrumente derivate"
-},
-{
-"Cont": "6621",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi privind operatiunile cu instrumente derivate detinute in vederea tranzactionarii"
-},
-{
-"Cont": "6622",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Pierderi privind contabilitatea de acoperire"
-},
-{
-"Cont": "6623",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli cu dobanzile aferente instrumentelor derivate desemnate ca instrumente de acoperire a riscului de rata a dobanzii"
-},
-{
-"Cont": "6643",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli privind cedarea filialelor dobandite exclusiv cu intentia de a fi revandute"
-},
-{
-"Cont": "6681",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli cu amanarea platii peste termenele normale de creditare"
-},
-{
-"Cont": "6688",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte cheltuieli financiare"
-},
-{
-"Cont": "6816",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli de exploatare privind ajustarile pentru deprecierea imobilizarilor necorporale cu durata de viata utila nedeterminata"
-},
-{
-"Cont": "692",
-"Csa": 2,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Cheltuieli cu impozitul pe profit amanat"
-},
-{
-"Cont": "753",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din activele imobilizate (sau grupurile destinate cedarii) detinute in vederea vanzarii"
-},
-{
-"Cont": "7531",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri din evaluarea activelor detinute in vederea vanzarii"
-},
-{
-"Cont": "7532",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din cedarea activelor detinute in vederea vanzarii"
-},
-{
-"Cont": "7551",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din reevaluarea imobilizarilor necorporale"
-},
-{
-"Cont": "7552",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din reevaluarea imobilizarilor corporale"
-},
-{
-"Cont": "756",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din investitii imobiliare"
-},
-{
-"Cont": "7561",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri din evaluarea la valoarea justa a investitiilor imobiliare"
-},
-{
-"Cont": "7562",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din cedarea investitiilor imobiliare"
-},
-{
-"Cont": "757",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din active biologice"
-},
-{
-"Cont": "7571",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri din evaluarea la valoarea justa a activelor biologice productive"
-},
-{
-"Cont": "7572",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri din evaluarea la valoarea justa a activelor biologice de natura stocurilor"
-},
-{
-"Cont": "7573",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din cedarea activelor biologice productive"
-},
-{
-"Cont": "7585",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din evaluarea la valoarea justa a datoriilor decontate in cadrul unei tranzactii cu plata pe baza de actiuni cu decontare in numerar"
-},
-{
-"Cont": "7587",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri din cumparari in conditii avantajoase"
-},
-{
-"Cont": "7617",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din investitii financiare pe termen scurt"
-},
-{
-"Cont": "7621",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri aferente activelor si datoriilor financiare detinute in vederea tranzactionarii"
-},
-{
-"Cont": "7622",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri aferente activelor si datoriilor financiare desemnate ca fiind evaluate la valoarea justa prin profit sau pierdere"
-},
-{
-"Cont": "7623",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri aferente activelor financiare disponibile in vederea vanzarii"
-},
-{
-"Cont": "7628",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte venituri"
-},
-{
-"Cont": "7631",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri privind operatiunile cu instrumente derivate detinute in vederea tranzactionarii"
-},
-{
-"Cont": "7632",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Castiguri privind contabilitatea de acoperire"
-},
-{
-"Cont": "7633",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din dobanzi aferente instrumentelor derivate desemnate ca instrumente de acoperire a riscului de rata a dobanzii"
-},
-{
-"Cont": "7643",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din cedarea filialelor dobandite exclusiv cu intentia de a fi revandute"
-},
-{
-"Cont": "7681",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din amanarea incasarii peste termenele normale de creditare"
-},
-{
-"Cont": "7688",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte venituri financiare"
-},
-{
-"Cont": "7816",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri din ajustari pentru deprecierea imobilizarilor necorporale cu durata de viata utila nedeterminata"
 },
 {
 "Cont": "7865",
@@ -5944,20 +4912,12 @@
 "Denumire": "Venituri financiare din amortizarea diferentelor aferente titlurilor de stat"
 },
 {
-"Cont": "792",
+"Cont": "794",
 "Csa": 2,
 "Apb": 2,
 "Implicit": true,
 "Scua": false,
-"Denumire": "Venituri din impozitul pe profit amanat"
-},
-{
-"Cont": "24",
-"Csa": 1,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Active biologice productive"
+"Denumire": "Venituri din impozitul pe profit rezultat din decontarile in cadrul grupuluo fiscal in domeniul impozitului pe profit"
 },
 {
 "Cont": "31",
@@ -5973,63 +4933,7 @@
 "Apb": 2,
 "Implicit": true,
 "Scua": false,
-"Denumire": "Venituri din impozitul pe profit amanat"
-},
-{
-"Cont": "6458.1",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte cheltuieli privind asigurarile si protectia sociala (fond de garantare)"
-},
-{
-"Cont": "6458.2",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte cheltuieli privind asigurarile si protectia sociala (contributii concedii si indemnizatii)"
-},
-{
-"Cont": "6458.3",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte cheltuieli privind asigurarile si protectia sociala (accidente de munca si boli profesionale)"
-},
-{
-"Cont": "6458.4",
-"Csa": 3,
-"Apb": 1,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte cheltuieli privind asigurarile si protectia sociala (altele)"
-},
-{
-"Cont": "4381.1",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte datorii sociale (fond garantare)"
-},
-{
-"Cont": "4381.2",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte datorii sociale (contributii concedii si indemnizatii)"
-},
-{
-"Cont": "4381.3",
-"Csa": 3,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte datorii sociale (accidente de munca si boli profesionale)"
+"Denumire": "Venituri din impozitul pe profit"
 },
 {
 "Cont": "5126",
@@ -6168,86 +5072,6 @@
 "Denumire": "Cheltuieli cu sumele sau bunurile acordate ca sponsorizari"
 },
 {
-"Cont": "791",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului literar, cinematografic, teatral, muzical, folcloric, al artelor plastice, al arhitecturii, ec"
-},
-{
-"Cont": "7911",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului literar"
-},
-{
-"Cont": "7912",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului cinematografic"
-},
-{
-"Cont": "7913",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului teatral"
-},
-{
-"Cont": "7914",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului muzical"
-},
-{
-"Cont": "7915",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului folcloric"
-},
-{
-"Cont": "7916",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului al artelor plastice"
-},
-{
-"Cont": "7917",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului al arhitecturii"
-},
-{
-"Cont": "7918",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Venituri cu destinatie speciala din aplicarea timbrului de divertisment"
-},
-{
-"Cont": "798",
-"Csa": 2,
-"Apb": 2,
-"Implicit": true,
-"Scua": false,
-"Denumire": "Alte venituri cu destinatie speciala"
-},
-{
 "Cont": "7586",
 "Csa": 3,
 "Apb": 2,
@@ -6286,5 +5110,37 @@
 "Implicit": true,
 "Scua": false,
 "Denumire": "Cheltuieli privind contributia asiguratorie pentru munca corespunzatoare altor persoane, decat salariatii"
+},
+{
+"Cont": "467",
+"Csa": 2,
+"Apb": 3,
+"Implicit": true,
+"Scua": true,
+"Denumire": "Datorii aferente distribuirilor interimare de dividende"
+},
+{
+"Cont": "6053",
+"Csa": 3,
+"Apb": 1,
+"Implicit": true,
+"Scua": false,
+"Denumire": "Cheltuieli privind consumul de gaze naturale"
+},
+{
+"Cont": "6058",
+"Csa": 3,
+"Apb": 1,
+"Implicit": true,
+"Scua": false,
+"Denumire": "Cheltuieli cu alte utilitati"
+},
+{
+"Cont": "694",
+"Csa": 2,
+"Apb": 1,
+"Implicit": true,
+"Scua": false,
+"Denumire": "Cheltuieli cu impozitul pe profitul rezultat din decontarile in cadrul grupului fiscal in domeniul impozitului pe profit"
 }
 ]
