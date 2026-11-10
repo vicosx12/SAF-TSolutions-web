@@ -16,7 +16,7 @@ public sealed record DeclarationSaved(string Kind, string Cui, string D406Cui, s
 public sealed record MasterFilesResult(IReadOnlyList<GlaRow> Accounts, PartnerResult Customers, PartnerResult Suppliers);
 public sealed record InvoiceDeclarationsResult(string? D394File, string? D390File, InvoiceCorrelationResult Rows);
 
-public sealed class D406DeclarationService(IConfiguration configuration)
+public sealed partial class D406DeclarationService(IConfiguration configuration)
 {
     public const int MaxBytes = 20 * 1024 * 1024;
     private string ConnectionString => Environment.GetEnvironmentVariable("FB_TEST_CONNECTION")

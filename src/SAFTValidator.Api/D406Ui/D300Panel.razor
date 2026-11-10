@@ -10,7 +10,7 @@
         <label><input type="radio" name="d300-scope" checked="@(_scope==3)" @onchange="()=>_scope=3" /> adaugate din SAF-T</label>
     </div>
     <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
-    @if (ProblemCount > 0) { <span class="d300-errors">Erori: @ProblemCount</span> }
+    @if (ProblemCount > 0) { <span class="d300-errors">(@ProblemCount)</span> }
     <label class="d300-upload">Incarca D300 (PDF/XML)
         <InputFile accept=".xml,.pdf" OnChange="Upload" disabled="@_busy" />
     </label>

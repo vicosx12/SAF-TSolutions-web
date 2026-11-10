@@ -76,7 +76,7 @@ public static class D406DesktopLayout
     public static readonly HashSet<string> ImplementedSections =
     [
         "MasterFiles/AnalysisTypeTable", "MasterFiles/MovementTypeTable", "MasterFiles/PhysicalStock", "MasterFiles/Owners", "MasterFiles/Assets",
-        "Correlations/D394", "Correlations/D390", "Correlations/D300",
+        "Correlations/D394", "Correlations/D390", "Correlations/D300", "Correlations/D112",
     ];
 
     public static bool IsKnownSection(string section) =>

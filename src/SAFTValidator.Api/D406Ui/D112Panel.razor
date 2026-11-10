@@ -1,0 +1,87 @@
+@using Microsoft.AspNetCore.Components.Forms
+@inject D406DeclarationService Declarations
+@inject Microsoft.Extensions.Logging.ILogger<D112Panel> Logger
+
+<div class="d300-toolbar">
+    <div class="d300-options" role="radiogroup" aria-label="Randuri D112">
+        <label><input type="radio" name="d112-scope" checked="@(_scope==1)" @onchange="()=>_scope=1" /> toate</label>
+        <label><input type="radio" name="d112-scope" checked="@(_scope==2)" @onchange="()=>_scope=2" /> prezente</label>
+        <label><input type="radio" name="d112-scope" checked="@(_scope==3)" @onchange="()=>_scope=3" /> adaugate din SAF-T</label>
+    </div>
+    <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
+    @if (ProblemCount > 0) { <span class="d300-errors">(@ProblemCount)</span> }
+    <label class="d300-upload">Incarca D112 (PDF/XML)
+        <InputFile accept=".xml,.pdf" OnChange="Upload" disabled="@_busy" />
+    </label>
+    <span>@(_result is { Files.Count: > 0 } ? $"Declaratii: {string.Join(", ", _result.Files)}" : "Nicio declaratie D112 incarcata")</span>
+</div>
+@if (_busy){<MudProgressLinear Indeterminate="true" Color="Color.Primary" />}
+@if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
+@if (_result is not null)
+{
+    <div class="d300-grid">
+        <table>
+            <thead><tr>@foreach (var c in Columns){<th class="@(c.Numeric?"num":"")">@c.Caption</th>}</tr></thead>
+            <tbody>
+            @foreach (var r in Visible)
+            {
+                <tr class="@(r.Explicatie.Length>0?"diff":"")">@foreach (var c in Columns){<td class="@(c.Numeric?"num":"")">@c.Value(r)</td>}</tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+    [Parameter] public bool OnlyProblems { get; set; }
+    private D112Result? _result;
+    private string? _error;
+    private bool _busy;
+    private int _scope = 1;
+
+    private sealed record Col(string Caption, Func<D112Row, string> Value, bool Numeric = false);
+    private static readonly CultureInfo Ro = CultureInfo.GetCultureInfo("ro-RO");
+    // Declared values show 0,00 like the desktop grid; calculated columns stay blank when zero.
+    private static string Z(decimal v) => v.ToString("N2", Ro);
+    private static string N(decimal v) => v == 0 ? "" : v.ToString("N2", Ro);
+    // Column order and captions from desktop GridD112.
+    private static readonly Col[] Columns =
+    [
+        new("TaxType", r => r.TaxType), new("Denumire", r => r.Denumire),
+        new("Datorata", r => Z(r.Datorata), true), new("Deductibila", r => Z(r.Deductibila), true), new("Scutita", r => Z(r.Scutita), true), new("De plata", r => Z(r.DePlata), true),
+        new("De plata (G)", r => N(r.DePlataG), true), new("De plata (GD)", r => N(r.DePlataGD), true), new("De plata (P)", r => N(r.DePlataP), true),
+        new("De plata (PD)", r => N(r.DePlataPD), true), new("Datorata (G)", r => N(r.DatorataG), true),
+        new("Explicatie", r => r.Explicatie), new("CUI", r => r.Cui), new("Luna", r => r.Luna), new("An", r => r.An), new("SAFT", r => r.Saft ? "Da" : ""),
+    ];
+    private int ProblemCount => _result?.Rows.Count(r => r.Explicatie.Length > 0) ?? 0;
+    private IEnumerable<D112Row> Visible => (_result?.Rows ?? []).Where(r =>
+        (!OnlyProblems || r.Explicatie.Length > 0) && (_scope == 1 || (_scope == 2 ? !r.Saft : r.Saft)));
+
+    protected override async Task OnParametersSetAsync() => await Load();
+
+    private async Task Load()
+    {
+        _busy = true; _error = null;
+        try { _result = await Declarations.D112Async(RunId, CancellationToken.None); }
+        catch (Exception ex) { _error = "Corelarea D112 nu a putut fi calculata. Verifica logul API."; Logger.LogError(ex, "D112 correlation failed for {RunId}", RunId); }
+        finally { _busy = false; }
+    }
+
+    private async Task Upload(InputFileChangeEventArgs e)
+    {
+        _busy = true; _error = null;
+        try
+        {
+            await using var stream = e.File.OpenReadStream(D406DeclarationService.MaxBytes);
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer);
+            var kind = await Declarations.SaveAsync(RunId, e.File.Name, buffer.ToArray(), CancellationToken.None);
+            if (kind is not ("D112" or "D112A")) { _error = $"Fisierul este {kind}; a fost salvat si apare in pagina {kind}."; _busy = false; return; }
+        }
+        catch (Exception ex) when (ex is InvalidDataException or System.Xml.XmlException or IOException)
+        { _error = ex.Message; _busy = false; return; }
+        catch (Exception ex) { _error = "Declaratia nu a putut fi salvata."; Logger.LogError(ex, "D112 upload failed for {RunId}", RunId); _busy = false; return; }
+        await Load();
+    }
+}

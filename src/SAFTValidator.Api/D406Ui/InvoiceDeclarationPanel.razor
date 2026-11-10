@@ -14,7 +14,7 @@
         <label><input type="checkbox" checked="@_excludeN" @onchange="e=>_excludeN=e.Value is true" /> fara N din SAF-T</label>
     }
     <label><input type="checkbox" checked="@OnlyProblems" @onchange="e=>OnlyProblems=e.Value is true" /> Numai probleme</label>
-    @if (ProblemCount > 0) { <span class="d300-errors">Erori: @ProblemCount</span> }
+    @if (ProblemCount > 0) { <span class="d300-errors">(@ProblemCount)</span> }
     <label class="d300-upload">Incarca @Kind (PDF/XML)
         <InputFile accept=".xml,.pdf" OnChange="Upload" disabled="@_busy" />
     </label>
@@ -24,6 +24,14 @@
 @if (_error is not null){<MudAlert Severity="Severity.Error" Dense="true">@_error</MudAlert>}
 @if (_result is not null)
 {
+    @* Desktop header boxes: declaration total, SAF-T total and the difference (D394Totals / D390Totals). *@
+    <table class="decl-totals">
+        <tr><th></th><th>@Kind</th><th>SAF-T</th><th>@Kind - SAF-T</th></tr>
+        @foreach (var (label, decl, saft) in HeaderTotals)
+        {
+            <tr><th>@label</th><td class="num">@T(decl)</td><td class="num">@T(saft)</td><td class="num diffcell">@T(decl - saft)</td></tr>
+        }
+    </table>
     <div class="d300-grid">
         <table>
             <thead><tr>@foreach (var c in Columns){<th class="@(c.Numeric?"num":"")">@c.Caption</th>}</tr></thead>
@@ -78,7 +86,12 @@
     private IEnumerable<object> Visible => AllRows.Where(r =>
         (!_excludeN || r is not D394Row { ExcludedFromTotals: true }) &&
         (!OnlyProblems || Explicatie(r).Length > 0) && (_scope == 1 || (_scope == 2 ? !Saft(r) : Saft(r))));
+    private static string T(decimal v) => v.ToString("0.00", CultureInfo.InvariantCulture);
     // D394Totals excludes Tip "N" rows added from SAF-T; D390Totals sums every row.
+    private IEnumerable<(string, decimal, decimal)> HeaderTotals => Kind == "D394"
+        ? [("Baza", TotalRows.Cast<D394Row>().Sum(r => r.Baza), TotalRows.Cast<D394Row>().Sum(r => r.Baza2)),
+           ("TVA", TotalRows.Cast<D394Row>().Sum(r => r.Tva), TotalRows.Cast<D394Row>().Sum(r => r.Tva2))]
+        : [("Baza", TotalRows.Cast<D390Row>().Sum(r => r.Baza), TotalRows.Cast<D390Row>().Sum(r => r.Baza2))];
     private IEnumerable<object> TotalRows => AllRows.Where(r => r is not D394Row { ExcludedFromTotals: true });
 
     protected override async Task OnParametersSetAsync() => await Load();
