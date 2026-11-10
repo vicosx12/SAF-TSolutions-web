@@ -80,7 +80,8 @@ public static class InvoiceCorrelation
         {
             codes.TryGetValue((l.TaxCode ?? "").Trim(), out var code);
             // Invoice lines take pTVA, tIncasare, tInversa, Servicii from SaftTVA (prelucrare.prg 492-500, 579-589).
-            var servicii = (code?.Servicii ?? false) || (l.Purchase && (l.AccountId ?? "").Trim().StartsWith('6'));
+            // The current desktop takes Servicii from SaftTVA only (VWR/Uhlmann: goods code on a 6xx account stay Tip A).
+            var servicii = code?.Servicii ?? false;
             return (Line: l, Cota: code?.PTva ?? l.TaxPercentage ?? 0m, TIncasare: code?.TIncasare ?? false, TInversa: code?.TInversa ?? false, Servicii: servicii);
         }).ToList();
 
@@ -107,6 +108,8 @@ public static class InvoiceCorrelation
             else if (FindTa(d390, v.Tip, v.Analitic2) is { } swapped) AddD390(swapped, v, "#D390");
         }
 
+        // Unmatched foreign (01/02/05/06) groups are added and counted in the totals, but the current desktop does not flag them.
+        static bool Foreign(string a) => a.StartsWith("01") || a.StartsWith("02") || a.StartsWith("05") || a.StartsWith("06");
         foreach (var g in purchases.Where(g => g.Repartizat.Length == 0)) d394.Add(SaftRow(g));
         foreach (var g in sales.Where(g => g.Repartizat.Length == 0 && !(g.Analitic.StartsWith("00") && g.Cuit == "CUI" && g.Cota == 0))) d394.Add(SaftRow(g));
 
@@ -114,7 +117,7 @@ public static class InvoiceCorrelation
         foreach (var r in d390) r.BazaD = r.Baza - r.Baza2;
         if (d394Ops.Count > 0)
         {
-            foreach (var r in d394.Where(r => !r.ExcludedFromTotals))
+            foreach (var r in d394.Where(r => !r.ExcludedFromTotals && !(r.Saft && Foreign(r.Analitic))))
             {
                 if (Math.Abs(r.BazaD) > 1) r.Explicatie += "#Baza";
                 if (Math.Abs(r.TvaD) > 1) r.Explicatie += "#TVA";
@@ -188,14 +191,14 @@ public static class InvoiceCorrelation
 
     private static List<Agg> Group(IEnumerable<(InvoiceLineInput Line, decimal Cota, bool TIncasare, bool TInversa, bool Servicii)> lines, bool purchase)
     {
-        var groups = lines.GroupBy(x => ((x.Line.PartyId ?? "").Trim(), x.Cota, purchase ? (x.Cota != 0 ? "1" : "2") : " ", x.TIncasare, x.TInversa))
+        var groups = lines.GroupBy(x => ((x.Line.PartyId ?? "").Trim(), x.Cota, purchase ? (x.Cota != 0 ? "1" : "2") : " ", x.TIncasare, x.TInversa, x.Servicii))
             .Select(g =>
             {
                 var last = g.Last();
                 return new Agg
                 {
                     Analitic = g.Key.Item1, Analitic2 = g.Key.Item1, Cota = g.Key.Cota, TipPartener = g.Key.Item3,
-                    TIncasare = g.Key.TIncasare, TInversa = g.Key.TInversa, Servicii = last.Servicii, // VFP keeps the last row's ungrouped value
+                    TIncasare = g.Key.TIncasare, TInversa = g.Key.TInversa, Servicii = g.Key.Servicii, // the current desktop keeps goods and services apart (ROCHLING 300204 / 300704)
                     Denumire = (last.Line.PartyName ?? "").Trim(),
                     Baza = Round(g.Sum(x => x.Line.Amount ?? 0m)), Tva = Round(g.Sum(x => x.Line.TaxAmount ?? 0m)),
                 };

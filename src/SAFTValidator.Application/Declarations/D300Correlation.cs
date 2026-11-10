@@ -70,11 +70,15 @@ public static class D300Correlation
                 Tva = tva is null || declaration is null ? 0m : declaration[tva],
             });
         }
-        // Vicos 19.07.2023: rows 42/43 SAF-T VAT from the opening balance of 4424 / 4423.
+        // Vicos 19.07.2023: rows 42/43 SAF-T VAT from the opening balance of 4424 / 4423. The current desktop leaves them empty on the
+        // August 2025 form, where row 43 has another meaning (CRIDA 09.2026: 4423 opening 272712, desktop TVA2 0).
+        if (periodStart < new DateOnly(2025, 8, 1))
+        {
         if (accounts.FirstOrDefault(a => StartsWith(a.StandardAccountId, "4424")) is { } a4424)
             Find("42")!.Tva2 = Round(a4424.OpeningDebit - a4424.OpeningCredit);
         if (accounts.FirstOrDefault(a => StartsWith(a.StandardAccountId, "4423")) is { } a4423)
             Find("43")!.Tva2 = Round(a4423.OpeningCredit - a4423.OpeningDebit);
+        }
 
         var tip = reference.TipTva.Where(t => (t.DeLa is null || t.DeLa <= periodStart) && (t.PanaLa is null || periodStart <= t.PanaLa)).ToList();
         foreach (var row in rows)
@@ -90,7 +94,7 @@ public static class D300Correlation
             var pct = r.TaxPercentage.GetValueOrDefault();
             if (pct == 0 && code is not null) pct = code.PTva;
             return new Line(code?.TTva.Trim() ?? "", r.TaxCode?.Trim() ?? "", code?.TIncasare ?? false, pct,
-                (r.AccountId ?? "").Trim(), (r.Dc ?? "").Trim(), r.Amount ?? 0m, r.TaxBase ?? 0m, r.TaxAmount ?? 0m);
+                (r.AccountId ?? "").Trim(), (r.Dc ?? "").Trim(), r.Amount ?? 0m, r.TaxBase ?? 0m, TaxAmountOf(r));
         }).Where(l => l.TTva.Length > 0 && !l.Tvai).ToList();
 
         // Vicos 06.07.2023: discounts on 609/767 with negative VAT.
@@ -151,6 +155,11 @@ public static class D300Correlation
         // Desktop grid is ordered by INDEX ON tTVA (C(5), blank padded).
         return rows.OrderBy(r => r.TTva.PadRight(5), StringComparer.Ordinal).ToList();
     }
+
+    // A VAT line posted on 4426/4427 without TaxAmount carries the VAT as the line amount; the current desktop counts it
+    // (CRIDA 09.2026: 13 lines on 4426 with 301104, 17447.54 = desktop row 24 TVA2 minus the TaxAmount total).
+    private static decimal TaxAmountOf(GlTaxRow r) =>
+        (r.TaxAmount ?? 0m) == 0m && (StartsWith(r.AccountId, "4426") || StartsWith(r.AccountId, "4427")) ? r.Amount ?? 0m : r.TaxAmount ?? 0m;
 
     private sealed record Line(string TTva, string TaxCode, bool Tvai, decimal TaxPercentage, string AccountId, string Dc, decimal Amount, decimal TaxBase, decimal TaxAmount);
     private static decimal Sum(IEnumerable<Line> lines, string dc, Func<Line, decimal> value) => lines.Where(l => l.Dc == dc).Sum(value);

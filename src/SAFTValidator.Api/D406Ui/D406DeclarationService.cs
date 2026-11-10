@@ -72,7 +72,8 @@ public sealed partial class D406DeclarationService(IConfiguration configuration)
         var lines = new List<InvoiceLineInput>();
         await using (var cmd = new FbCommand(@"SELECT i.SIDE,i.PARTY_ID,p.NAME,l.TAX_CODE,l.TAX_PERCENTAGE,l.LINE_AMOUNT,l.TAX_AMOUNT,l.ACCOUNT_ID
 FROM D406_INVOICE_LINE l JOIN D406_INVOICE i ON i.RUN_ID=l.RUN_ID AND i.SOURCE_ORDINAL=l.INVOICE_SOURCE_ORDINAL
-LEFT JOIN D406_PARTY p ON p.RUN_ID=i.RUN_ID AND p.PARTY_ID=i.PARTY_ID AND p.PARTY_KIND=CASE WHEN i.SIDE='Purchase' THEN 'Supplier' ELSE 'Customer' END
+-- A partner listed once per account (401/409...) must not repeat its invoice lines.
+LEFT JOIN D406_PARTY p ON p.ID=(SELECT FIRST 1 p2.ID FROM D406_PARTY p2 WHERE p2.RUN_ID=i.RUN_ID AND p2.PARTY_ID=i.PARTY_ID AND p2.PARTY_KIND=CASE WHEN i.SIDE='Purchase' THEN 'Supplier' ELSE 'Customer' END ORDER BY p2.SOURCE_ORDINAL)
 WHERE l.RUN_ID=@run ORDER BY i.SOURCE_ORDINAL,l.SOURCE_ORDINAL", c))
         {
             cmd.Parameters.AddWithValue("@run", runId.ToString());
