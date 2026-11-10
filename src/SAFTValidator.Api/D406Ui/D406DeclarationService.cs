@@ -170,7 +170,7 @@ WHERE l.RUN_ID=@run ORDER BY i.SOURCE_ORDINAL,l.SOURCE_ORDINAL", c))
                 codes.Add(new(++nid, r.IsDBNull(0) ? "" : r.GetString(0), r.IsDBNull(1) ? "" : r.GetString(1), r.IsDBNull(2) ? "" : r.GetString(2), r.IsDBNull(3) ? 0m : Convert.ToDecimal(r.GetValue(3)), 0m));
         }
         var lines = new List<GlTaxLine>();
-        await using (var cmd = new FbCommand(@"SELECT t.TAX_TYPE, t.TAX_CODE, CASE WHEN COALESCE(l.CREDIT_AMOUNT,0)<>0 THEN 'C' WHEN COALESCE(l.DEBIT_AMOUNT,0)<>0 THEN 'D' ELSE '' END, t.TAX_BASE, t.TAX_AMOUNT
+        await using (var cmd = new FbCommand(@"SELECT t.TAX_TYPE, t.TAX_CODE, CASE WHEN COALESCE(l.CREDIT_AMOUNT,0)<>0 THEN 'C' WHEN COALESCE(l.DEBIT_AMOUNT,0)<>0 THEN 'D' ELSE '' END, " + EffectiveTaxBase + @", t.TAX_AMOUNT
 FROM D406_GL_TAX_INFORMATION t JOIN D406_GL_LINE l ON l.RUN_ID=t.RUN_ID AND l.SOURCE_ORDINAL=t.GL_LINE_SOURCE_ORDINAL WHERE t.RUN_ID=@run", c))
         {
             cmd.Parameters.AddWithValue("@run", run);
@@ -470,7 +470,7 @@ FROM D406_PAYMENT_LINE WHERE RUN_ID=@run GROUP BY ACCOUNT_ID,CUSTOMER_ID,SUPPLIE
             }
         }
         var tax = new List<SAFTValidator.Application.Declarations.GlTaxRow>();
-        await using (var cmd = new FbCommand(@"SELECT t.TAX_CODE,t.TAX_PERCENTAGE,l.ACCOUNT_ID,l.DEBIT_AMOUNT,l.CREDIT_AMOUNT,t.TAX_BASE,t.TAX_AMOUNT
+        await using (var cmd = new FbCommand(@"SELECT t.TAX_CODE,t.TAX_PERCENTAGE,l.ACCOUNT_ID,l.DEBIT_AMOUNT,l.CREDIT_AMOUNT," + EffectiveTaxBase + @",t.TAX_AMOUNT
 FROM D406_GL_TAX_INFORMATION t JOIN D406_GL_LINE l ON l.RUN_ID=t.RUN_ID AND l.SOURCE_ORDINAL=t.GL_LINE_SOURCE_ORDINAL
 WHERE t.RUN_ID=@run", c))
         {
@@ -495,6 +495,12 @@ WHERE t.RUN_ID=@run", c))
         }
         return new(fileName, declaration, D300Correlation.Compute(declaration, header.Start, tax, accounts, VatReference.Desktop));
     }
+
+    // Desktop default (llTaxBase = .F., saft_import_prelucrare.prg 60-89, 752): an empty TaxBase on the only TaxInformation of a GL line
+    // takes the line amount (credit overrides debit), unless the tax amount is empty too.
+    private const string EffectiveTaxBase = @"CASE WHEN COALESCE(t.TAX_BASE,0)<>0 THEN t.TAX_BASE
+WHEN COALESCE(t.TAX_AMOUNT,0)<>0 AND (SELECT COUNT(*) FROM D406_GL_TAX_INFORMATION t2 WHERE t2.RUN_ID=t.RUN_ID AND t2.GL_LINE_SOURCE_ORDINAL=t.GL_LINE_SOURCE_ORDINAL)=1
+THEN COALESCE(NULLIF(l.CREDIT_AMOUNT,0),l.DEBIT_AMOUNT,0) ELSE COALESCE(t.TAX_BASE,0) END";
 
     private static volatile bool _schemaReady;
 
