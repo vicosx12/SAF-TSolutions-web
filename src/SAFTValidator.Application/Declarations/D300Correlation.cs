@@ -2,7 +2,7 @@ namespace SAFTValidator.Application.Declarations;
 
 /// <summary>GeneralLedgerEntriesLinesTax row: tax information joined to its GL line (AccountID, DC, Amount).</summary>
 public sealed record GlTaxRow(string? TaxCode, decimal? TaxPercentage, string? AccountId, string? Dc, decimal? Amount, decimal? TaxBase, decimal? TaxAmount);
-public sealed record GlAccountBalance(string? StandardAccountId, decimal OpeningDebit, decimal OpeningCredit, decimal ClosingDebit = 0, decimal ClosingCredit = 0);
+public sealed record GlAccountBalance(string? StandardAccountId, decimal OpeningDebit, decimal OpeningCredit, decimal ClosingDebit = 0, decimal ClosingCredit = 0, string AccountType = "");
 
 public sealed class D300Row
 {
@@ -80,10 +80,9 @@ public static class D300Correlation
             Find("43")!.Tva2 = Round(a4423.OpeningCredit - a4423.OpeningDebit);
         }
 
-        // saft_import_declaratii.prg: Update D300 Set Tva2 = Sold('4428.4426', 'D') Where tTVA="B" (closing debit balance).
-        // The whole lei are kept: CRIDA 09.2026 closing 19160.98 shows as 19160 on the desktop.
+        // Update D300 Set Tva2 = Sold('4428.4426', 'D') Where tTVA="B": Sold returns Floor(SFD), SFD as GetSold computes it from the account type.
         if (accounts.FirstOrDefault(a => (a.StandardAccountId ?? "").Trim() == "4428.4426") is { } neex && Find("B") is { } rowB)
-            rowB.Tva2 = Math.Truncate(neex.ClosingDebit - neex.ClosingCredit);
+            rowB.Tva2 = Math.Floor(ClosingDebitBalance(neex));
 
         var tip = reference.TipTva.Where(t => (t.DeLa is null || t.DeLa <= periodStart) && (t.PanaLa is null || periodStart <= t.PanaLa)).ToList();
         foreach (var row in rows)
@@ -171,5 +170,12 @@ public static class D300Correlation
     // VFP ROUND(x, 0) rounds half away from zero.
     private static decimal Round(decimal value) => Math.Round(value, 0, MidpointRounding.AwayFromZero);
     // VFP string "=" with SET EXACT OFF is a prefix match.
+    // saft_import_calcule.prg GetSold(tcTip, 'SFD', ...).
+    private static decimal ClosingDebitBalance(GlAccountBalance a)
+    {
+        var d = a.ClosingDebit - a.ClosingCredit;
+        return a.AccountType.Trim() switch { "Activ" => d, "Pasiv" => 0m, "Bifunctional" => d >= 0 ? d : 0m, _ => 0m };
+    }
+
     private static bool StartsWith(string? value, string prefix) => (value ?? "").Trim().StartsWith(prefix, StringComparison.Ordinal);
 }

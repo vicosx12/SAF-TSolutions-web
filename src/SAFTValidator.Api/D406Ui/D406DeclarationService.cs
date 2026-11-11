@@ -488,12 +488,12 @@ WHERE t.RUN_ID=@run", c))
             }
         }
         var accounts = new List<GlAccountBalance>();
-        await using (var cmd = new FbCommand("SELECT STANDARD_ACCOUNT_ID,OPENING_DEBIT,OPENING_CREDIT,CLOSING_DEBIT,CLOSING_CREDIT FROM D406_ACCOUNT WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c))
+        await using (var cmd = new FbCommand("SELECT STANDARD_ACCOUNT_ID,OPENING_DEBIT,OPENING_CREDIT,CLOSING_DEBIT,CLOSING_CREDIT,ACCOUNT_TYPE FROM D406_ACCOUNT WHERE RUN_ID=@run ORDER BY SOURCE_ORDINAL", c))
         {
             cmd.Parameters.AddWithValue("@run", runId.ToString());
             await using var r = await cmd.ExecuteReaderAsync(ct);
             while (await r.ReadAsync(ct))
-                accounts.Add(new(r.IsDBNull(0) ? null : r.GetString(0), Convert.ToDecimal(r.GetValue(1)), Convert.ToDecimal(r.GetValue(2)), Convert.ToDecimal(r.GetValue(3)), Convert.ToDecimal(r.GetValue(4))));
+                accounts.Add(new(r.IsDBNull(0) ? null : r.GetString(0), Convert.ToDecimal(r.GetValue(1)), Convert.ToDecimal(r.GetValue(2)), Convert.ToDecimal(r.GetValue(3)), Convert.ToDecimal(r.GetValue(4)), r.IsDBNull(5) ? "" : r.GetString(5)));
         }
         return new(fileName, declaration, D300Correlation.Compute(declaration, header.Start, tax, accounts, VatReference.Desktop));
     }
