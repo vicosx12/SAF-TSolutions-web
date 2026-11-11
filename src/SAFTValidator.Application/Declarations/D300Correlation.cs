@@ -2,7 +2,7 @@ namespace SAFTValidator.Application.Declarations;
 
 /// <summary>GeneralLedgerEntriesLinesTax row: tax information joined to its GL line (AccountID, DC, Amount).</summary>
 public sealed record GlTaxRow(string? TaxCode, decimal? TaxPercentage, string? AccountId, string? Dc, decimal? Amount, decimal? TaxBase, decimal? TaxAmount);
-public sealed record GlAccountBalance(string? StandardAccountId, decimal OpeningDebit, decimal OpeningCredit);
+public sealed record GlAccountBalance(string? StandardAccountId, decimal OpeningDebit, decimal OpeningCredit, decimal ClosingDebit = 0, decimal ClosingCredit = 0);
 
 public sealed class D300Row
 {
@@ -79,6 +79,11 @@ public static class D300Correlation
         if (accounts.FirstOrDefault(a => StartsWith(a.StandardAccountId, "4423")) is { } a4423)
             Find("43")!.Tva2 = Round(a4423.OpeningCredit - a4423.OpeningDebit);
         }
+
+        // saft_import_declaratii.prg: Update D300 Set Tva2 = Sold('4428.4426', 'D') Where tTVA="B" (closing debit balance).
+        // The whole lei are kept: CRIDA 09.2026 closing 19160.98 shows as 19160 on the desktop.
+        if (accounts.FirstOrDefault(a => (a.StandardAccountId ?? "").Trim() == "4428.4426") is { } neex && Find("B") is { } rowB)
+            rowB.Tva2 = Math.Truncate(neex.ClosingDebit - neex.ClosingCredit);
 
         var tip = reference.TipTva.Where(t => (t.DeLa is null || t.DeLa <= periodStart) && (t.PanaLa is null || periodStart <= t.PanaLa)).ToList();
         foreach (var row in rows)
