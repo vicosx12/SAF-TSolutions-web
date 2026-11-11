@@ -108,8 +108,9 @@ public static class InvoiceCorrelation
             else if (FindTa(d390, v.Tip, v.Analitic2) is { } swapped) AddD390(swapped, v, "#D390");
         }
 
-        // Unmatched foreign (01/02/05/06) groups are added and counted in the totals, but the current desktop does not flag them.
-        static bool Foreign(string a) => a.StartsWith("01") || a.StartsWith("02") || a.StartsWith("05") || a.StartsWith("06");
+        // Unmatched non-EU (02/06) groups are added and counted in the totals but not flagged (CRIDA: PROVET, ZOIZO); unmatched EU
+        // partners (01/05) are flagged (6472592: COWMANAGER).
+        static bool Foreign(string a) => a.StartsWith("02") || a.StartsWith("06");
         foreach (var g in purchases.Where(g => g.Repartizat.Length == 0)) d394.Add(SaftRow(g));
         foreach (var g in sales.Where(g => g.Repartizat.Length == 0 && !(g.Analitic.StartsWith("00") && g.Cuit == "CUI" && g.Cota == 0))) d394.Add(SaftRow(g));
 

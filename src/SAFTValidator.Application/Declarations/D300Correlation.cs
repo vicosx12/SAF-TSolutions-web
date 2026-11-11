@@ -70,12 +70,12 @@ public static class D300Correlation
                 Tva = tva is null || declaration is null ? 0m : declaration[tva],
             });
         }
-        // Vicos 19.07.2023: rows 42/43 SAF-T VAT from the opening balance of 4424 / 4423. The current desktop leaves them empty on the
-        // August 2025 form, where row 43 has another meaning (CRIDA 09.2026: 4423 opening 272712, desktop TVA2 0).
-        if (periodStart < new DateOnly(2025, 8, 1))
-        {
+        // Vicos 19.07.2023: row 42 SAF-T VAT from the opening balance of 4424 (6472592 09.2026: desktop TVA2 215980). Row 43 from 4423 only on
+        // the pre-August-2025 form: CRIDA 09.2026 has 4423 opening 272712 and desktop TVA2 0.
         if (accounts.FirstOrDefault(a => StartsWith(a.StandardAccountId, "4424")) is { } a4424)
             Find("42")!.Tva2 = Round(a4424.OpeningDebit - a4424.OpeningCredit);
+        if (periodStart < new DateOnly(2025, 8, 1))
+        {
         if (accounts.FirstOrDefault(a => StartsWith(a.StandardAccountId, "4423")) is { } a4423)
             Find("43")!.Tva2 = Round(a4423.OpeningCredit - a4423.OpeningDebit);
         }
