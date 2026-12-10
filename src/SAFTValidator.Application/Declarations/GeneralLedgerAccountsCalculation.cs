@@ -206,5 +206,7 @@ public static class GeneralLedgerAccountsCalculation
             .Select(g => new Group(g.Key, g.Sum(r => r.Sid), g.Sum(r => r.Sic), g.Sum(r => r.Rcd), g.Sum(r => r.Rcc), g.Sum(r => r.Sfd), g.Sum(r => r.Sfc)))
             .OrderBy(g => g.Id, StringComparer.Ordinal).ToList();
 
-    private static GlaRow? FirstById(List<GlaRow> rows, string id) => rows.FirstOrDefault(r => r.AccountId == id);
+    // With an AccountID repeated in MasterFiles (6472592: 4428 / 4428.Avize) the roll-up lands on the synthetic #Multiplu row, as on the desktop.
+    private static GlaRow? FirstById(List<GlaRow> rows, string id) => rows.FirstOrDefault(r => r.AccountId == id && r.ESintetic) ?? rows.FirstOrDefault(r => r.AccountId == id);
+
 }
